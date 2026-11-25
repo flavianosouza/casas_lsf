@@ -11,7 +11,7 @@ import CtaFinal from "@/components/home/CtaFinal";
 export const metadata: Metadata = {
   title: "Casas LSF | Construção Chave na Mão em Portugal - OBRASNET",
   description:
-    "Construa a sua casa em Light Steel Framing com a OBRASNET. Simulador de custos, plantas inteligentes, orçamentos detalhados e construção chave na mão em Portugal. Desde 1.100€/m².",
+    "Construa a sua casa em Light Steel Framing com a OBRASNET. Simulador de custos, plantas inteligentes, orçamentos detalhados e construção chave na mão em Portugal. Desde 1.200€/m² + IVA.",
   keywords: [
     "casas LSF", "construção LSF Portugal", "casas pré-fabricadas",
     "construção modular", "casa chave na mão", "Light Steel Framing",

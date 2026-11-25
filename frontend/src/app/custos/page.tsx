@@ -5,7 +5,7 @@ import { ArrowRight, Calculator, CheckCircle } from "lucide-react";
 export const metadata: Metadata = {
   title: "Custos de Construção LSF em Portugal 2026",
   description:
-    "Quanto custa construir uma casa LSF? Preços de estrutura desde 350€/m² e chave na mão desde 1.100€/m². Orçamento fechado, sem derrapagens. Simule grátis.",
+    "Quanto custa construir uma casa LSF? Preços de estrutura desde 350€/m² e chave na mão desde 1.200€/m² + IVA. Orçamento fechado, sem derrapagens. Simule grátis.",
   keywords: [
     "custo construção LSF", "preço LSF m2 2026", "construção LSF preço",
     "quanto custa construir casa LSF", "preço metro quadrado LSF",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Custos de Construção LSF em Portugal 2026",
     description:
-      "Preços reais de construção LSF: estrutura desde 350€/m², chave na mão desde 1.100€/m². Sem surpresas.",
+      "Preços reais de construção LSF: estrutura desde 350€/m², chave na mão desde 1.200€/m² + IVA. Sem surpresas.",
     url: "https://casaslsf.com/custos",
   },
   alternates: {
@@ -41,15 +41,19 @@ export default function CustosPage() {
                   <span className="font-bold text-white">350€ - 450€ /m²</span>
                 </li>
                  <li className="flex justify-between items-center text-gray-300">
-                  <span>Chave na Mão (Acabamento Médio)</span>
-                  <span className="font-bold text-white">1.100€ - 1.300€ /m²</span>
+                  <span>Chave na Mão (Gama Base)</span>
+                  <span className="font-bold text-white">1.200€ - 1.500€ /m²</span>
                 </li>
                  <li className="flex justify-between items-center text-gray-300">
-                  <span>Chave na Mão (Acabamento Premium)</span>
-                  <span className="font-bold text-white">1.400€ - 1.800€ /m²</span>
+                  <span>Chave na Mão (Gama Média)</span>
+                  <span className="font-bold text-white">1.400€ - 2.000€ /m²</span>
+                </li>
+                 <li className="flex justify-between items-center text-gray-300">
+                  <span>Chave na Mão (Gama Premium)</span>
+                  <span className="font-bold text-white">1.800€ - 2.500€ /m²</span>
                 </li>
               </ul>
-              <p className="text-xs text-gray-500 mt-6">*Valores indicativos, não incluem terreno, licenças ou arranjos exteriores.</p>
+              <p className="text-xs text-gray-500 mt-6">*Valores indicativos sem IVA (acresce IVA a 23%). Não incluem terreno, licenças, arranjos exteriores nem extras como piscina, muros ou alpendres. Casas mais pequenas ficam no topo do intervalo por m².</p>
            </div>
            
            <div className="space-y-6">

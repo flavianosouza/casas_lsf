@@ -11,7 +11,7 @@ import AssistantLazy from "@/components/assistant/AssistantLazy";
 export const metadata: Metadata = {
   title: "Quanto Custa uma Casa LSF em Portugal? | Guia 2026",
   description:
-    "Quanto custa construir uma casa em LSF? De 88.000€ (T1) a 360.000€ (T4 premium). Custos detalhados de terreno, projeto, obra e extras. Simulador grátis.",
+    "Quanto custa construir uma casa em LSF? De 96.000€ (T1) a 500.000€ (T4 premium), sem IVA. Custos detalhados de terreno, projeto, obra e extras. Simulador grátis.",
   keywords: [
     "quanto custa casa LSF", "preço casa LSF Portugal", "custo construir casa",
     "casa LSF preço total", "orçamento casa LSF", "custo total casa LSF",
@@ -26,17 +26,17 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { pergunta: "Quanto custa uma casa LSF T3 em Portugal?", resposta: "Uma casa LSF T3 com 140m² custa entre 154.000€ (acabamentos standard) e 252.000€ (acabamentos premium), apenas na construção. Incluindo terreno, projeto e licenças, o investimento total pode variar entre 220.000€ e 380.000€." },
+  { pergunta: "Quanto custa uma casa LSF T3 em Portugal?", resposta: "Uma casa LSF T3 com 140m² custa entre 168.000€ (gama Base) e 350.000€ (gama Premium) sem IVA, apenas na construção. Incluindo terreno, projeto, licenças e arranjos exteriores, o investimento total pode variar entre 200.000€ e 495.000€. Aos valores de construção acresce IVA a 23%." },
   { pergunta: "O terreno está incluído no preço da casa?", resposta: "Não. O preço da construção por m² refere-se apenas à obra. O terreno é um custo separado que varia enormemente conforme a localização: de 30€/m² em zonas rurais a 500+€/m² em Lisboa." },
   { pergunta: "Quanto custa o projeto de arquitetura?", resposta: "O projeto de arquitetura e especialidades custa tipicamente entre 5.000€ e 15.000€ para uma moradia unifamiliar, dependendo da complexidade e da dimensão." },
   { pergunta: "Existem custos escondidos na construção LSF?", resposta: "Num contrato chave na mão transparente, não deverão existir custos escondidos. Certifique-se de que o orçamento inclui: ligações às redes (água, eletricidade, saneamento), taxas camarárias e certificações obrigatórias." },
-  { pergunta: "Posso construir uma casa LSF por menos de 100.000€?", resposta: "Sim, é possível com um T1 de 80-90m² em acabamentos standard (1.100€/m²). O custo da construção ficaria entre 88.000-99.000€, a que se soma o terreno e o projeto." },
+  { pergunta: "Posso construir uma casa LSF por menos de 100.000€?", resposta: "É difícil. Um T1 de 80m² em gama Base fica a partir de 96.000€ sem IVA (cerca de 118.000€ com IVA), e as casas pequenas tendem a ficar no topo do intervalo por m² por causa dos custos fixos. A este valor somam-se o terreno e o projeto." },
 ];
 
 const custosDetalhados = [
   { categoria: "Terreno", desc: "Depende da localização. Média em Portugal continental.", range: "20.000 - 100.000€", icon: TreePine },
   { categoria: "Projeto + Licenças", desc: "Arquitetura, especialidades e taxas camarárias.", range: "8.000 - 20.000€", icon: Layers },
-  { categoria: "Construção (T3 140m²)", desc: "Obra chave na mão com acabamentos médios.", range: "182.000 - 210.000€", icon: Home },
+  { categoria: "Construção (T3 140m²)", desc: "Obra chave na mão, gama Média, sem IVA.", range: "196.000 - 280.000€", icon: Home },
   { categoria: "Arranjos Exteriores", desc: "Muros, portões, jardim e acessos.", range: "5.000 - 25.000€", icon: Wrench },
 ];
 
@@ -113,10 +113,10 @@ export default function QuantoCustaPage() {
             </div>
             <div className="flex items-center justify-between p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
               <span className="text-white font-black">TOTAL ESTIMADO</span>
-              <span className="text-blue-400 font-black text-xl">215.000 - 355.000€</span>
+              <span className="text-blue-400 font-black text-xl">229.000 - 425.000€</span>
             </div>
             <p className="text-xs text-gray-600 mt-3">
-              * Valores indicativos para Portugal continental. Varia conforme localização e acabamentos.
+              * Valores indicativos para Portugal continental. Construção sem IVA (acresce 23%). Varia conforme localização, área e acabamentos.
             </p>
           </section>
 

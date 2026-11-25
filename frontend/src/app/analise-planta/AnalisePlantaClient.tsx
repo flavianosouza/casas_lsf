@@ -19,7 +19,7 @@ import {
 
 /* ───────── dados comparação ───────── */
 const COMPARISON = [
-  { dim: "Custo/m²", alv: "950–1.600 €", lsf: "1.000–2.500 €", win: "Competitivo + desempenho" },
+  { dim: "Custo/m²", alv: "950–1.600 €", lsf: "1.200–2.500 €", win: "Competitivo + desempenho" },
   { dim: "Prazo", alv: "14–26 meses", lsf: "6–14 meses", win: "Até −60 % no prazo" },
   { dim: "Isolamento", alv: "U ≈ 1,0–1,4", lsf: "U ≈ 0,28–0,35", win: "3–5× melhor" },
   { dim: "Classe energética", alv: "B a C", lsf: "A a A+", win: "Contas −40–60 %" },
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: "Quanto custa a conversão para LSF?",
-    a: "Depende da área e dos acabamentos. Gama Base: 1 000–1 500 €/m², Gama Média: 1 400–2 000 €/m², Gama Premium: 1 800–2 500 €/m² (sem IVA). Valores calculados com base em projectos reais.",
+    a: "Depende da área e dos acabamentos. Gama Base: 1 200–1 500 €/m², Gama Média: 1 400–2 000 €/m², Gama Premium: 1 800–2 500 €/m² (sem IVA; acresce IVA a 23%). Casas mais pequenas ficam no topo do intervalo. Valores calculados com base em projectos reais.",
   },
   {
     q: "Os bancos financiam casas em LSF?",

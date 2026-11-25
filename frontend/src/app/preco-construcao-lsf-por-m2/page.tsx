@@ -11,7 +11,7 @@ import AssistantLazy from "@/components/assistant/AssistantLazy";
 export const metadata: Metadata = {
   title: "Preço Construção LSF por m² em 2026 | Tabela Atualizada",
   description:
-    "Preço de construção em LSF por m² em Portugal: de 1.100€ a 1.800€/m². Tabela atualizada com custos por tipologia, acabamento e região. Simulador grátis.",
+    "Preço de construção em LSF por m² em Portugal: de 1.200€ a 2.500€/m² sem IVA. Tabela atualizada com custos por tipologia, acabamento e região. Simulador grátis.",
   keywords: [
     "preço construção LSF m2", "custo construção LSF", "preço metro quadrado LSF",
     "quanto custa construir LSF", "tabela preços construção", "construção LSF preço",
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://casaslsf.com/preco-construcao-lsf-por-m2" },
   openGraph: {
     title: "Preço Construção LSF por m² em Portugal | Tabela 2026",
-    description: "Tabela atualizada de preços de construção em LSF por m². De 1.100€ a 1.800€ conforme acabamentos.",
+    description: "Tabela atualizada de preços de construção em LSF por m². De 1.200€ a 2.500€ sem IVA, conforme acabamentos.",
     url: "https://casaslsf.com/preco-construcao-lsf-por-m2",
     type: "article",
   },
 };
 
 const faqs = [
-  { pergunta: "Quanto custa construir em LSF por m² em Portugal?", resposta: "O preço médio de construção em LSF situa-se entre 1.100€ e 1.800€ por m², dependendo dos acabamentos, localização e complexidade do projeto. Acabamentos standard ficam entre 1.100-1.300€/m², médios entre 1.300-1.500€/m² e premium entre 1.500-1.800€/m²." },
+  { pergunta: "Quanto custa construir em LSF por m² em Portugal?", resposta: "O preço médio de construção em LSF situa-se entre 1.200€ e 2.500€ por m² sem IVA, dependendo dos acabamentos, da área e da complexidade do projeto. A gama Base fica entre 1.200-1.500€/m², a Média entre 1.400-2.000€/m² e a Premium entre 1.800-2.500€/m². A estes valores acresce IVA a 23%." },
   { pergunta: "O preço por m² inclui tudo?", resposta: "Num projeto chave na mão, o preço por m² inclui: estrutura LSF, isolamento, canalizações, eletricidade, acabamentos interiores e exteriores. Não inclui tipicamente: terreno, projeto de arquitetura, licenças camarárias e arranjos exteriores." },
   { pergunta: "A construção LSF é mais barata que a tradicional?", resposta: "Sim. A construção em LSF pode ser até 35% mais económica que a alvenaria tradicional, quando se considera o custo total: material, mão de obra, prazo (3x mais rápido) e menor desperdício." },
   { pergunta: "Porque varia tanto o preço por m²?", resposta: "O preço varia conforme: qualidade dos acabamentos (standard vs premium), número de pisos, complexidade arquitetónica, localização geográfica, tipo de fundação necessária e instalações especiais (piscina, AVAC, domótica)." },
@@ -34,10 +34,10 @@ const faqs = [
 ];
 
 const tabelaPrecos = [
-  { tipo: "T1 (80-100m²)", standard: "88.000 - 130.000€", medio: "104.000 - 150.000€", premium: "120.000 - 180.000€" },
-  { tipo: "T2 (100-130m²)", standard: "110.000 - 169.000€", medio: "130.000 - 195.000€", premium: "150.000 - 234.000€" },
-  { tipo: "T3 (130-160m²)", standard: "143.000 - 208.000€", medio: "169.000 - 240.000€", premium: "195.000 - 288.000€" },
-  { tipo: "T4 (160-200m²)", standard: "176.000 - 260.000€", medio: "208.000 - 300.000€", premium: "240.000 - 360.000€" },
+  { tipo: "T1 (80-100m²)", standard: "96.000 - 150.000€", medio: "112.000 - 200.000€", premium: "144.000 - 250.000€" },
+  { tipo: "T2 (100-130m²)", standard: "120.000 - 195.000€", medio: "140.000 - 260.000€", premium: "180.000 - 325.000€" },
+  { tipo: "T3 (130-160m²)", standard: "156.000 - 240.000€", medio: "182.000 - 320.000€", premium: "234.000 - 400.000€" },
+  { tipo: "T4 (160-200m²)", standard: "192.000 - 300.000€", medio: "224.000 - 400.000€", premium: "288.000 - 500.000€" },
 ];
 
 const breadcrumbs = [
@@ -85,7 +85,7 @@ export default function PrecoM2Page() {
             </h1>
             <p className="text-xl text-gray-400 leading-relaxed max-w-3xl">
               Tabela atualizada com os preços de construção em Light Steel Framing
-              por metro quadrado em Portugal. De 1.100€ a 1.800€/m² conforme
+              por metro quadrado em Portugal. De 1.200€ a 2.500€/m² sem IVA, conforme
               acabamentos e tipologia.
             </p>
           </header>
@@ -95,14 +95,14 @@ export default function PrecoM2Page() {
           {/* Resumo preços */}
           <section className="grid md:grid-cols-3 gap-6 mb-16">
             {[
-              { label: "Standard", range: "1.100 - 1.300€", desc: "Acabamentos básicos de qualidade" },
-              { label: "Médio", range: "1.300 - 1.500€", desc: "Acabamentos de gama média" },
-              { label: "Premium", range: "1.500 - 1.800€", desc: "Acabamentos topo de gama" },
+              { label: "Base", range: "1.200 - 1.500€", desc: "Acabamentos básicos de qualidade" },
+              { label: "Média", range: "1.400 - 2.000€", desc: "Acabamentos de gama média" },
+              { label: "Premium", range: "1.800 - 2.500€", desc: "Acabamentos topo de gama" },
             ].map((item) => (
               <div key={item.label} className="glass-card p-6 text-center">
                 <div className="text-xs text-gray-500 uppercase tracking-wider mb-2">{item.label}</div>
                 <div className="text-2xl font-black text-white mb-1">{item.range}</div>
-                <div className="text-xs text-gray-400">por m²</div>
+                <div className="text-xs text-gray-400">por m², sem IVA</div>
                 <div className="text-sm text-gray-500 mt-2">{item.desc}</div>
               </div>
             ))}
@@ -142,7 +142,8 @@ export default function PrecoM2Page() {
               {[
                 "Terreno", "Projeto de arquitetura e especialidades",
                 "Licenças e taxas camarárias", "Arranjos exteriores e paisagismo",
-                "Piscina, garagem destacada ou extras",
+                "Piscina, garagem destacada, muros, alpendres ou outros extras",
+                "IVA (acresce 23% ao total)",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-gray-500 text-sm">
                   <span className="text-red-400 shrink-0">✕</span>
@@ -164,8 +165,8 @@ export default function PrecoM2Page() {
                 <thead>
                   <tr className="border-b border-white/10">
                     <th className="text-left py-4 px-4 text-gray-400 font-bold">Tipologia</th>
-                    <th className="text-center py-4 px-4 text-gray-400 font-bold">Standard</th>
-                    <th className="text-center py-4 px-4 text-gray-400 font-bold">Médio</th>
+                    <th className="text-center py-4 px-4 text-gray-400 font-bold">Base</th>
+                    <th className="text-center py-4 px-4 text-gray-400 font-bold">Média</th>
                     <th className="text-center py-4 px-4 text-gray-400 font-bold">Premium</th>
                   </tr>
                 </thead>
@@ -193,7 +194,7 @@ export default function PrecoM2Page() {
             </h2>
             <div className="space-y-4">
               {[
-                { metodo: "LSF (Light Steel Framing)", preco: "1.100 - 1.800€/m²", prazo: "4-6 meses", destaque: true },
+                { metodo: "LSF (Light Steel Framing)", preco: "1.200 - 2.500€/m²", prazo: "4-6 meses", destaque: true },
                 { metodo: "Alvenaria Tradicional", preco: "1.300 - 2.200€/m²", prazo: "12-18 meses", destaque: false },
                 { metodo: "ICF (Plastbau)", preco: "1.200 - 2.000€/m²", prazo: "6-9 meses", destaque: false },
                 { metodo: "Madeira CLT", preco: "1.400 - 2.500€/m²", prazo: "4-8 meses", destaque: false },
