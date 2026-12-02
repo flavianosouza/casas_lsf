@@ -313,7 +313,7 @@ export default function Page() {
             ["Posso mudar a planta?", "Sim. Rodamos a casa conforme a orientação do teu terreno e ajustamos divisões e acabamentos no projeto."],
             ["O preço pode mudar?", "Esta é uma estimativa sobre a planta de estudo. O valor fecha-se na proposta para o teu terreno e, quando pagas o sinal de 15%, fica travado."],
             ["Posso usar crédito à habitação?", "Sim. Com o terreno e o sinal de 15% fazemos o projeto e o licenciamento; com o projeto aprovado e o orçamento pedes o crédito ao banco. A aprovação é decisão do banco."],
-            ["Os eletrodomésticos e os roupeiros estão incluídos?", "Não. A cozinha vem com móveis, bancada e lava-loiça; os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
+            ["A cozinha, os eletrodomésticos e os roupeiros estão incluídos?", "Não. Deixamos a cozinha com as canalizações e os pontos elétricos prontos; os móveis, a bancada, os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
             ["A ligação à água, aos esgotos e à luz está incluída?", "Fazemos todas as redes da casa até 5 m de distância, o quadro técnico e a caixa do contador. Se a casa ficar longe da rua, o percurso extra é orçamentado conforme o terreno. A ligação à rede pública é feita e cobrada pelas entidades da tua região (serviços de águas e saneamento, e a distribuidora de eletricidade)."],
             ["E a piscina e os muros?", "A piscina é opcional e está indicada à parte. Muros e arranjos exteriores dependem do terreno e são orçamentados na proposta."],
             ["Uma casa em aço aguenta sismos?", "A estrutura é calculada pelo Eurocódigo 8, a norma europeia para sismos, e é muito mais leve do que uma casa de betão."],

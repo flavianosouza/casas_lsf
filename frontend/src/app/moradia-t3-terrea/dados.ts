@@ -11,18 +11,18 @@ export const CAPITULOS = [
   { n: 7, nome: "Pavimentos", valor: 8666.8, inclui: "Pavimento flutuante nas zonas secas e cerâmico nas casas de banho" },
   { n: 8, nome: "Paredes interiores e tetos", valor: 31482.93, inclui: "Gesso cartonado, isolamento acústico, tetos falsos e pintura" },
   { n: 9, nome: "Caixilharias e serralharias", valor: 18548.66, inclui: "Janelas com vidro duplo, 8 estores térmicos e porta de entrada" },
-  { n: 10, nome: "Carpintarias", valor: 12996.28, inclui: "Portas interiores, móveis de cozinha e bancada (gama média)" },
-  { n: 11, nome: "Louças", valor: 3589.18, inclui: "Sanitas, lavatórios, bases de duche, torneiras, lava-loiça" },
+  { n: 10, nome: "Carpintarias", valor: 5141.0, inclui: "Portas interiores" },
+  { n: 11, nome: "Louças", valor: 3062.36, inclui: "Sanitas, lavatórios, bases de duche e torneiras" },
   { n: 12, nome: "Águas, esgotos e água quente", valor: 8435, inclui: "Redes de água e esgotos e kit solar térmico de 300 L (água quente)" },
   { n: 13, nome: "Eletricidade, ITED e certificações", valor: 15424.28, inclui: "Quadro, tomadas, iluminação, telecomunicações e certificados" },
   { n: 14, nome: "AVAC e ventilação", valor: 3615.02, inclui: "Ar condicionado multi-split (gama média)" },
   { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
 ] as const;
 
-export const TOTAL_CASA = 193163.6; // sem IVA
+export const TOTAL_CASA = 184781.5; // sem IVA
 export const PROJETO = 10000; // projeto e licenciamento, sem IVA
-export const IVA = 46727.63;
-export const VALOR_GLOBAL = 249891.23; // casa + projeto, com IVA
+export const IVA = 44799.75;
+export const VALOR_GLOBAL = 239581.25; // casa + projeto, com IVA
 export const PISCINA = 29914.65; // opcional, com IVA
 
 // Marcos de pagamento (proposta; percentagens do valor global)
@@ -32,7 +32,7 @@ export const MARCOS = [
   { pct: 20, titulo: "Estrutura LSF montada", texto: "Todo o esqueleto de aço em pé, nivelado e aparafusado." },
   { pct: 15, titulo: "Casa fechada", texto: "Cobertura, janelas e fachada com ETICS: a casa já não apanha chuva." },
   { pct: 15, titulo: "Interiores", texto: "Redes de água e eletricidade, paredes e tetos em gesso cartonado." },
-  { pct: 10, titulo: "Acabamentos", texto: "Pavimentos, cozinha, portas e louças instalados." },
+  { pct: 10, titulo: "Acabamentos", texto: "Pavimentos, portas interiores e louças instalados." },
   { pct: 5, titulo: "Entrega das chaves", texto: "Vistoria contigo, limpeza final e documentação entregue." },
 ] as const;
 
@@ -81,7 +81,7 @@ export const INCLUI = [
   "Janelas com vidro duplo, estores térmicos e porta de entrada",
   "Paredes e tetos em gesso cartonado, pintura e pavimentos",
   "Portas interiores",
-  "Cozinha: móveis, bancada e lava-loiça (gama média)",
+  "Cozinha: canalizações e pontos elétricos prontos para os móveis",
   "Casas de banho: sanitas, lavatórios, bases de duche e torneiras",
   "Redes de água, esgotos, eletricidade e telecomunicações da casa, com ligação até 5 m da casa",
   "Quadro técnico de eletricidade e caixa para o contador de água",
@@ -91,6 +91,7 @@ export const INCLUI = [
 
 export const NAO_INCLUI = [
   "Terreno",
+  "Móveis de cozinha, bancada e lava-loiça",
   "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",
   "Roupeiros (orçamentados à parte, se quiseres)",
   "Painéis fotovoltaicos para produzir eletricidade",
