@@ -87,6 +87,16 @@
 .grand b { font-size: 1.6rem; font-weight: 900; color: #5bbde0 !important; }
 .opt { color: #8d97a3 !important; font-size: 0.9rem; }
 
+/* 15% */
+.start { margin-top: 0.6rem; font-size: 0.95rem; color: #ffd29a; }
+.start b { color: #fff; }
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; counter-reset: s; }
+.pathStep { position: relative; padding: 1.2rem 1rem; border-radius: 20px; background: linear-gradient(160deg, rgba(240,125,23,0.14), rgba(255,255,255,0.04)); border: 1px solid rgba(240,125,23,0.3); backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 0.3rem; }
+.pathStep span { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: var(--laranja); color: #fff; margin-bottom: 0.3rem; }
+.pathStep b { color: #fff; }
+.pathStep small { color: #a9b3bf; }
+@media (max-width: 900px) { .path { grid-template-columns: 1fr; } }
+
 /* incluído */
 .incl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .incl .glass { padding: 1.4rem; }

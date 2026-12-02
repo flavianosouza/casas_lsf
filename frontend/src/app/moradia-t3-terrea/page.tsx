@@ -109,6 +109,7 @@ export default function Page() {
             <small>Valor global estimado, chave na mão</small>
             <strong>{eur(VALOR_GLOBAL)}</strong>
             <small>com IVA · inclui projeto e licenciamento · sem terreno</small>
+            <span className={s.start}>Começas com <b>15% ({eur(VALOR_GLOBAL * 0.15)})</b> e travas o preço</span>
           </div>
           <div className={s.ctas}>
             <a href={WA(MSG)} className={s.btnMain}>Quero esta casa no meu terreno</a>
@@ -228,6 +229,28 @@ export default function Page() {
         <p className={s.note}>Tudo o que não está incluído pode entrar na tua proposta: diz-nos o que queres e orçamentamos.</p>
       </section>
 
+      {/* 15% */}
+      <section className={s.block} data-reveal>
+        <span className={s.kicker}>Não tens o dinheiro todo? É normal.</span>
+        <h2>Começa com 15% e trava o preço da tua casa</h2>
+        <p className={s.sub}>A maioria das pessoas constrói com crédito à habitação. O banco pede o terreno, o projeto aprovado e o orçamento. Com os 15% tratamos de tudo isso por ti.</p>
+        <div className={s.path}>
+          {[
+            ["1", "Tens o terreno", "É o ponto de partida que o banco exige."],
+            ["2", "Pagas 15% de sinal", `${eur(VALOR_GLOBAL * 0.15)}. O preço da casa fica travado.`],
+            ["3", "Projeto e licenciamento", "Fazemos a arquitetura, as especialidades e o pedido na câmara."],
+            ["4", "Vais ao banco", "Com o projeto aprovado e o orçamento, pedes o crédito à habitação."],
+            ["5", "Arranca a obra", "Pagas 20% no início e o resto por fases, à medida que a casa cresce."],
+          ].map(([n, t, x]) => (
+            <div key={n} className={s.pathStep}><span>{n}</span><b>{t}</b><small>{x}</small></div>
+          ))}
+        </div>
+        <div className={s.ctas} style={{ marginTop: "1.6rem" }}>
+          <a href={WA("Olá! Quero travar o preço da moradia T3 térrea com os 15%. Como funciona?")} className={s.btnMain}>Quero travar o preço com 15%</a>
+        </div>
+        <p className={s.note}>A aprovação do crédito é decisão do banco. Nós entregamos-te o projeto aprovado e o orçamento detalhado de que precisas para o pedir.</p>
+      </section>
+
       {/* MARCOS */}
       <section className={s.block} data-reveal>
         <span className={s.kicker}>Pagas à medida que vês a casa crescer</span>
@@ -268,12 +291,13 @@ export default function Page() {
         </figure>
         <div>
           <span className={s.kicker}>Como comprar</span>
-          <h2>Cinco passos até às chaves</h2>
+          <h2>Seis passos até às chaves</h2>
           <ol className={s.steps}>
             <li><b>Conversa</b> Mostras-nos o terreno e o que queres mudar.</li>
             <li><b>Proposta</b> Fechamos o valor para o teu terreno.</li>
-            <li><b>Sinal de 15%</b> Começamos o projeto e o licenciamento.</li>
-            <li><b>Obra</b> 4 a 6 meses, com marcos de pagamento.</li>
+            <li><b>Sinal de 15%</b> Travamos o preço e começamos o projeto e o licenciamento.</li>
+            <li><b>Banco</b> Com o projeto aprovado, pedes o crédito se precisares.</li>
+            <li><b>Obra</b> 20% no arranque e o resto por fases, em 4 a 6 meses.</li>
             <li><b>Chaves</b> Entregamos a casa pronta a morar.</li>
           </ol>
           <a href={WA(MSG)} className={s.btnMain}>Começar pelo passo 1</a>
@@ -287,7 +311,8 @@ export default function Page() {
           {[
             ["O terreno está incluído?", "Não. O valor é da casa, do projeto e do licenciamento. Se ainda não tens terreno, ajudamos-te a avaliar um antes de o comprares."],
             ["Posso mudar a planta?", "Sim. Rodamos a casa conforme a orientação do teu terreno e ajustamos divisões e acabamentos no projeto."],
-            ["O preço pode mudar?", "Esta é uma estimativa sobre a planta de estudo. O valor fecha-se na proposta para o teu terreno, antes de pagares o sinal."],
+            ["O preço pode mudar?", "Esta é uma estimativa sobre a planta de estudo. O valor fecha-se na proposta para o teu terreno e, quando pagas o sinal de 15%, fica travado."],
+            ["Posso usar crédito à habitação?", "Sim. Com o terreno e o sinal de 15% fazemos o projeto e o licenciamento; com o projeto aprovado e o orçamento pedes o crédito ao banco. A aprovação é decisão do banco."],
             ["Os eletrodomésticos e os roupeiros estão incluídos?", "Não. A cozinha vem com móveis, bancada e lava-loiça; os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
             ["E a piscina e os muros?", "A piscina é opcional e está indicada à parte. Muros e arranjos exteriores dependem do terreno e são orçamentados na proposta."],
             ["Uma casa em aço aguenta sismos?", "A estrutura é calculada pelo Eurocódigo 8, a norma europeia para sismos, e é muito mais leve do que uma casa de betão."],

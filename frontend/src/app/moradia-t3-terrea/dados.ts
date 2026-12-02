@@ -27,12 +27,12 @@ export const PISCINA = 29914.65; // opcional, com IVA
 
 // Marcos de pagamento (proposta; percentagens do valor global)
 export const MARCOS = [
-  { pct: 15, titulo: "Adjudicação", texto: "Sinal. Arrancamos o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
-  { pct: 15, titulo: "Fundação pronta", texto: "Licença emitida, terreno preparado e laje de fundação concluída." },
+  { pct: 15, titulo: "Adjudicação: travas o preço", texto: "Sinal de 15%. Travamos o preço da tua casa e arrancamos já o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
+  { pct: 20, titulo: "Início da obra", texto: "Com o projeto aprovado (e o crédito do banco, se precisares), arrancamos: terreno preparado e fundação." },
   { pct: 20, titulo: "Estrutura LSF montada", texto: "Todo o esqueleto de aço em pé, nivelado e aparafusado." },
-  { pct: 20, titulo: "Casa fechada", texto: "Cobertura, janelas e fachada com ETICS: a casa já não apanha chuva." },
+  { pct: 15, titulo: "Casa fechada", texto: "Cobertura, janelas e fachada com ETICS: a casa já não apanha chuva." },
   { pct: 15, titulo: "Interiores", texto: "Redes de água e eletricidade, paredes e tetos em gesso cartonado." },
-  { pct: 10, titulo: "Acabamentos", texto: "Pavimentos, cozinha, portas, roupeiros e louças instalados." },
+  { pct: 10, titulo: "Acabamentos", texto: "Pavimentos, cozinha, portas e louças instalados." },
   { pct: 5, titulo: "Entrega das chaves", texto: "Vistoria contigo, limpeza final e documentação entregue." },
 ] as const;
 
