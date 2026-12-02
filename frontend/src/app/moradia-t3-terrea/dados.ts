@@ -10,20 +10,20 @@ export const CAPITULOS = [
   { n: 6, nome: "Cobertura", valor: 11732.76, inclui: "Cobertura em painel sanduíche, com remates, rufos e tubos de queda" },
   { n: 7, nome: "Pavimentos", valor: 11906.4, inclui: "Vinílico ou cerâmico em toda a casa, com material até 15 €/m², e rodapé" },
   { n: 8, nome: "Paredes interiores e tetos", valor: 35167.38, inclui: "Gesso cartonado, isolamento, tetos falsos, pintura e cerâmico nas casas de banho" },
-  { n: 9, nome: "Caixilharias e serralharias", valor: 20166.75, inclui: "Janelas com vidro duplo, 8 estores térmicos, porta de entrada e portão seccional da garagem" },
+  { n: 9, nome: "Caixilharias e serralharias", valor: 23548.66, inclui: "Janelas com vidro duplo, 8 estores térmicos, porta de entrada e portão da garagem" },
   { n: 10, nome: "Carpintarias", valor: 5141.0, inclui: "Portas interiores" },
   { n: 11, nome: "Louças", valor: 3062.36, inclui: "Sanitas, lavatórios, bases de duche e torneiras" },
   { n: 12, nome: "Águas, esgotos e água quente", valor: 8435, inclui: "Redes de água e esgotos e kit solar térmico de 300 L (água quente)" },
   { n: 13, nome: "Eletricidade, ITED e certificações", valor: 15424.28, inclui: "Quadro, tomadas, iluminação, telecomunicações e certificados" },
   { n: 14, nome: "AVAC e ventilação", valor: 3615.02, inclui: "Ar condicionado multi-split (gama média)" },
-  { n: 15, nome: "Deck exterior", valor: 4950.4, inclui: "Deck exterior com cerca de 62 m²" },
+  { n: 15, nome: "Deck e portão pedonal", valor: 6950.4, inclui: "Deck exterior com cerca de 62 m² e portão pedonal" },
   { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
 ] as const;
 
-export const TOTAL_CASA = 232199.15; // sem IVA
+export const TOTAL_CASA = 237581.06; // sem IVA
 export const PROJETO = 10000; // projeto e licenciamento, sem IVA
-export const IVA = 55705.8;
-export const VALOR_GLOBAL = 297904.95; // casa + projeto, com IVA
+export const IVA = 56943.64;
+export const VALOR_GLOBAL = 304524.7; // casa + projeto, com IVA
 export const PISCINA = 29914.65; // opcional, com IVA
 
 // Marcos de pagamento (proposta; percentagens do valor global)
@@ -89,7 +89,8 @@ export const INCLUI = [
   "Quadro técnico de eletricidade e caixa para o contador de água",
   "Água quente com kit solar térmico de 300 L (2 painéis)",
   "Ar condicionado multi-split",
-  "Portão seccional da garagem (manual)",
+  "Portão da garagem",
+  "Portão pedonal",
   "Deck exterior",
 ];
 
@@ -99,7 +100,7 @@ export const NAO_INCLUI = [
   "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",
   "Roupeiros (orçamentados à parte, se quiseres)",
   "Painéis fotovoltaicos para produzir eletricidade",
-  "Muros, portões exteriores, caminhos, e jardim",
+  "Muros de vedação, portão de viatura, caminhos e jardim (orçamentados conforme o terreno)",
   "Pala ou pérgola do alpendre",
   "Piscina (opcional, valor indicado acima)",
   "Percurso das redes a mais de 5 m da casa (orçamentado conforme o terreno)",
