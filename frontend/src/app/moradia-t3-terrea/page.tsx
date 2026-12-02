@@ -122,7 +122,7 @@ export default function Page() {
       <section className={s.stats} data-reveal>
         {[
           ["3 + 1", "quartos + escritório"],
-          ["138 m²", "área útil + garagem 24 m²"],
+          ["186 m²", "de construção: 138 m² úteis + garagem 24 m²"],
           ["1 piso", "sem escadas, para toda a vida"],
           ["4 a 6 meses", "de obra, depois da licença"],
         ].map(([a, b]) => (
