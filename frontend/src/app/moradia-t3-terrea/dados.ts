@@ -83,7 +83,8 @@ export const INCLUI = [
   "Portas interiores",
   "Cozinha: móveis, bancada e lava-loiça (gama média)",
   "Casas de banho: sanitas, lavatórios, bases de duche e torneiras",
-  "Redes de água, esgotos, eletricidade e telecomunicações",
+  "Redes de água, esgotos, eletricidade e telecomunicações da casa, com ligação até 5 m da casa",
+  "Quadro técnico de eletricidade e caixa para o contador de água",
   "Água quente com kit solar térmico de 300 L (2 painéis)",
   "Ar condicionado multi-split",
 ];
@@ -97,6 +98,7 @@ export const NAO_INCLUI = [
   "Muros, portões exteriores, caminhos, jardim e deck",
   "Pala ou pérgola do alpendre",
   "Piscina (opcional, valor indicado acima)",
-  "Taxas da câmara e ligações às redes públicas",
+  "Percurso das redes a mais de 5 m da casa (orçamentado conforme o terreno)",
+  "Ramais e ligação às redes públicas, feitos pelas entidades da região (água, saneamento, eletricidade), e as taxas da câmara",
   "Mobiliário e decoração",
 ];
