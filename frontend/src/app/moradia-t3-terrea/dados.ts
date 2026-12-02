@@ -77,7 +77,7 @@ export const eur = (v: number) =>
   v.toLocaleString("pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 export const INCLUI = [
-  "Projeto de arquitetura, especialidades e licenciamento",
+  "Projeto de arquitetura, especialidades, licenciamento e levantamento topográfico",
   "Fundação, estrutura LSF, cobertura e fachada com ETICS",
   "Janelas com vidro duplo, estores térmicos e porta de entrada",
   "Paredes e tetos em gesso cartonado e pintura",
