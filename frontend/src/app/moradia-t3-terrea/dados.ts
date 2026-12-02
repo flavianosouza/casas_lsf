@@ -8,8 +8,8 @@ export const CAPITULOS = [
   { n: 4, nome: "Estrutura LSF", valor: 57570, inclui: "Perfis de aço galvanizado calculados, montagem e projeto de execução" },
   { n: 5, nome: "Envolvente exterior", valor: 15037.5, inclui: "Placas, isolamento térmico e ETICS (capoto) em toda a fachada, numa cor" },
   { n: 6, nome: "Cobertura", valor: 11494.56, inclui: "Cobertura em painel sanduíche, com remates e rufos" },
-  { n: 7, nome: "Pavimentos", valor: 8666.8, inclui: "Pavimento flutuante nas zonas secas e cerâmico nas casas de banho" },
-  { n: 8, nome: "Paredes interiores e tetos", valor: 31482.93, inclui: "Gesso cartonado, isolamento acústico, tetos falsos e pintura" },
+  { n: 7, nome: "Pavimentos", valor: 11906.4, inclui: "Vinílico ou cerâmico em toda a casa, com material até 15 €/m², e rodapé" },
+  { n: 8, nome: "Paredes interiores e tetos", valor: 32391.93, inclui: "Gesso cartonado, isolamento, tetos falsos, pintura e cerâmico nas casas de banho" },
   { n: 9, nome: "Caixilharias e serralharias", valor: 18548.66, inclui: "Janelas com vidro duplo, 8 estores térmicos e porta de entrada" },
   { n: 10, nome: "Carpintarias", valor: 5141.0, inclui: "Portas interiores" },
   { n: 11, nome: "Louças", valor: 3062.36, inclui: "Sanitas, lavatórios, bases de duche e torneiras" },
@@ -19,10 +19,10 @@ export const CAPITULOS = [
   { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
 ] as const;
 
-export const TOTAL_CASA = 213620.11; // sem IVA
+export const TOTAL_CASA = 217768.71; // sem IVA
 export const PROJETO = 10000; // projeto e licenciamento, sem IVA
-export const IVA = 51432.63;
-export const VALOR_GLOBAL = 275052.74; // casa + projeto, com IVA
+export const IVA = 52386.8;
+export const VALOR_GLOBAL = 280155.51; // casa + projeto, com IVA
 export const PISCINA = 29914.65; // opcional, com IVA
 
 // Marcos de pagamento (proposta; percentagens do valor global)
@@ -79,7 +79,8 @@ export const INCLUI = [
   "Projeto de arquitetura, especialidades e licenciamento",
   "Fundação, estrutura LSF, cobertura e fachada com ETICS",
   "Janelas com vidro duplo, estores térmicos e porta de entrada",
-  "Paredes e tetos em gesso cartonado, pintura e pavimentos",
+  "Paredes e tetos em gesso cartonado e pintura",
+  "Pavimento vinílico ou cerâmico e cerâmico nas casas de banho, com material até 15 €/m² (acima disso pagas só a diferença)",
   "Portas interiores",
   "Cozinha: canalizações e pontos elétricos prontos para os móveis",
   "Casas de banho: sanitas, lavatórios, bases de duche e torneiras",
