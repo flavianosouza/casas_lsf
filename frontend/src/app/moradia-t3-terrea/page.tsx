@@ -233,7 +233,7 @@ export default function Page() {
       <section className={s.block} data-reveal>
         <span className={s.kicker}>Não tens o dinheiro todo? É normal.</span>
         <h2>Começa com 15% e trava o preço da tua casa</h2>
-        <p className={s.sub}>A maioria das pessoas constrói com crédito à habitação. O banco pede o terreno, o projeto aprovado e o orçamento. Com os 15% tratamos de tudo isso por ti.</p>
+        <p className={s.sub}>Muita gente constrói com crédito à habitação. O banco pede o terreno, o projeto aprovado e o orçamento. Tu trazes o terreno; com os 15% tratamos do projeto, do licenciamento e do orçamento.</p>
         <div className={s.path}>
           {[
             ["1", "Tens o terreno", "É o ponto de partida que o banco exige."],
