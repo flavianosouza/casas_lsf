@@ -98,7 +98,8 @@ export default function Page() {
 
       {/* HERO */}
       <section className={s.hero}>
-        <Image src="/moradia-t3/entardecer.webp" alt="Moradia T3 térrea vista de cima ao entardecer, com piscina e jardim" fill priority className={s.heroImg} sizes="100vw" />
+        <Image src="/moradia-t3/entardecer.webp" alt="Moradia T3 térrea vista de cima ao entardecer, com piscina e jardim" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" />
+        <Image src="/moradia-t3/entardecer-casa.webp" alt="" fill priority className={`${s.heroImg} ${s.heroMob}`} sizes="100vw" />
         <div className={s.heroShade} />
         <div className={s.heroCard}>
           <span className={s.pill}>Vista por milhares no @obras_net</span>

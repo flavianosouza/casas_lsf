@@ -20,6 +20,7 @@
 /* hero */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 6rem 1.2rem 3rem; }
 .heroImg { object-fit: cover; object-position: center 55%; animation: kenburns 22s ease-in-out infinite alternate; }
+.heroMob { display: none; }
 .heroShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 9, 12, 0.15) 0%, rgba(7, 9, 12, 0.55) 55%, #07090c 100%); }
 .heroCard {
   position: relative; max-width: 640px; margin: 0 auto 0 max(0px, calc((100vw - 1180px) / 2));
@@ -131,7 +132,9 @@
   .table { grid-template-columns: 1fr; }
   .heroCard { padding: 1.4rem; background: rgba(10, 14, 20, 0.7); }
   .hero { padding-top: 46svh; }
-  .heroImg { object-position: center 40%; }
+  .heroDesk { display: none; }
+  .heroMob { display: block; object-position: center top; height: 62svh !important; }
+  .heroShade { background: linear-gradient(180deg, rgba(7,9,12,0.1) 0%, rgba(7,9,12,0.2) 40%, #07090c 62svh); }
   .marco { grid-template-columns: 70px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
