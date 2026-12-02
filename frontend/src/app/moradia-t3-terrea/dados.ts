@@ -6,16 +6,16 @@ export const CAPITULOS = [
   { n: 2, nome: "Movimento de terras", valor: 3678, inclui: "Limpeza, escavação e regularização do terreno da implantação" },
   { n: 3, nome: "Fundação", valor: 27864, inclui: "Laje de fundação em betão armado com isolamento" },
   { n: 4, nome: "Estrutura LSF", valor: 28731.39, inclui: "Perfis de aço galvanizado calculados, montagem e projeto de execução" },
-  { n: 5, nome: "Envolvente exterior", valor: 15037.5, inclui: "Placas, isolamento térmico e ETICS (capoto) em toda a fachada" },
-  { n: 6, nome: "Cobertura", valor: 11494.56, inclui: "Estrutura, isolamento, impermeabilização e rufos" },
+  { n: 5, nome: "Envolvente exterior", valor: 15037.5, inclui: "Placas, isolamento térmico e ETICS (capoto) em toda a fachada, numa cor" },
+  { n: 6, nome: "Cobertura", valor: 11494.56, inclui: "Cobertura em painel sanduíche, com remates e rufos" },
   { n: 7, nome: "Pavimentos", valor: 8666.8, inclui: "Pavimento flutuante nas zonas secas e cerâmico nas casas de banho" },
   { n: 8, nome: "Paredes interiores e tetos", valor: 31482.93, inclui: "Gesso cartonado, isolamento acústico, tetos falsos e pintura" },
-  { n: 9, nome: "Caixilharias e serralharias", valor: 18548.66, inclui: "Janelas com vidro duplo, estores, porta de entrada e portão da garagem" },
-  { n: 10, nome: "Carpintarias", valor: 12996.28, inclui: "Portas interiores, roupeiros e móveis de cozinha" },
-  { n: 11, nome: "Louças", valor: 3589.18, inclui: "Sanitas, lavatórios, bases de duche e torneiras" },
-  { n: 12, nome: "Águas, esgotos e água quente", valor: 8435, inclui: "Redes completas e produção de água quente" },
+  { n: 9, nome: "Caixilharias e serralharias", valor: 18548.66, inclui: "Janelas com vidro duplo, 8 estores térmicos e porta de entrada" },
+  { n: 10, nome: "Carpintarias", valor: 12996.28, inclui: "Portas interiores, móveis de cozinha e bancada (gama média)" },
+  { n: 11, nome: "Louças", valor: 3589.18, inclui: "Sanitas, lavatórios, bases de duche, torneiras, lava-loiça" },
+  { n: 12, nome: "Águas, esgotos e água quente", valor: 8435, inclui: "Redes de água e esgotos e kit solar térmico de 300 L (água quente)" },
   { n: 13, nome: "Eletricidade, ITED e certificações", valor: 15424.28, inclui: "Quadro, tomadas, iluminação, telecomunicações e certificados" },
-  { n: 14, nome: "AVAC e ventilação", valor: 3615.02, inclui: "Ventilação das casas de banho e cozinha, pré-instalação de AC" },
+  { n: 14, nome: "AVAC e ventilação", valor: 3615.02, inclui: "Ar condicionado multi-split (gama média)" },
   { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
 ] as const;
 
@@ -74,3 +74,29 @@ export function curvaS(): number[] {
 
 export const eur = (v: number) =>
   v.toLocaleString("pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+export const INCLUI = [
+  "Projeto de arquitetura, especialidades e licenciamento",
+  "Fundação, estrutura LSF, cobertura e fachada com ETICS",
+  "Janelas com vidro duplo, estores térmicos e porta de entrada",
+  "Paredes e tetos em gesso cartonado, pintura e pavimentos",
+  "Portas interiores",
+  "Cozinha: móveis, bancada e lava-loiça (gama média)",
+  "Casas de banho: sanitas, lavatórios, bases de duche e torneiras",
+  "Redes de água, esgotos, eletricidade e telecomunicações",
+  "Água quente com kit solar térmico de 300 L (2 painéis)",
+  "Ar condicionado multi-split",
+];
+
+export const NAO_INCLUI = [
+  "Terreno",
+  "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",
+  "Roupeiros (orçamentados à parte, se quiseres)",
+  "Painéis fotovoltaicos para produzir eletricidade",
+  "Portão da garagem",
+  "Muros, portões exteriores, caminhos, jardim e deck",
+  "Pala ou pérgola do alpendre",
+  "Piscina (opcional, valor indicado acima)",
+  "Taxas da câmara e ligações às redes públicas",
+  "Mobiliário e decoração",
+];

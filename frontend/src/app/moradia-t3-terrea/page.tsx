@@ -4,7 +4,7 @@ import s from "./t3.module.css";
 import Reveal from "./Reveal";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
-  MARCOS, TAREFAS, SEMANAS, curvaS, eur,
+  MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
 } from "./dados";
 
 const URL = "https://casaslsf.com/moradia-t3-terrea";
@@ -153,9 +153,9 @@ export default function Page() {
         <div className={s.rooms}>
           {[
             ["Sala, jantar e cozinha", "51,0 m²", "Um só espaço aberto para o jardim e o alpendre"],
-            ["Suíte", "14,0 m²", "Com casa de banho e closet"],
-            ["Quarto 2", "12,5 m²", "Roupeiro embutido"],
-            ["Quarto 3", "12,5 m²", "Roupeiro embutido"],
+            ["Suíte", "14,0 m²", "Com casa de banho e espaço de closet"],
+            ["Quarto 2", "12,5 m²", "Com espaço para roupeiro"],
+            ["Quarto 3", "12,5 m²", "Com espaço para roupeiro"],
             ["Escritório", "7,6 m²", "Para trabalhar em casa"],
             ["Casas de banho", "2", "Com base de duche"],
             ["Lavandaria + arrumos", "10,7 m²", "Longe da zona social"],
@@ -209,6 +209,23 @@ export default function Page() {
           <div className={s.opt}><span>Opcional: piscina com deck</span><b>+ {eur(PISCINA)}</b></div>
         </div>
         <p className={s.note}>Estimativa feita sobre a planta de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
+      </section>
+
+      {/* INCLUI */}
+      <section className={s.block} data-reveal>
+        <span className={s.kicker}>Sem surpresas</span>
+        <h2>O que está incluído e o que não está</h2>
+        <div className={s.incl}>
+          <div className={s.glass}>
+            <h3 className={s.inTitle}>Incluído no valor</h3>
+            <ul className={s.yes}>{INCLUI.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+          <div className={s.glass}>
+            <h3 className={s.outTitle}>Não incluído</h3>
+            <ul className={s.no}>{NAO_INCLUI.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </div>
+        <p className={s.note}>Tudo o que não está incluído pode entrar na tua proposta: diz-nos o que queres e orçamentamos.</p>
       </section>
 
       {/* MARCOS */}
@@ -271,6 +288,7 @@ export default function Page() {
             ["O terreno está incluído?", "Não. O valor é da casa, do projeto e do licenciamento. Se ainda não tens terreno, ajudamos-te a avaliar um antes de o comprares."],
             ["Posso mudar a planta?", "Sim. Rodamos a casa conforme a orientação do teu terreno e ajustamos divisões e acabamentos no projeto."],
             ["O preço pode mudar?", "Esta é uma estimativa sobre a planta de estudo. O valor fecha-se na proposta para o teu terreno, antes de pagares o sinal."],
+            ["Os eletrodomésticos e os roupeiros estão incluídos?", "Não. A cozinha vem com móveis, bancada e lava-loiça; os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
             ["E a piscina e os muros?", "A piscina é opcional e está indicada à parte. Muros e arranjos exteriores dependem do terreno e são orçamentados na proposta."],
             ["Uma casa em aço aguenta sismos?", "A estrutura é calculada pelo Eurocódigo 8, a norma europeia para sismos, e é muito mais leve do que uma casa de betão."],
           ].map(([q, a]) => (
