@@ -140,7 +140,7 @@
 .final p { color: #a9b3bf; margin-bottom: 1.6rem; }
 .final small { display: block; margin-top: 1.4rem; color: #6c7682; }
 
-@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translateY(-2%); } }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -154,7 +154,7 @@
   .heroCard { padding: 1.4rem; background: rgba(10, 14, 20, 0.7); }
   .hero { padding-top: 46svh; }
   .heroDesk { display: none; }
-  .heroMob { display: block; object-position: center top; height: 62svh !important; }
+  .heroMob { display: block; object-position: center top; height: 62svh !important; animation: none; }
   .heroShade { background: linear-gradient(180deg, rgba(7,9,12,0.1) 0%, rgba(7,9,12,0.2) 40%, #07090c 62svh); }
   .marco { grid-template-columns: 70px 1fr; }
 }

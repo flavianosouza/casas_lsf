@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/webp"],
+    qualities: [75, 88, 90],
   },
 };
 
