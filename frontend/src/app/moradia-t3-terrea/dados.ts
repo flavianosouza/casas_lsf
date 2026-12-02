@@ -1,0 +1,76 @@
+// Dados da moradia T3 térrea (Viral 05). Fonte: Orcamento_LSF_Viral05_T3_terrea.xlsx (30/11/2026),
+// estimativa sobre a planta de estudo. Valores sem IVA, salvo indicação.
+
+export const CAPITULOS = [
+  { n: 1, nome: "Estaleiro", valor: 3000, inclui: "Montagem do estaleiro, ligações provisórias, segurança e seguros" },
+  { n: 2, nome: "Movimento de terras", valor: 3678, inclui: "Limpeza, escavação e regularização do terreno da implantação" },
+  { n: 3, nome: "Fundação", valor: 27864, inclui: "Laje de fundação em betão armado com isolamento" },
+  { n: 4, nome: "Estrutura LSF", valor: 28731.39, inclui: "Perfis de aço galvanizado calculados, montagem e projeto de execução" },
+  { n: 5, nome: "Envolvente exterior", valor: 15037.5, inclui: "Placas, isolamento térmico e ETICS (capoto) em toda a fachada" },
+  { n: 6, nome: "Cobertura", valor: 11494.56, inclui: "Estrutura, isolamento, impermeabilização e rufos" },
+  { n: 7, nome: "Pavimentos", valor: 8666.8, inclui: "Pavimento flutuante nas zonas secas e cerâmico nas casas de banho" },
+  { n: 8, nome: "Paredes interiores e tetos", valor: 31482.93, inclui: "Gesso cartonado, isolamento acústico, tetos falsos e pintura" },
+  { n: 9, nome: "Caixilharias e serralharias", valor: 18548.66, inclui: "Janelas com vidro duplo, estores, porta de entrada e portão da garagem" },
+  { n: 10, nome: "Carpintarias", valor: 12996.28, inclui: "Portas interiores, roupeiros e móveis de cozinha" },
+  { n: 11, nome: "Louças", valor: 3589.18, inclui: "Sanitas, lavatórios, bases de duche e torneiras" },
+  { n: 12, nome: "Águas, esgotos e água quente", valor: 8435, inclui: "Redes completas e produção de água quente" },
+  { n: 13, nome: "Eletricidade, ITED e certificações", valor: 15424.28, inclui: "Quadro, tomadas, iluminação, telecomunicações e certificados" },
+  { n: 14, nome: "AVAC e ventilação", valor: 3615.02, inclui: "Ventilação das casas de banho e cozinha, pré-instalação de AC" },
+  { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
+] as const;
+
+export const TOTAL_CASA = 193163.6; // sem IVA
+export const PROJETO = 10000; // projeto e licenciamento, sem IVA
+export const IVA = 46727.63;
+export const VALOR_GLOBAL = 249891.23; // casa + projeto, com IVA
+export const PISCINA = 29914.65; // opcional, com IVA
+
+// Marcos de pagamento (proposta; percentagens do valor global)
+export const MARCOS = [
+  { pct: 15, titulo: "Adjudicação", texto: "Sinal. Arrancamos o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
+  { pct: 15, titulo: "Fundação pronta", texto: "Licença emitida, terreno preparado e laje de fundação concluída." },
+  { pct: 20, titulo: "Estrutura LSF montada", texto: "Todo o esqueleto de aço em pé, nivelado e aparafusado." },
+  { pct: 20, titulo: "Casa fechada", texto: "Cobertura, janelas e fachada com ETICS: a casa já não apanha chuva." },
+  { pct: 15, titulo: "Interiores", texto: "Redes de água e eletricidade, paredes e tetos em gesso cartonado." },
+  { pct: 10, titulo: "Acabamentos", texto: "Pavimentos, cozinha, portas, roupeiros e louças instalados." },
+  { pct: 5, titulo: "Entrega das chaves", texto: "Vistoria contigo, limpeza final e documentação entregue." },
+] as const;
+
+// Cronograma da obra (semanas) com os capítulos que cada tarefa consome
+export const TAREFAS = [
+  { nome: "Estaleiro e terras", ini: 1, fim: 2, caps: [1, 2], cor: "#7c8796" },
+  { nome: "Fundação", ini: 2, fim: 5, caps: [3], cor: "#9aa5b1" },
+  { nome: "Estrutura LSF", ini: 6, fim: 9, caps: [4], cor: "#178FC6" },
+  { nome: "Cobertura", ini: 9, fim: 11, caps: [6], cor: "#3da9d4" },
+  { nome: "Fachada ETICS", ini: 10, fim: 15, caps: [5], cor: "#5bbde0" },
+  { nome: "Janelas e portas exteriores", ini: 11, fim: 13, caps: [9], cor: "#22c3a6" },
+  { nome: "Redes: água, luz, AVAC", ini: 10, fim: 17, caps: [12, 13, 14], cor: "#a78bfa" },
+  { nome: "Paredes e tetos", ini: 13, fim: 19, caps: [8], cor: "#F07D17" },
+  { nome: "Pavimentos", ini: 17, fim: 20, caps: [7], cor: "#f59e0b" },
+  { nome: "Carpintarias e louças", ini: 19, fim: 22, caps: [10, 11], cor: "#eab308" },
+  { nome: "Limpeza e entrega", ini: 23, fim: 24, caps: [16], cor: "#10b981" },
+] as const;
+
+export const SEMANAS = 24;
+
+/** Curva S: percentagem acumulada do custo da casa no fim de cada semana. */
+export function curvaS(): number[] {
+  const porCap = new Map<number, number>(CAPITULOS.map((c) => [c.n, c.valor]));
+  const semana = new Array(SEMANAS + 1).fill(0);
+  for (const t of TAREFAS) {
+    const v = t.caps.reduce((s, c) => s + (porCap.get(c) ?? 0), 0);
+    const n = t.fim - t.ini + 1;
+    for (let w = t.ini; w <= t.fim; w++) semana[w] += v / n;
+  }
+  const total = semana.reduce((a, b) => a + b, 0);
+  const acc: number[] = [0];
+  let s = 0;
+  for (let w = 1; w <= SEMANAS; w++) {
+    s += semana[w];
+    acc.push((s / total) * 100);
+  }
+  return acc;
+}
+
+export const eur = (v: number) =>
+  v.toLocaleString("pt-PT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
