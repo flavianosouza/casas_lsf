@@ -5,7 +5,7 @@ export const CAPITULOS = [
   { n: 1, nome: "Estaleiro", valor: 3000, inclui: "Montagem do estaleiro, ligações provisórias, segurança e seguros" },
   { n: 2, nome: "Movimento de terras", valor: 3678, inclui: "Limpeza, escavação e regularização do terreno da implantação" },
   { n: 3, nome: "Fundação", valor: 27864, inclui: "Laje de fundação em betão armado com isolamento" },
-  { n: 4, nome: "Estrutura LSF", valor: 28731.39, inclui: "Perfis de aço galvanizado calculados, montagem e projeto de execução" },
+  { n: 4, nome: "Estrutura LSF", valor: 57570, inclui: "Perfis de aço galvanizado calculados, montagem e projeto de execução" },
   { n: 5, nome: "Envolvente exterior", valor: 15037.5, inclui: "Placas, isolamento térmico e ETICS (capoto) em toda a fachada, numa cor" },
   { n: 6, nome: "Cobertura", valor: 11494.56, inclui: "Cobertura em painel sanduíche, com remates e rufos" },
   { n: 7, nome: "Pavimentos", valor: 8666.8, inclui: "Pavimento flutuante nas zonas secas e cerâmico nas casas de banho" },
@@ -19,10 +19,10 @@ export const CAPITULOS = [
   { n: 16, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final e telas finais" },
 ] as const;
 
-export const TOTAL_CASA = 184781.5; // sem IVA
+export const TOTAL_CASA = 213620.11; // sem IVA
 export const PROJETO = 10000; // projeto e licenciamento, sem IVA
-export const IVA = 44799.75;
-export const VALOR_GLOBAL = 239581.25; // casa + projeto, com IVA
+export const IVA = 51432.63;
+export const VALOR_GLOBAL = 275052.74; // casa + projeto, com IVA
 export const PISCINA = 29914.65; // opcional, com IVA
 
 // Marcos de pagamento (proposta; percentagens do valor global)
