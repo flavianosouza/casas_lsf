@@ -7,10 +7,10 @@ export const CAPITULOS = [
   { n: 3, nome: "Fundação", valor: 13200, inclui: "Laje de fundação em betão armado com isolamento e impermeabilização, por baixo da casa e da varanda" },
   { n: 4, nome: "Estrutura LSF", valor: 42491.84, inclui: "Os pórticos em A, as empenas, as paredes interiores e a laje do mezanino em aço galvanizado, com montagem e projeto de execução" },
   { n: 5, nome: "Empena norte e andaimes", valor: 7055.62, inclui: "Isolamento térmico pelo exterior (ETICS) e pintura na empena norte, soleiras, peitoris e andaimes de toda a obra" },
-  { n: 6, nome: "Cobertura", valor: 13974, inclui: "As duas águas em painel sanduíche escuro, do chão ao cume, com cumeeira e remates" },
+  { n: 6, nome: "Cobertura", valor: 19398, inclui: "As duas águas em painel sanduíche escuro, do chão ao cume, com cumeeira e remates" },
   { n: 7, nome: "Pavimentos e deck", valor: 10026.6, inclui: "Betonilha, vinílico em toda a casa, cerâmico na casa de banho (material até 15 €/m²), rodapé e deck da varanda" },
   { n: 8, nome: "Paredes, forros e tetos", valor: 17133, inclui: "Lã mineral, forro das águas por dentro, gesso cartonado, teto falso, cerâmico na casa de banho e pintura" },
-  { n: 9, nome: "Caixilharias e guardas", valor: 16607.75, inclui: "Empena sul toda em vidro duplo com porta de correr, janelas a norte, 2 estores térmicos e guardas do mezanino e da escada" },
+  { n: 9, nome: "Caixilharias e guardas", valor: 12881.08, inclui: "Empena sul toda em vidro duplo com porta de correr, janelas a norte, 2 estores térmicos e guardas do mezanino e da escada" },
   { n: 10, nome: "Carpintarias e escada", valor: 2927.95, inclui: "Escada em espinha com degraus de madeira maciça, 2 portas interiores e móvel da casa de banho" },
   { n: 11, nome: "Louças", valor: 1600, inclui: "Sanita, lavatório, duche e resguardo" },
   { n: 12, nome: "Águas, esgotos e água quente", valor: 7000, inclui: "Redes de água e esgotos e kit solar térmico (água quente)" },
@@ -19,10 +19,10 @@ export const CAPITULOS = [
   { n: 15, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final de obra" },
 ] as const;
 
-export const TOTAL_CASA = 147955.91; // sem IVA
+export const TOTAL_CASA = 149653.24; // sem IVA
 export const PROJETO = 10000; // projeto, especialidades, licenciamento e topografia, sem IVA
-export const IVA = 36329.86;
-export const VALOR_GLOBAL = 194285.77; // casa + projeto, com IVA
+export const IVA = 36720.24;
+export const VALOR_GLOBAL = 196373.48; // casa + projeto, com IVA
 
 export const MARCOS = [
   { pct: 15, titulo: "Adjudicação: travas o preço", texto: "Sinal de 15%. Travamos o preço da tua cabana e arrancamos já o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
@@ -101,7 +101,7 @@ export const INCLUI = [
 
 export const NAO_INCLUI = [
   "Terreno",
-  "Forro de pinho e guardas em vidro, como nas imagens (opções orçamentadas na proposta)",
+  "Forro de pinho, como nas imagens (opção orçamentada na proposta)",
   "Salamandra",
   "Móveis de cozinha, bancada e lava-loiça",
   "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",

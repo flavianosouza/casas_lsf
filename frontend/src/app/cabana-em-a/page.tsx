@@ -216,7 +216,7 @@ export default function Page() {
           <div><span>Projeto de arquitetura, especialidades e licenciamento</span><b>{eur(PROJETO)}</b></div>
           <div><span>IVA</span><b>{eur(IVA)}</b></div>
           <div className={s.grand}><span>Valor global estimado, com IVA</span><b>{eur(VALOR_GLOBAL)}</b></div>
-          <div className={s.opt}><span>Opcionais: forro de pinho, guardas em vidro e salamandra</span><b>orçamentados à parte</b></div>
+          <div className={s.opt}><span>Opcionais: forro de pinho e salamandra</span><b>orçamentados à parte</b></div>
         </div>
         <p className={s.note}>Estimativa feita sobre o modelo de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
       </section>
