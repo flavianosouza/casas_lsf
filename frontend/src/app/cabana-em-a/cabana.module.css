@@ -201,3 +201,25 @@
   .hero360Shade { height: 34%; }
 }
 .hero360Topo { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(180deg, rgba(7, 9, 12, 0.7), transparent); pointer-events: none; z-index: 4; }
+
+/* cabeçalho v2: 360° limpo em cima, faixa do preço por baixo (por onde se rola a página) */
+.hero360 { height: auto; min-height: 0; overflow: visible; background: #07090c; }
+.h360Box { position: relative; height: calc(100svh - 158px); min-height: 380px; overflow: hidden; background: #0b0d10 url("/visita-3d/cabana-em-a/fora-dia.webp") center / cover; }
+.hero360Card { position: relative; left: auto; bottom: auto; translate: none; width: 100%; max-width: 1180px; margin: 0 auto; border-radius: 0; border: 0; border-top: 1px solid rgba(255,255,255,.08); background: #07090c; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0.7rem 0.9rem 0.6rem; animation: none; }
+.hero360Card .pill { display: none; }
+.hero360Card h1 { font-size: 1.15rem; margin: 0 0 0.15rem; }
+.h360Preco { margin-bottom: 0.5rem; gap: 0 0.6rem; }
+.h360Preco strong { font-size: 1.3rem; }
+.h360Preco small { font-size: 0.7rem; }
+.hero360Card .ctas { flex-wrap: nowrap; gap: 0.5rem; }
+.hero360Card .ctas a { flex: 1 1 0; padding: 0.65rem 0.4rem; font-size: 0.86rem; border-radius: 12px; }
+.h360Desce { margin-top: 0.4rem; font-size: 0.72rem; }
+@media (min-width: 900px) {
+  .h360Box { height: calc(100svh - 104px); }
+  .hero360Card { left: auto; width: 100%; bottom: auto; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0 1.6rem; padding: 0.9rem 1.2rem; }
+  .hero360Card h1 { font-size: 1.35rem; margin: 0; }
+  .h360Preco { margin: 0; flex-direction: column; align-items: flex-start; }
+  .hero360Card .ctas { justify-content: flex-end; }
+  .hero360Card .ctas a { flex: 0 0 auto; padding: 0.8rem 1.4rem; }
+  .h360Desce { grid-column: 1 / -1; margin-top: 0.3rem; }
+}

@@ -4,7 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// páginas onde o menu se esconde ao rolar para baixo e volta ao rolar para cima
+const ESCONDE_AO_ROLAR = ["/cabana-em-a"];
 
 const links = [
   { href: "/plantas", label: "Plantas" },
@@ -17,9 +20,23 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [escondido, setEscondido] = useState(false);
+  const ultimo = useRef(0);
+  const esconde = ESCONDE_AO_ROLAR.includes(pathname ?? "");
+  useEffect(() => {
+    if (!esconde) { setEscondido(false); return; }
+    const f = () => {
+      const y = window.scrollY, d = y - ultimo.current;
+      if (Math.abs(d) < 6) return;
+      setEscondido(d > 0 && y > 60);
+      ultimo.current = y;
+    };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, [esconde]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 backdrop-blur-xl">
+    <nav className={`fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 backdrop-blur-xl transition-transform duration-300 ${escondido && !open ? "-translate-y-full" : ""}`}>
       <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
         {/* Logo */}
         <Link href="/" className="hover:opacity-80 transition-opacity">

@@ -150,8 +150,8 @@ export default function Pano360({ inicio, onFechar, onMudar, embutido }: Props) 
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    // na página de vendas o cartão tapa a parte de baixo: o horizonte sobe para 36% da altura, para os pontos ficarem à vista
-    const janela = () => { const w = el.clientWidth, h = el.clientHeight; if (embutido) cam.setViewOffset(w, h * 1.28, 0, h * 0.28, w, h); };
+    // na página de vendas o horizonte sobe um pouco, para se ver mais casa e menos chão
+    const janela = () => { const w = el.clientWidth, h = el.clientHeight; if (embutido) cam.setViewOffset(w, h * 1.08, 0, h * 0.08, w, h); };
     janela();
     if (embutido && el.clientWidth < el.clientHeight) { estado.current.fov = estado.current.alvoFov = 104; }   // ao alto, abre o ângulo para caber a casa
     const ro = new ResizeObserver(() => { r.setSize(el.clientWidth, el.clientHeight); cam.aspect = el.clientWidth / el.clientHeight; janela(); cam.updateProjectionMatrix(); });

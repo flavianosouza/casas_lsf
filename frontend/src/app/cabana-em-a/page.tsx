@@ -100,9 +100,10 @@ export default function Page() {
 
       {/* CABEÇALHO: VISITA 360° */}
       <section className={s.hero360}>
-        <Hero360 />
-        <div className={s.hero360Shade} />
-        <div className={s.hero360Topo} />
+        <div className={s.h360Box}>
+          <Hero360 />
+          <div className={s.hero360Topo} />
+        </div>
         <div className={s.hero360Card}>
           <span className={s.pill}>A cabana do vídeo do @obras_net</span>
           <h1>Entra na cabana em A. <em>Anda lá dentro.</em></h1>
@@ -114,7 +115,7 @@ export default function Page() {
             <a href={WA(MSG)} className={s.btnMain}>Quero esta cabana</a>
             <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
           </div>
-          <a href="#numeros" className={s.h360Desce}>Planta, orçamento e pagamentos</a>
+          <a href="#numeros" className={s.h360Desce}>Desliza aqui para ver a planta, o orçamento e os pagamentos</a>
         </div>
       </section>
 
