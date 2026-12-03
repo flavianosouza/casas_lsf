@@ -34,15 +34,73 @@ function uvParaVec(u: number, v: number, raio = 400) {
   return new THREE.Vector3(Math.cos(phi) * Math.sin(theta), Math.cos(theta), Math.sin(phi) * Math.sin(theta)).multiplyScalar(raio);
 }
 
+// vetor do mundo da casa (dx, dy, dz) -> referencial 3D do ponto p (o mesmo de uvParaVec)
+function mundoParaRef(p: Ponto, dx: number, dy: number, dz: number) {
+  const yaw = p.yaw * RAD;
+  const f = dx * -Math.sin(yaw) + dy * Math.cos(yaw);
+  const r = dx * Math.cos(yaw) + dy * Math.sin(yaw);
+  return new THREE.Vector3(-f, dz, -r);
+}
+// direção horizontal no referencial de `a` -> longitude (graus) no referencial de `b`
+function lonEntreRefs(a: Ponto, b: Ponto, lon: number) {
+  const x = Math.cos(lon * RAD), z = Math.sin(lon * RAD);
+  const ya = a.yaw * RAD, yb = b.yaw * RAD;
+  const f = -x, r = -z;
+  const wx = f * -Math.sin(ya) + r * Math.cos(ya), wy = f * Math.cos(ya) + r * Math.sin(ya);
+  const fb = wx * -Math.sin(yb) + wy * Math.cos(yb), rb = wx * Math.cos(yb) + wy * Math.sin(yb);
+  return Math.atan2(-rb, -fb) / RAD;
+}
+const menorArco = (de: number, para: number) => de + ((((para - de) % 360) + 540) % 360) - 180;
+
+// malha do 360° com relevo: cada vértice vai para a distância real (mapa de profundidade do modelo 3D),
+// o que permite andar com a câmara de um ponto ao outro em vez de saltar
+function grelha(nu = 256, nv = 128) {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = i / nu, v = j / nv, phi = u * 2 * Math.PI, th = v * Math.PI;
+    pos.push(Math.cos(phi) * Math.sin(th), Math.cos(th), Math.sin(phi) * Math.sin(th)); uv.push(u, 1 - v);
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 40);
+  return g;
+}
+const VERT = `uniform sampler2D prof; uniform float temProf; varying vec2 vUv;
+void main(){ vUv = uv; float s = texture2D(prof, uv).r; float d = temProf > 0.5 ? clamp(30.0 * s * s, 0.45, 30.0) : 30.0;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position * d, 1.0); }`;
+const FRAG = `uniform sampler2D mapa; uniform float opacidade; varying vec2 vUv;
+void main(){ gl_FragColor = vec4(texture2D(mapa, vUv).rgb, opacidade); }`;
+function material(transparente: boolean) {
+  return new THREE.ShaderMaterial({
+    uniforms: { mapa: { value: null }, prof: { value: null }, temProf: { value: 0 }, opacidade: { value: transparente ? 0 : 1 } },
+    vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: transparente, depthTest: !transparente, depthWrite: !transparente,
+  });
+}
+const carregaTx = (url: string, cor: boolean) => new Promise<THREE.Texture | null>((ok) => {
+  new THREE.TextureLoader().load(url, (t) => {
+    t.colorSpace = THREE.NoColorSpace;
+    if (cor) t.anisotropy = 8; else { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; }
+    ok(t);
+  }, undefined, () => ok(null));
+});
+const profDe = (p: Ponto) => p.img.replace("/360/", "/360/prof/").replace(".webp", ".png");
+
 type Props = { inicio: string; onFechar: () => void; onMudar?: (p: Ponto) => void };
+type Mundo = { r?: THREE.WebGLRenderer; cam?: THREE.PerspectiveCamera; mA?: THREE.ShaderMaterial; mB?: THREE.ShaderMaterial; meshB?: THREE.Mesh };
 
 export default function Pano360({ inicio, onFechar, onMudar }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const marcas = useRef<Record<string, HTMLButtonElement | null>>({});
   const [atual, setAtual] = useState(inicio);
   const [aCarregar, setACarregar] = useState(true);
-  const estado = useRef({ lon: 180, lat: 0, fov: 75, alvoFov: 75, arrasto: null as null | { x: number; y: number; lon: number; lat: number }, vel: 0, giro: false, giroBase: null as null | number });
-  const mundo = useRef<{ r?: THREE.WebGLRenderer; cena?: THREE.Scene; cam?: THREE.PerspectiveCamera; mat?: THREE.MeshBasicMaterial; mat2?: THREE.MeshBasicMaterial; esf2?: THREE.Mesh }>({});
+  const estado = useRef({ lon: 180, lat: 0, fov: 75, alvoFov: 75, arrasto: null as null | { x: number; y: number; lon: number; lat: number }, vel: 0, giro: false, giroBase: null as null | number,
+    pos: new THREE.Vector3(), anim: null as null | ((agora: number) => void), ocupado: false });
+  const mundo = useRef<Mundo>({});
   const p = PONTOS.find((x) => x.id === atual)!;
 
   // montar o three.js uma vez
@@ -51,85 +109,65 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     const r = new THREE.WebGLRenderer({ antialias: true });
     r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.setSize(el.clientWidth, el.clientHeight);
-    r.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(r.domElement);
     const cena = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(75, el.clientWidth / el.clientHeight, 1, 1000);
-    const g = new THREE.SphereGeometry(500, 96, 64);
-    g.scale(-1, 1, 1);
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 1 });
-    const mat2 = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
-    cena.add(new THREE.Mesh(g, mat));
-    const esf2 = new THREE.Mesh(g, mat2);
-    esf2.renderOrder = 1;
-    cena.add(esf2);
-    mundo.current = { r, cena, cam, mat, mat2, esf2 };
+    const cam = new THREE.PerspectiveCamera(75, el.clientWidth / el.clientHeight, 0.05, 200);
+    const g = grelha();
+    const mA = material(false), mB = material(true);
+    const meshA = new THREE.Mesh(g, mA); meshA.frustumCulled = false; cena.add(meshA);
+    const meshB = new THREE.Mesh(g, mB); meshB.frustumCulled = false; meshB.renderOrder = 1; meshB.visible = false; meshB.matrixAutoUpdate = false; cena.add(meshB);
+    mundo.current = { r, cam, mA, mB, meshB };
 
     let raf = 0;
     const alvo = new THREE.Vector3();
     const v = new THREE.Vector3();
-    const tick = () => {
+    const tick = (agora: number) => {
       const e = estado.current;
-      if (!e.arrasto && Math.abs(e.vel) > 0.01) { e.lon += e.vel; e.vel *= 0.92; }
+      if (e.anim) e.anim(agora);
+      else if (!e.arrasto && Math.abs(e.vel) > 0.01) { e.lon += e.vel; e.vel *= 0.92; }
       e.lat = Math.max(-85, Math.min(85, e.lat));
       e.fov += (e.alvoFov - e.fov) * 0.15;
       cam.fov = e.fov;
       cam.updateProjectionMatrix();
       const phi = (90 - e.lat) * RAD, th = e.lon * RAD;
-      alvo.set(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th));
+      cam.position.copy(e.pos);
+      alvo.set(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)).add(e.pos);
       cam.lookAt(alvo);
       r.render(cena, cam);
       // posicionar as marcas dos pontos vizinhos
       const w = el.clientWidth, h = el.clientHeight;
-      for (const [id, b] of Object.entries(marcas.current)) {
+      for (const b of Object.values(marcas.current)) {
         if (!b) continue;
-        const pos = (b.dataset.u && b.dataset.v) ? uvParaVec(+b.dataset.u, +b.dataset.v) : null;
+        const pos = (b.dataset.u && b.dataset.v) ? uvParaVec(+b.dataset.u, +b.dataset.v, 20) : null;
         if (!pos) continue;
         v.copy(pos).project(cam);
-        const vis = v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
+        const vis = !e.ocupado && v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
         b.style.opacity = vis ? "1" : "0";
         b.style.pointerEvents = vis ? "auto" : "none";
         b.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px) translate(-50%, -50%)`;
-        void id;
       }
       raf = requestAnimationFrame(tick);
     };
-    tick();
+    raf = requestAnimationFrame(tick);
     const ro = new ResizeObserver(() => { r.setSize(el.clientWidth, el.clientHeight); cam.aspect = el.clientWidth / el.clientHeight; cam.updateProjectionMatrix(); });
     ro.observe(el);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); r.dispose(); g.dispose(); mat.dispose(); mat2.dispose(); el.removeChild(r.domElement); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); r.dispose(); g.dispose(); mA.dispose(); mB.dispose(); el.removeChild(r.domElement); };
   }, []);
 
-  // carregar a imagem do ponto atual (com transição)
+  // primeira imagem
   useEffect(() => {
-    const m = mundo.current;
-    if (!m.mat || !m.mat2) return;
     let cancel = false;
-    new THREE.TextureLoader().load(p.img, (tx) => {
-      if (cancel) return;
-      tx.colorSpace = THREE.SRGBColorSpace;
-      tx.anisotropy = 8;
-      const primeira = !m.mat!.map;
-      if (primeira) {
-        m.mat!.map = tx; m.mat!.needsUpdate = true;
-        estado.current.lon = p.olhar ?? 180; estado.current.lat = p.olharLat ?? 0; // olhar para o melhor ângulo
-        setACarregar(false);
-        return;
-      }
-      m.mat2!.map = tx; m.mat2!.needsUpdate = true; m.mat2!.opacity = 0;
-      const t0 = performance.now();
-      const fade = () => {
-        const k = Math.min(1, (performance.now() - t0) / 650);
-        m.mat2!.opacity = k;
-        estado.current.alvoFov = 75;
-        if (k < 1) requestAnimationFrame(fade);
-        else { const velho = m.mat!.map; m.mat!.map = tx; m.mat!.needsUpdate = true; m.mat2!.opacity = 0; m.mat2!.map = null; velho?.dispose(); setACarregar(false); }
-      };
-      fade();
+    const p0 = PONTOS.find((x) => x.id === inicio)!;
+    Promise.all([carregaTx(p0.img, true), carregaTx(profDe(p0), false)]).then(([cor, prof]) => {
+      const m = mundo.current;
+      if (cancel || !m.mA || !cor) return;
+      m.mA.uniforms.mapa.value = cor; m.mA.uniforms.prof.value = prof; m.mA.uniforms.temProf.value = prof ? 1 : 0;
+      estado.current.lon = p0.olhar ?? 180; estado.current.lat = p0.olharLat ?? 0; // olhar para o melhor ângulo
+      setACarregar(false);
     });
-    onMudar?.(p);
     return () => { cancel = true; };
-  }, [p, onMudar]);
+  }, [inicio]);
+  useEffect(() => { onMudar?.(p); }, [p, onMudar]);
 
   // arrastar, rodar a roda, beliscar
   useEffect(() => {
@@ -195,17 +233,48 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     setGiro(true);
   };
 
-  const ir = (id: string) => {
+  // andar até outro ponto: a câmara desloca-se dentro do 360° com relevo enquanto o ponto seguinte aparece
+  const ir = async (id: string) => {
+    const e = estado.current, m = mundo.current;
+    if (e.ocupado || !m.mA || !m.mB || !m.meshB) return;
     const q = PONTOS.find((x) => x.id === id)!;
-    // ao chegar, continuar a olhar na direção em que se andou
-    // ao chegar, olhar para o melhor ângulo do ponto (ou, sem ele, na direção em que se andou)
-    const { u } = dirParaUV(q, q.x - p.x, q.y - p.y, 0);
-    estado.current.alvoFov = 55;
-    estado.current.vel = 0;
-    estado.current.lon = q.olhar ?? u * 360;
-    estado.current.lat = q.olharLat ?? 0;
-    setACarregar(true);
-    setAtual(id);
+    e.ocupado = true; e.vel = 0;
+    const [cor, prof] = await Promise.all([carregaTx(q.img, true), carregaTx(profDe(q), false)]);
+    if (!cor) { e.ocupado = false; return; }
+    const T = mundoParaRef(p, q.x - p.x, q.y - p.y, q.z - p.z);          // onde fica o ponto seguinte, visto daqui
+    const yq = q.yaw * RAD;
+    const ex = mundoParaRef(p, Math.sin(yq), -Math.cos(yq), 0);            // eixo X do ponto seguinte neste referencial
+    const ez = mundoParaRef(p, -Math.cos(yq), -Math.sin(yq), 0);           // eixo Z
+    m.meshB.matrix.makeBasis(ex, new THREE.Vector3(0, 1, 0), ez).setPosition(T);
+    m.mB.uniforms.mapa.value = cor; m.mB.uniforms.prof.value = prof; m.mB.uniforms.temProf.value = prof ? 1 : 0; m.mB.uniforms.opacidade.value = 0;
+    m.meshB.visible = true;
+    const dist = T.length(), dur = Math.max(1100, Math.min(2200, 700 + dist * 260));
+    const lon0 = e.lon, lat0 = e.lat;
+    const lonV = menorArco(lon0, Math.atan2(T.z, T.x) / RAD);              // virar para onde se anda
+    const latV = Math.max(-25, Math.min(25, Math.atan2(T.y, Math.hypot(T.x, T.z)) / RAD * 0.6));
+    const lonFim = menorArco(lonV, lonEntreRefs(q, p, q.olhar ?? 180));      // e chegar a olhar para o melhor ângulo
+    const latFim = q.olharLat ?? 0;
+    const suave = (t: number) => t * t * (3 - 2 * t);
+    let t0 = 0;
+    e.anim = (agora) => {
+      if (!t0) t0 = agora;
+      const t = Math.min(1, (agora - t0) / dur), k = suave(t);
+      e.pos.copy(T).multiplyScalar(k);
+      const a = suave(Math.min(1, t / 0.45)), b = suave(Math.max(0, (t - 0.45) / 0.55));
+      e.lon = lon0 + (lonV - lon0) * a + (lonFim - lonV) * b;
+      e.lat = lat0 + (latV - lat0) * a + (latFim - latV) * b;
+      m.mB!.uniforms.opacidade.value = suave(Math.max(0, Math.min(1, (t - 0.2) / 0.5)));
+      if (t >= 1) {                                                        // chegou: o ponto seguinte passa a ser o atual
+        const velho = [m.mA!.uniforms.mapa.value, m.mA!.uniforms.prof.value] as (THREE.Texture | null)[];
+        m.mA!.uniforms.mapa.value = cor; m.mA!.uniforms.prof.value = prof; m.mA!.uniforms.temProf.value = prof ? 1 : 0;
+        m.meshB!.visible = false; m.mB!.uniforms.mapa.value = null; m.mB!.uniforms.prof.value = null;
+        velho.forEach((x) => x?.dispose());
+        e.pos.set(0, 0, 0);
+        e.lon = lonEntreRefs(p, q, e.lon);
+        e.anim = null; e.ocupado = false;
+        setAtual(id);
+      }
+    };
   };
 
   return (

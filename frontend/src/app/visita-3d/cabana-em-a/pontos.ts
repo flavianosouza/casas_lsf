@@ -29,7 +29,7 @@ export const PONTOS: Ponto[] = [
   { id: "sala_vidro", nome: "Sala, junto ao vidro", divisao: "sala", x: -0.6, y: 0.7, z: R, yaw: 0, olhar: 162, olharLat: -4, img: img("sala_vidro"), vizinhos: ["sala_salamandra", "cozinha", "mez_topo", "varanda_a", "varanda_b"], pronto: true },
   { id: "sala_c", nome: "Sala", divisao: "sala", x: -1.4, y: 2.2, z: R, yaw: 180, img: img("sala_c"), vizinhos: ["sala_vidro", "sala_salamandra", "cozinha", "mez_topo"] },
   { id: "sala_salamandra", nome: "Sala, junto à salamandra", divisao: "sala", x: 2.0, y: 2.6, z: R, yaw: 180, olhar: 198, olharLat: 6, img: img("sala_salamandra"), vizinhos: ["sala_vidro", "cozinha", "mez_topo"], pronto: true },
-  { id: "cozinha", nome: "Cozinha", divisao: "cozinha", x: -0.5, y: 5.3, z: R, yaw: 90, olhar: 176, olharLat: -10, img: img("cozinha"), vizinhos: ["sala_vidro", "sala_salamandra", "mez_topo"], pronto: true },
+  { id: "cozinha", nome: "Cozinha", divisao: "cozinha", x: -0.5, y: 5.3, z: R, yaw: 90, olhar: 150, olharLat: -5, img: img("cozinha"), vizinhos: ["sala_vidro", "sala_salamandra", "mez_topo"], pronto: true },
   { id: "wc", nome: "Casa de banho", divisao: "wc", x: -1.1, y: 7.6, z: R, yaw: 90, img: img("wc"), vizinhos: ["cozinha"] },
   { id: "quarto1_a", nome: "Quarto 1", divisao: "quarto1", x: 1.2, y: 5.6, z: R, yaw: 0, img: img("quarto1_a"), vizinhos: ["quarto1_b", "sala_salamandra"] },
   { id: "quarto1_b", nome: "Quarto 1, junto ao roupeiro", divisao: "quarto1", x: 2.5, y: 6.3, z: R, yaw: 0, img: img("quarto1_b"), vizinhos: ["quarto1_a"] },
