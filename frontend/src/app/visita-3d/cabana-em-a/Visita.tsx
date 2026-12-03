@@ -5,8 +5,12 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUp, MessageCircle, Moon, Sun, X } from "lucide-react";
 import s from "./visita.module.css";
 import { BASE, DIVISOES, PLANTA_H, PLANTA_W, SOL, WHATSAPP } from "./dados";
+import { ENTRADA, PRONTOS } from "./pontos";
+import dynamic from "next/dynamic";
 
-type Fase = "fora" | "entrar" | "planta" | "voar" | "divisao" | "estrutura" | "sol";
+const Pano360 = dynamic(() => import("./Pano360"), { ssr: false });
+
+type Fase = "fora" | "entrar" | "planta" | "voar" | "divisao" | "p360" | "estrutura" | "sol";
 
 const pct = (v: number, t: number) => `${(v / t) * 100}%`;
 
@@ -53,7 +57,8 @@ export default function Visita() {
     setDiv(i);
     setFoto(0);
     if (!d.zona || !el) {
-      setFase("divisao");
+      const e0 = ENTRADA[d.id];
+      setFase(e0 && PRONTOS.has(e0) ? "p360" : "divisao");
       return;
     }
     const r = el.getBoundingClientRect();
@@ -66,7 +71,8 @@ export default function Visita() {
     const sc = Math.min(3.2, Math.min(pr.width / zw, pr.height / zh) * 0.95);
     setAlvo({ tx: r.width / 2 - cx, ty: r.height / 2 - cy, sc });
     setFase("voar");
-    setTimeout(() => setFase("divisao"), 650);
+    const e360 = ENTRADA[d.id];
+    setTimeout(() => setFase(e360 && PRONTOS.has(e360) ? "p360" : "divisao"), 650);
   }, []);
 
   const voltar = useCallback(() => {
@@ -104,7 +110,7 @@ export default function Visita() {
   }, [fase, passo, voltar, entrar]);
 
   const naPlanta = fase === "planta" || fase === "voar";
-  const transf = fase === "voar" || fase === "divisao" ? alvo : null;
+  const transf = fase === "voar" || fase === "divisao" || fase === "p360" ? alvo : null;
   const sol = SOL[estacao];
 
   return (
@@ -235,6 +241,13 @@ export default function Visita() {
           <a className={s.cta} href={WHATSAPP} target="_blank" rel="noopener"><MessageCircle size={16} /> Quero uma casa assim</a>
         </div>
       </div>
+
+      {/* 4b. vista 360° com pontos para andar */}
+      {fase === "p360" && (
+        <div className={s.camada} data-on="true">
+          <Pano360 inicio={ENTRADA[d.id]} onFechar={voltar} />
+        </div>
+      )}
 
       {/* 5. extras */}
       <div className={`${s.camada} ${s.fundoEscuro}`} data-on={fase === "estrutura"}>
