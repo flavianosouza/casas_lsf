@@ -97,6 +97,7 @@ export default function Page() {
   return (
     <main className={s.page}>
       <Reveal />
+      <a href={WA(MSG)} className={s.waFixo} aria-label="Falar no WhatsApp sobre a cabana">WhatsApp</a>
 
       {/* CABEÇALHO: VISITA 360° */}
       <section className={s.hero360}>
@@ -218,6 +219,7 @@ export default function Page() {
           <div><span>IVA</span><b>{eur(IVA)}</b></div>
           <div className={s.grand}><span>Valor global estimado, com IVA</span><b>{eur(VALOR_GLOBAL)}</b></div>
         </div>
+        <p className={s.note}>As imagens e a visita 360° são ilustrações geradas a partir do modelo 3D da casa, com mobília e decoração que não estão incluídas no valor.</p>
         <p className={s.note}>Estimativa feita sobre o modelo de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
         <div className={s.ctas} style={{ marginTop: "1.2rem" }}>
           <a href="/cabana-em-a/orcamento-cabana-em-a.pdf" className={s.btnMain} download>Descarregar o orçamento completo (PDF)</a>
@@ -322,6 +324,7 @@ export default function Page() {
         <div className={s.faq}>
           {[
             ["O terreno está incluído?", "Não. O valor é da cabana, do projeto e do licenciamento. Se ainda não tens terreno, ajudamos-te a avaliar um antes de o comprares."],
+            ["Posso pôr a cabana num terreno rústico?", "Só se a câmara licenciar habitação nesse terreno. Na maior parte dos terrenos rústicos não se pode construir casa; nalguns concelhos o PDM permite, com condições. Antes de comprares um terreno, envia-nos a localização ou a caderneta e vemos contigo o que a câmara deixa construir lá."],
             ["Posso mudar a planta?", "Sim. Rodamos a casa conforme a orientação do teu terreno e ajustamos divisões e acabamentos no projeto."],
             ["A casa fica igual às imagens?", "As imagens mostram a cabana com guardas em vidro, cozinha e mobília; o valor inclui guardas em aço. O valor base inclui o que está na lista de incluídos; o resto são opções que orçamentamos na tua proposta."],
             ["O preço pode mudar?", "Esta é uma estimativa sobre o modelo de estudo. O valor fecha-se na proposta para o teu terreno e, quando pagas o sinal de 15%, fica travado."],
