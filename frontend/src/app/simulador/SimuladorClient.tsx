@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle, Home, MapPin, Ruler, User } from "lucide-react";
 import Link from "next/link";
-import { trackWhatsAppClick } from "@/lib/analytics";
+import { trackWhatsAppClick, trackLeadMeta } from "@/lib/analytics";
 
 export default function SimuladorClient() {
   const [step, setStep] = useState(1);
@@ -48,6 +48,7 @@ export default function SimuladorClient() {
 
       if (response.ok) {
         setIsSuccess(true);
+        trackLeadMeta("simulador");
         // Email notification via Resend
         fetch("/api/notify-lead", {
           method: "POST",

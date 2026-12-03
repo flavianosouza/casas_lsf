@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { trackLeadMeta } from "@/lib/analytics";
 import { ArrowRight, Cpu, CheckCircle, Loader2 } from "lucide-react";
 
 /* ─── Route-based contextual messages ─── */
@@ -137,6 +138,7 @@ export default function ContextualAssistant() {
           origem: "assistente_contextual",
         }),
       }).catch(() => {});
+      trackLeadMeta("assistente");
       setPhase("done");
     } catch {
       setPhase("error");

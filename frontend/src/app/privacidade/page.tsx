@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
           Política de Privacidade
         </h1>
         <p className="text-gray-500 text-sm mb-12">
-          Última atualização: 17 de fevereiro de 2026
+          Última atualização: 2 de dezembro de 2026
         </p>
 
         <div className="space-y-10 text-gray-300 leading-relaxed">
@@ -68,6 +68,7 @@ export default function PrivacidadePage() {
               <li>Contactar o utilizador para seguimento comercial</li>
               <li>Enviar notificações relacionadas com o seu pedido</li>
               <li>Melhorar os nossos serviços e experiência do utilizador</li>
+              <li>Mostrar publicidade relevante sobre os nossos serviços nas plataformas da Meta (Facebook e Instagram) e medir os resultados dessa publicidade</li>
             </ul>
           </section>
 
@@ -77,7 +78,9 @@ export default function PrivacidadePage() {
             <p>
               O tratamento dos dados pessoais baseia-se no consentimento do titular (artigo 6.º, n.º 1, alínea a) do RGPD),
               prestado ao submeter os formulários do site, bem como na execução de diligências pré-contratuais
-              (artigo 6.º, n.º 1, alínea b) do RGPD).
+              (artigo 6.º, n.º 1, alínea b) do RGPD). A publicidade personalizada e a medição de resultados
+              baseiam-se no interesse legítimo da OBRASNET em divulgar os seus serviços a quem já demonstrou interesse
+              (artigo 6.º, n.º 1, alínea f) do RGPD), podendo o titular opor-se a qualquer momento, sem custos.
             </p>
           </section>
 
@@ -85,11 +88,14 @@ export default function PrivacidadePage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">5. Partilha de Dados</h2>
             <p>
-              Os seus dados pessoais não são vendidos, cedidos ou partilhados com terceiros para fins de marketing.
-              Poderão ser partilhados com:
+              Os seus dados pessoais não são vendidos nem cedidos a terceiros. Poderão ser partilhados com:
             </p>
             <ul className="mt-3 space-y-1 list-disc list-inside text-gray-400">
               <li>Prestadores de serviços tecnológicos (alojamento, email) para operação do site</li>
+              <li>Meta Platforms Ireland Ltd. (Facebook e Instagram), para publicidade: o email e o telefone são
+                enviados apenas em formato cifrado (hash), servem só para encontrar a pessoa nas plataformas da Meta
+                e mostrar-lhe anúncios da OBRASNET (ou a pessoas com perfil semelhante), e são eliminados pela Meta
+                após essa correspondência</li>
               <li>Autoridades competentes, quando legalmente exigido</li>
             </ul>
           </section>
@@ -113,7 +119,7 @@ export default function PrivacidadePage() {
               <li><strong className="text-gray-300">Retificação</strong> — corrigir dados inexatos ou incompletos</li>
               <li><strong className="text-gray-300">Apagamento</strong> — solicitar a eliminação dos dados</li>
               <li><strong className="text-gray-300">Portabilidade</strong> — receber os dados num formato estruturado</li>
-              <li><strong className="text-gray-300">Oposição</strong> — opor-se ao tratamento em determinadas circunstâncias</li>
+              <li><strong className="text-gray-300">Oposição</strong> — opor-se ao tratamento, incluindo à utilização dos seus dados para publicidade</li>
               <li><strong className="text-gray-300">Limitação</strong> — solicitar a limitação do tratamento</li>
             </ul>
             <p className="mt-3">
@@ -128,9 +134,10 @@ export default function PrivacidadePage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">8. Cookies</h2>
             <p>
-              Este website pode utilizar cookies essenciais para o funcionamento correto do site.
-              Não utilizamos cookies de rastreamento publicitário de terceiros.
-              Cookies analíticos poderão ser utilizados de forma anonimizada para melhorar a experiência do utilizador.
+              Este website utiliza cookies essenciais para o funcionamento correto do site, cookies analíticos
+              (Google Analytics) para perceber como o site é usado, e o Pixel da Meta, que regista visitas e pedidos
+              de contacto para medir e melhorar a nossa publicidade no Facebook e no Instagram. Pode bloquear ou apagar
+              os cookies nas definições do seu navegador e gerir os anúncios que vê nas definições da sua conta Meta.
             </p>
           </section>
 

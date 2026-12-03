@@ -152,8 +152,12 @@ export default function RootLayout({
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${process.env.NEXT_PUBLIC_META_PIXEL_ID || "PIXEL_ID_AQUI"}');
+            fbq('init', '${process.env.NEXT_PUBLIC_META_PIXEL_ID || "209600556259611"}');
             fbq('track', 'PageView');
+            document.addEventListener('click', function(e){
+              var l = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
+              if (l && window.fbq) fbq('track', 'Contact', { content_name: 'whatsapp', content_category: location.pathname });
+            }, true);
           `}
         </Script>
         <Navbar />
