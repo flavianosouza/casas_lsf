@@ -217,7 +217,6 @@ export default function Page() {
           <div><span>Projeto de arquitetura, especialidades e licenciamento</span><b>{eur(PROJETO)}</b></div>
           <div><span>IVA</span><b>{eur(IVA)}</b></div>
           <div className={s.grand}><span>Valor global estimado, com IVA</span><b>{eur(VALOR_GLOBAL)}</b></div>
-          <div className={s.opt}><span>Opcional: forro de pinho</span><b>orçamentados à parte</b></div>
         </div>
         <p className={s.note}>Estimativa feita sobre o modelo de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
       </section>
@@ -321,7 +320,7 @@ export default function Page() {
           {[
             ["O terreno está incluído?", "Não. O valor é da cabana, do projeto e do licenciamento. Se ainda não tens terreno, ajudamos-te a avaliar um antes de o comprares."],
             ["Posso mudar a planta?", "Sim. Rodamos a casa conforme a orientação do teu terreno e ajustamos divisões e acabamentos no projeto."],
-            ["A casa fica igual às imagens?", "As imagens mostram a cabana com forro de pinho, guardas em vidro, cozinha e mobília. O valor base inclui o que está na lista de incluídos; o resto são opções que orçamentamos na tua proposta."],
+            ["A casa fica igual às imagens?", "As imagens mostram a cabana com guardas em vidro, cozinha e mobília; o valor inclui guardas em aço. O valor base inclui o que está na lista de incluídos; o resto são opções que orçamentamos na tua proposta."],
             ["O preço pode mudar?", "Esta é uma estimativa sobre o modelo de estudo. O valor fecha-se na proposta para o teu terreno e, quando pagas o sinal de 15%, fica travado."],
             ["Posso usar crédito à habitação?", "Sim. Com o terreno e o sinal de 15% fazemos o projeto e o licenciamento; com o projeto aprovado e o orçamento pedes o crédito ao banco. A aprovação é decisão do banco."],
             ["A cozinha, os eletrodomésticos e os roupeiros estão incluídos?", "Não. Deixamos a cozinha com as canalizações e os pontos elétricos prontos; os móveis, a bancada, os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],

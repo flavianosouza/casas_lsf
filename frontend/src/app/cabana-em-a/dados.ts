@@ -9,7 +9,7 @@ export const CAPITULOS = [
   { n: 5, nome: "Empena norte e andaimes", valor: 7055.62, inclui: "Isolamento térmico pelo exterior (ETICS) e pintura na empena norte, soleiras, peitoris e andaimes de toda a obra" },
   { n: 6, nome: "Cobertura", valor: 19398, inclui: "As duas águas em painel sanduíche escuro, do chão ao cume, com cumeeira e remates" },
   { n: 7, nome: "Pavimentos e deck", valor: 10026.6, inclui: "Betonilha, vinílico em toda a casa, cerâmico na casa de banho (material até 15 €/m²), rodapé e deck da varanda" },
-  { n: 8, nome: "Paredes, forros e tetos", valor: 17133, inclui: "Lã mineral, forro das águas por dentro, gesso cartonado, teto falso, cerâmico na casa de banho e pintura" },
+  { n: 8, nome: "Paredes, forros e tetos", valor: 17501, inclui: "Lã mineral, forro das águas em pinho envernizado, gesso cartonado, teto falso, cerâmico na casa de banho e pintura" },
   { n: 9, nome: "Caixilharias e guardas", valor: 12552.76, inclui: "Empena sul toda em vidro duplo com porta de correr, janelas a norte, 2 estores térmicos e guardas do mezanino e da escada" },
   { n: 10, nome: "Carpintarias e escada", valor: 8120.5, inclui: "Escada em espinha de peixe em aço e madeira, com transporte e montagem, 2 portas interiores e móvel da casa de banho" },
   { n: 11, nome: "Louças", valor: 1600, inclui: "Sanita, lavatório, duche e resguardo" },
@@ -19,10 +19,10 @@ export const CAPITULOS = [
   { n: 15, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final de obra" },
 ] as const;
 
-export const TOTAL_CASA = 156467.47; // sem IVA
+export const TOTAL_CASA = 156835.47; // sem IVA
 export const PROJETO = 10000; // projeto, especialidades, licenciamento e topografia, sem IVA
-export const IVA = 38287.52;
-export const VALOR_GLOBAL = 204754.98; // casa + projeto, com IVA
+export const IVA = 38372.16;
+export const VALOR_GLOBAL = 205207.62; // casa + projeto, com IVA
 
 export const MARCOS = [
   { pct: 15, titulo: "Adjudicação: travas o preço", texto: "Sinal de 15%. Travamos o preço da tua cabana e arrancamos já o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
@@ -86,8 +86,9 @@ export const INCLUI = [
   "Fundação, estrutura LSF em A e cobertura em painel sanduíche escuro",
   "Empena sul toda em vidro duplo, com porta de correr para a varanda",
   "Empena norte com isolamento pelo exterior (ETICS) e janelas com vidro duplo",
+  "Isolamento em lã mineral e paredes em gesso cartonado, com pintura",
   "Mezanino com escada em espinha, degraus de madeira maciça e guardas em aço",
-  "Isolamento em lã mineral, forro das águas e paredes em gesso cartonado, com pintura",
+  "Forro das águas em pinho envernizado, por dentro e na varanda, como nas imagens",
   "Pavimento vinílico e cerâmico na casa de banho, com material até 15 €/m² (acima disso pagas só a diferença)",
   "Portas interiores e móvel da casa de banho",
   "Cozinha: canalizações e pontos elétricos prontos para os móveis",
@@ -101,7 +102,6 @@ export const INCLUI = [
 
 export const NAO_INCLUI = [
   "Terreno",
-  "Forro de pinho, como nas imagens (opção orçamentada na proposta)",
   "Móveis de cozinha, bancada e lava-loiça",
   "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",
   "Roupeiros e arrumação embutida por baixo do telhado",
