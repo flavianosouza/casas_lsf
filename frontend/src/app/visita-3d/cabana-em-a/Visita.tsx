@@ -18,6 +18,7 @@ export default function Visita() {
   const [alvo, setAlvo] = useState<{ tx: number; ty: number; sc: number } | null>(null);
   const [estacao, setEstacao] = useState<"verao" | "inverno">("verao");
   const [vista, setVista] = useState(false); // zonas já acenderam uma vez
+  const [carregar, setCarregar] = useState(false); // fotos das divisões só depois de tocar em entrar
   const plantaRef = useRef<HTMLDivElement>(null);
   const palcoRef = useRef<HTMLDivElement>(null);
   const toque = useRef<number | null>(null);
@@ -32,10 +33,9 @@ export default function Visita() {
     };
   }, []);
 
-  // pré-carregar as fotos quando a planta aparece
+  // depois de as zonas acenderem uma vez, ficam só com o contorno
   useEffect(() => {
     if (fase !== "planta") return;
-    DIVISOES.forEach((d) => d.fotos.forEach((f) => { const i = new Image(); i.src = f.src; }));
     const t = setTimeout(() => setVista(true), 2200);
     return () => clearTimeout(t);
   }, [fase]);
@@ -43,6 +43,7 @@ export default function Visita() {
   const entrar = useCallback(() => {
     if (fase !== "fora") return;
     setFase("entrar");
+    setCarregar(true);
     setTimeout(() => setFase("planta"), 2300);
   }, [fase]);
 
@@ -212,12 +213,13 @@ export default function Visita() {
           if (Math.abs(dx) > 45) passo(dx < 0 ? 1 : -1);
         }}
       >
-        {DIVISOES.flatMap((x, i) =>
-          x.fotos.map((p, j) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.src} src={p.src} alt={p.alt} className={`${s.cheia} ${s.foto}`} data-on={fase === "divisao" && i === div && j === foto} loading="lazy" />
-          ))
-        )}
+        {carregar &&
+          DIVISOES.flatMap((x, i) =>
+            x.fotos.map((p, j) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.src} src={p.src} alt={p.alt} className={`${s.cheia} ${s.foto}`} data-on={fase === "divisao" && i === div && j === foto} />
+            ))
+          )}
         <div className={s.sombraBaixo} />
         <div className={s.topo}>
           <button className={s.icone} onClick={voltar} aria-label="Voltar à planta"><X size={18} /></button>
