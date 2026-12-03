@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   description:
     "A cabana em A do @obras_net: entra na visita 360° e anda lá dentro, vê a planta com medidas, o orçamento detalhado por capítulos, os marcos de pagamento e o cronograma da obra. Projeto e licenciamento incluídos.",
   alternates: { canonical: URL },
-  robots: { index: false, follow: false }, // fica fora do Google até o Flaviano aprovar os valores
   openGraph: {
     title: "Cabana em A em LSF — visita 360° e orçamento completos",
     description: "Anda dentro da cabana, vê a planta, o orçamento detalhado e os marcos de pagamento. Construção em aço leve pela OBRASNET.",
