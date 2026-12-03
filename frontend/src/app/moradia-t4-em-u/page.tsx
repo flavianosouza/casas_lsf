@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import s from "./t3.module.css";
 import Reveal from "./Reveal";
+import Hero360 from "./Hero360";
+import WaFixo from "./WaFixo";
+
+// A visita 360° entra no cabeçalho quando as imagens finais (IA) estiverem aprovadas. Até lá fica a foto.
+const HERO_360 = process.env.NEXT_PUBLIC_T4U_360 === "1";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
   MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
@@ -96,8 +101,32 @@ export default function Page() {
     <main className={s.page}>
       <Reveal />
 
-      {/* HERO */}
-      <section className={s.hero}>
+      {HERO_360 && <WaFixo href={WA(MSG)} />}
+
+      {/* CABEÇALHO: VISITA 360° (quando aprovada) */}
+      {HERO_360 && (
+        <section className={s.hero360}>
+          <div className={s.h360Box}>
+            <Hero360 />
+            <div className={s.hero360Topo} />
+          </div>
+          <div className={s.hero360Card}>
+            <h1>Entra na casa em U. <em>Anda lá dentro.</em></h1>
+            <div className={s.h360Preco}>
+              <strong>{eur(VALOR_GLOBAL)}</strong>
+              <small>valor global estimado · com IVA · projeto incluído · sem terreno</small>
+            </div>
+            <div className={s.ctas}>
+              <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
+              <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
+            </div>
+            <a href="#numeros" className={s.h360Desce}>Desliza aqui para ver a planta, o orçamento e os pagamentos</a>
+          </div>
+        </section>
+      )}
+
+      {/* HERO (foto) */}
+      {!HERO_360 && <section className={s.hero}>
         <Image src="/moradia-t4-em-u/vista-dia.webp" alt="Moradia T4 em U vista de cima, com o pátio e a piscina ao centro" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" quality={88} />
         <Image src="/moradia-t4-em-u/vista-dia.webp" alt="" fill priority className={`${s.heroImg} ${s.heroMob}`} sizes="100vw" quality={90} />
         <div className={s.heroShade} />
@@ -116,10 +145,10 @@ export default function Page() {
             <a href="#orcamento" className={s.btnGhost}>Ver o orçamento detalhado</a>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* NÚMEROS */}
-      <section className={s.stats} data-reveal>
+      <section id="numeros" className={s.stats} data-reveal>
         {[
           ["T4 + 1", "suíte, 3 quartos e escritório, 3 casas de banho"],
           ["260 m²", "de construção, com garagem de 25,9 m²"],

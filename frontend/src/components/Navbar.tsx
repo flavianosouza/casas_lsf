@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 // páginas onde o menu se esconde ao rolar para baixo e volta ao rolar para cima
-const ESCONDE_AO_ROLAR = ["/cabana-em-a"];
+const ESCONDE_AO_ROLAR = ["/cabana-em-a", "/moradia-t4-em-u"];
 
 const links = [
   { href: "/plantas", label: "Plantas" },

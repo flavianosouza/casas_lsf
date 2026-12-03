@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import s from "./visita.module.css";
-import { PONTOS, PRONTOS, type Ponto } from "./pontos";
-import { BASE, DIVISOES, PLANTA_H, PLANTA_W } from "./dados";
+import { PONTOS as PONTOS_CABANA, PRONTOS as PRONTOS_CABANA, type Ponto } from "./pontos";
+import { BASE as BASE_CABANA, DIVISOES as DIV_CABANA, PLANTA_H as PH_CABANA, PLANTA_W as PW_CABANA } from "./dados";
+
+/** Dados de uma casa para a vista 360° (a cabana é a casa por omissão; a T4 em U passa os seus). */
+export type Casa360 = { pontos: Ponto[]; base: string; divisoes: { id: string; zona?: [number, number, number, number] }[]; plantaW: number; plantaH: number };
+const CABANA: Casa360 = { pontos: PONTOS_CABANA, base: BASE_CABANA, divisoes: DIV_CABANA, plantaW: PW_CABANA, plantaH: PH_CABANA };
 
 /**
  * Vista 360° (equirretangular) com pontos para andar.
@@ -90,10 +94,13 @@ const carregaTx = (url: string, cor: boolean) => new Promise<THREE.Texture | nul
 });
 const profDe = (p: Ponto) => p.img.replace("/360/", "/360/prof/").replace(".webp", ".png");
 
-type Props = { inicio: string; onFechar: () => void; onMudar?: (p: Ponto) => void; embutido?: boolean };
+type Props = { inicio: string; onFechar: () => void; onMudar?: (p: Ponto) => void; embutido?: boolean; casa?: Casa360 };
 type Mundo = { r?: THREE.WebGLRenderer; cam?: THREE.PerspectiveCamera; mA?: THREE.ShaderMaterial; mB?: THREE.ShaderMaterial; meshB?: THREE.Mesh };
 
-export default function Pano360({ inicio, onFechar, onMudar, embutido }: Props) {
+export default function Pano360({ inicio, onFechar, onMudar, embutido, casa }: Props) {
+  const C = casa ?? CABANA;
+  const PONTOS = C.pontos, BASE = C.base, DIVISOES = C.divisoes, PLANTA_W = C.plantaW, PLANTA_H = C.plantaH;
+  const PRONTOS = casa ? new Set(casa.pontos.filter((q) => q.pronto).map((q) => q.id)) : PRONTOS_CABANA;
   const host = useRef<HTMLDivElement>(null);
   const marcas = useRef<Record<string, HTMLButtonElement | null>>({});
   const [atual, setAtual] = useState(inicio);
