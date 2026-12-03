@@ -218,6 +218,9 @@ export default function Page() {
           <div className={s.grand}><span>Valor global estimado, com IVA</span><b>{eur(VALOR_GLOBAL)}</b></div>
         </div>
         <p className={s.note}>Estimativa feita sobre o modelo de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
+        <div className={s.ctas} style={{ marginTop: "1.2rem" }}>
+          <a href="/cabana-em-a/orcamento-cabana-em-a.pdf" className={s.btnMain} download>Descarregar o orçamento completo (PDF)</a>
+        </div>
       </section>
 
       {/* INCLUI */}
