@@ -61,7 +61,7 @@ export default function Visita() {
       setFase(e0 && PRONTOS.has(e0) ? "p360" : "divisao");
       return;
     }
-    const r = el.getBoundingClientRect();
+    const r = { width: el.offsetWidth, height: el.offsetHeight }; // tamanho sem rotação nem escala
     const [x0, y0, x1, y1] = d.zona;
     const cx = ((x0 + x1) / 2 / PLANTA_W) * r.width;
     const cy = ((y0 + y1) / 2 / PLANTA_H) * r.height;

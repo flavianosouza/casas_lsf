@@ -90,16 +90,16 @@ const carregaTx = (url: string, cor: boolean) => new Promise<THREE.Texture | nul
 });
 const profDe = (p: Ponto) => p.img.replace("/360/", "/360/prof/").replace(".webp", ".png");
 
-type Props = { inicio: string; onFechar: () => void; onMudar?: (p: Ponto) => void };
+type Props = { inicio: string; onFechar: () => void; onMudar?: (p: Ponto) => void; embutido?: boolean };
 type Mundo = { r?: THREE.WebGLRenderer; cam?: THREE.PerspectiveCamera; mA?: THREE.ShaderMaterial; mB?: THREE.ShaderMaterial; meshB?: THREE.Mesh };
 
-export default function Pano360({ inicio, onFechar, onMudar }: Props) {
+export default function Pano360({ inicio, onFechar, onMudar, embutido }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const marcas = useRef<Record<string, HTMLButtonElement | null>>({});
   const [atual, setAtual] = useState(inicio);
   const [aCarregar, setACarregar] = useState(true);
   const estado = useRef({ lon: 180, lat: 0, fov: 75, alvoFov: 75, arrasto: null as null | { x: number; y: number; lon: number; lat: number }, vel: 0, giro: false, giroBase: null as null | number,
-    pos: new THREE.Vector3(), anim: null as null | ((agora: number) => void), ocupado: false });
+    pos: new THREE.Vector3(), anim: null as null | (() => void), ocupado: false, auto: !!embutido });
   const mundo = useRef<Mundo>({});
   const p = PONTOS.find((x) => x.id === atual)!;
 
@@ -121,10 +121,11 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     let raf = 0;
     const alvo = new THREE.Vector3();
     const v = new THREE.Vector3();
-    const tick = (agora: number) => {
+    const tick = () => {
       const e = estado.current;
-      if (e.anim) e.anim(agora);
+      if (e.anim) e.anim();
       else if (!e.arrasto && Math.abs(e.vel) > 0.01) { e.lon += e.vel; e.vel *= 0.92; }
+      else if (e.auto && !e.arrasto) e.lon += 0.035;                       // na página de vendas roda devagar até alguém tocar
       e.lat = Math.max(-85, Math.min(85, e.lat));
       e.fov += (e.alvoFov - e.fov) * 0.15;
       cam.fov = e.fov;
@@ -149,7 +150,11 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    const ro = new ResizeObserver(() => { r.setSize(el.clientWidth, el.clientHeight); cam.aspect = el.clientWidth / el.clientHeight; cam.updateProjectionMatrix(); });
+    // na página de vendas o cartão tapa a parte de baixo: o horizonte sobe para 36% da altura, para os pontos ficarem à vista
+    const janela = () => { const w = el.clientWidth, h = el.clientHeight; if (embutido) cam.setViewOffset(w, h * 1.28, 0, h * 0.28, w, h); };
+    janela();
+    if (embutido && el.clientWidth < el.clientHeight) { estado.current.fov = estado.current.alvoFov = 104; }   // ao alto, abre o ângulo para caber a casa
+    const ro = new ResizeObserver(() => { r.setSize(el.clientWidth, el.clientHeight); cam.aspect = el.clientWidth / el.clientHeight; janela(); cam.updateProjectionMatrix(); });
     ro.observe(el);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); r.dispose(); g.dispose(); mA.dispose(); mB.dispose(); el.removeChild(r.domElement); };
   }, []);
@@ -174,7 +179,7 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     const el = host.current!;
     const e = estado.current;
     let pinca = 0;
-    const down = (ev: PointerEvent) => { e.arrasto = { x: ev.clientX, y: ev.clientY, lon: e.lon, lat: e.lat }; e.vel = 0; el.setPointerCapture(ev.pointerId); };
+    const down = (ev: PointerEvent) => { e.auto = false; e.arrasto = { x: ev.clientX, y: ev.clientY, lon: e.lon, lat: e.lat }; e.vel = 0; el.setPointerCapture(ev.pointerId); };
     const move = (ev: PointerEvent) => {
       if (!e.arrasto || pinca) return;
       const k = e.fov / el.clientHeight;
@@ -238,7 +243,7 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     const e = estado.current, m = mundo.current;
     if (e.ocupado || !m.mA || !m.mB || !m.meshB) return;
     const q = PONTOS.find((x) => x.id === id)!;
-    e.ocupado = true; e.vel = 0;
+    e.ocupado = true; e.vel = 0; e.auto = false;
     const [cor, prof] = await Promise.all([carregaTx(q.img, true), carregaTx(profDe(q), false)]);
     if (!cor) { e.ocupado = false; return; }
     const T = mundoParaRef(p, q.x - p.x, q.y - p.y, q.z - p.z);          // onde fica o ponto seguinte, visto daqui
@@ -256,7 +261,8 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
     const latFim = q.olharLat ?? 0;
     const suave = (t: number) => t * t * (3 - 2 * t);
     let t0 = 0;
-    e.anim = (agora) => {
+    e.anim = () => {
+      const agora = Date.now();
       if (!t0) t0 = agora;
       const t = Math.min(1, (agora - t0) / dur), k = suave(t);
       e.pos.copy(T).multiplyScalar(k);
@@ -298,6 +304,7 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
           </button>
         );
       })}
+{!embutido && (<>
       <div className={s.topo}>
         <button className={s.icone} onClick={onFechar} aria-label="Fechar a vista 360°">✕</button>
         <span className={s.titulo360}>{p.nome}</span>
@@ -315,8 +322,9 @@ export default function Pano360({ inicio, onFechar, onMudar }: Props) {
         })()}
         <span className={s.miniTxt}>Planta</span>
       </button>
+            </>)}
       {aCarregar && <div className={s.carrega}>A carregar o 360°…</div>}
-      <div className={s.dica360}>Arrasta para olhar à volta · toca nos pontos para andar</div>
+      {!embutido && <div className={s.dica360}>Arrasta para olhar à volta · toca nos pontos para andar</div>}
     </div>
   );
 }
