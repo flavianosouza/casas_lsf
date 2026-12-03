@@ -103,6 +103,7 @@ export default function Page() {
       <section className={s.hero360}>
         <Hero360 />
         <div className={s.hero360Shade} />
+        <div className={s.hero360Topo} />
         <div className={s.hero360Card}>
           <span className={s.pill}>A cabana do vídeo do @obras_net</span>
           <h1>Entra na cabana em A. <em>Anda lá dentro.</em></h1>

@@ -200,3 +200,4 @@
   .h360Desce { margin-top: 0.45rem; font-size: 0.74rem; }
   .hero360Shade { height: 34%; }
 }
+.hero360Topo { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(180deg, rgba(7, 9, 12, 0.7), transparent); pointer-events: none; z-index: 4; }
