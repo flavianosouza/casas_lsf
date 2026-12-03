@@ -3,6 +3,7 @@ import Image from "next/image";
 import s from "./cabana.module.css";
 import Reveal from "./Reveal";
 import Hero360 from "./Hero360";
+import WaFixo from "./WaFixo";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL,
   MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI, DIVISOES,
@@ -97,7 +98,7 @@ export default function Page() {
   return (
     <main className={s.page}>
       <Reveal />
-      <a href={WA(MSG)} className={s.waFixo} aria-label="Falar no WhatsApp sobre a cabana">WhatsApp</a>
+      <WaFixo href={WA(MSG)} />
 
       {/* CABEÇALHO: VISITA 360° */}
       <section className={s.hero360}>
