@@ -23,7 +23,7 @@ function metaTrack(eventName: string, parameters?: Record<string, string | numbe
 
 export function trackWhatsAppClick(source: string) {
   trackEvent('whatsapp_click', { event_category: 'conversao', event_label: source, value: 1 });
-  metaTrack('Contact', { content_name: 'whatsapp', content_category: source });
+  // O Contact da Meta é enviado por um ouvinte global no layout.tsx (qualquer link wa.me em qualquer página)
 }
 
 export function trackGerarEstudo(tipologia: string, area: string) {
