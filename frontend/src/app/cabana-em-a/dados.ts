@@ -10,19 +10,19 @@ export const CAPITULOS = [
   { n: 6, nome: "Cobertura", valor: 19398, inclui: "As duas águas em painel sanduíche escuro, do chão ao cume, com cumeeira e remates" },
   { n: 7, nome: "Pavimentos e deck", valor: 10026.6, inclui: "Betonilha, vinílico em toda a casa, cerâmico na casa de banho (material até 15 €/m²), rodapé e deck da varanda" },
   { n: 8, nome: "Paredes, forros e tetos", valor: 17133, inclui: "Lã mineral, forro das águas por dentro, gesso cartonado, teto falso, cerâmico na casa de banho e pintura" },
-  { n: 9, nome: "Caixilharias e guardas", valor: 12881.08, inclui: "Empena sul toda em vidro duplo com porta de correr, janelas a norte, 2 estores térmicos e guardas do mezanino e da escada" },
-  { n: 10, nome: "Carpintarias e escada", valor: 2927.95, inclui: "Escada em espinha com degraus de madeira maciça, 2 portas interiores e móvel da casa de banho" },
+  { n: 9, nome: "Caixilharias e guardas", valor: 12552.76, inclui: "Empena sul toda em vidro duplo com porta de correr, janelas a norte, 2 estores térmicos e guardas do mezanino e da escada" },
+  { n: 10, nome: "Carpintarias e escada", valor: 8120.5, inclui: "Escada em espinha de peixe em aço e madeira, com transporte e montagem, 2 portas interiores e móvel da casa de banho" },
   { n: 11, nome: "Louças", valor: 1600, inclui: "Sanita, lavatório, duche e resguardo" },
   { n: 12, nome: "Águas, esgotos e água quente", valor: 7000, inclui: "Redes de água e esgotos e kit solar térmico (água quente)" },
   { n: 13, nome: "Eletricidade e telecomunicações", valor: 6981.73, inclui: "Quadro, tomadas, iluminação e telecomunicações" },
-  { n: 14, nome: "Ar condicionado", valor: 3615.02, inclui: "Ar condicionado multi-split, para aquecer e arrefecer" },
+  { n: 14, nome: "Ar condicionado e salamandra", valor: 5565.02, inclui: "Ar condicionado multi-split e salamandra a lenha com tubo de fumos em inox" },
   { n: 15, nome: "Limpeza e entrega", valor: 600, inclui: "Limpeza final de obra" },
 ] as const;
 
-export const TOTAL_CASA = 149653.24; // sem IVA
+export const TOTAL_CASA = 156467.47; // sem IVA
 export const PROJETO = 10000; // projeto, especialidades, licenciamento e topografia, sem IVA
-export const IVA = 36720.24;
-export const VALOR_GLOBAL = 196373.48; // casa + projeto, com IVA
+export const IVA = 38287.52;
+export const VALOR_GLOBAL = 204754.98; // casa + projeto, com IVA
 
 export const MARCOS = [
   { pct: 15, titulo: "Adjudicação: travas o preço", texto: "Sinal de 15%. Travamos o preço da tua cabana e arrancamos já o projeto de arquitetura, as especialidades e o licenciamento na câmara." },
@@ -95,14 +95,13 @@ export const INCLUI = [
   "Redes de água, esgotos, eletricidade e telecomunicações da casa, com ligação até 5 m da casa",
   "Quadro técnico de eletricidade e caixa para o contador de água",
   "Água quente com kit solar térmico",
-  "Ar condicionado multi-split",
+  "Ar condicionado multi-split e salamandra a lenha",
   "Deck da varanda coberta",
 ];
 
 export const NAO_INCLUI = [
   "Terreno",
   "Forro de pinho, como nas imagens (opção orçamentada na proposta)",
-  "Salamandra",
   "Móveis de cozinha, bancada e lava-loiça",
   "Eletrodomésticos (placa, forno, exaustor, frigorífico, máquinas)",
   "Roupeiros e arrumação embutida por baixo do telhado",
