@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import s from "./t3.module.css";
 import Reveal from "./Reveal";
-import Hero360 from "./Hero360";
+import PlantaLoja from "./PlantaLoja";
 import WaFixo from "./WaFixo";
 
-// Visita 360° no cabeçalho (casa mobilada, imagens do Blender). NEXT_PUBLIC_T4U_360=0 volta à foto.
-const HERO_360 = process.env.NEXT_PUBLIC_T4U_360 !== "0";
+// Cabeçalho: planta da casa vista de cima com a mobília (toca num móvel para ver o preço). NEXT_PUBLIC_T4U_MAPA=0 volta à foto.
+const HERO_MAPA = process.env.NEXT_PUBLIC_T4U_MAPA !== "0";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
   MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
@@ -104,32 +104,32 @@ export default function Page() {
     <main className={s.page}>
       <Reveal />
 
-      {HERO_360 && <WaFixo href={WA(MSG)} />}
+      {HERO_MAPA && <WaFixo href={WA(MSG)} />}
 
       {/* CABEÇALHO: VISITA 360° (quando aprovada) */}
-      {HERO_360 && (
-        <section className={s.hero360}>
-          <div className={s.h360Box}>
-            <Hero360 />
-            <div className={s.hero360Topo} />
+      {HERO_MAPA && (
+        <section className={s.heroMapa}>
+          <div className={s.heroMapaTopo}>
+            <span className={s.pill}>Moradia T4 em U · 4 quartos · piscina</span>
+            <h1>Entra na casa. <em>Escolhe cada peça.</em></h1>
+            <p>Toca no sofá, na cama ou no candeeiro: vês o preço e compras na Amazon. Ou leva a casa toda.</p>
           </div>
-          <div className={s.hero360Card}>
-            <h1>Entra na casa em U. <em>Anda lá dentro.</em></h1>
-            <div className={s.h360Preco}>
+          <PlantaLoja />
+          <div className={s.heroMapaPreco}>
+            <div>
+              <small>Moradia chave na mão · com IVA · projeto incluído · sem terreno</small>
               <strong>{eur(VALOR_GLOBAL)}</strong>
-              <small>valor global estimado · com IVA · projeto incluído · sem terreno</small>
             </div>
             <div className={s.ctas}>
               <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
               <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
             </div>
-            <a href="#numeros" className={s.h360Desce}>Desliza para ver a mobília, a planta, o orçamento e os pagamentos</a>
           </div>
         </section>
       )}
 
       {/* HERO (foto) */}
-      {!HERO_360 && <section className={s.hero}>
+      {!HERO_MAPA && <section className={s.hero}>
         <Image src="/moradia-t4-em-u/vista-dia.webp" alt="Moradia T4 em U vista de cima, com o pátio e a piscina ao centro" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" quality={88} />
         <Image src="/moradia-t4-em-u/vista-dia.webp" alt="" fill priority className={`${s.heroImg} ${s.heroMob}`} sizes="100vw" quality={90} />
         <div className={s.heroShade} />
@@ -344,7 +344,7 @@ export default function Page() {
         <h2>Tudo o que vês na visita pode ser teu</h2>
         <p className={s.lead}>A mobília, os candeeiros, os eletrodomésticos e a decoração da visita 360° são produtos reais, com entrega em Portugal. Compras peça a peça, ao teu ritmo.</p>
         <div className={s.lojaGaleria}>
-          {[["patio", "Pátio com piscina, espreguiçadeiras e sofá de exterior"], ["sala", "Sala com lareira elétrica, painel ripado e sofá"], ["cozinha", "Cozinha com ilha e bancos altos"], ["jantar", "Zona de jantar com candeeiro linear"], ["suite", "Suíte com cama de casal e apliques"]].map(([f, alt]) => (
+          {[["sala", "Sala com lareira elétrica, painel ripado e sofá"], ["cozinha", "Cozinha com ilha e bancos altos"], ["jantar", "Zona de jantar com candeeiro linear"], ["suite", "Suíte com cama de casal e apliques"]].map(([f, alt]) => (
             <Image key={f} src={`/moradia-t4-em-u/casa/${f}.webp`} alt={alt} width={1600} height={900} sizes="(max-width: 700px) 100vw, 50vw" />
           ))}
         </div>
