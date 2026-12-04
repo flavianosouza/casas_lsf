@@ -5,15 +5,18 @@ import Reveal from "./Reveal";
 import Hero360 from "./Hero360";
 import WaFixo from "./WaFixo";
 
-// A visita 360° entra no cabeçalho quando as imagens finais (IA) estiverem aprovadas. Até lá fica a foto.
-const HERO_360 = process.env.NEXT_PUBLIC_T4U_360 === "1";
+// Visita 360° no cabeçalho (casa mobilada, imagens do Blender). NEXT_PUBLIC_T4U_360=0 volta à foto.
+const HERO_360 = process.env.NEXT_PUBLIC_T4U_360 !== "0";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
   MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
 } from "./dados";
+import { PRODUTOS, TOTAL_MOBILIA, ZONAS, DATA_PRECOS } from "./mobilia";
 
 const URL = "https://casaslsf.com/moradia-t4-em-u";
 const WA = (msg: string) => `https://wa.me/351930423456?text=${encodeURIComponent(msg)}`;
+const MSG_SEM = "Olá! Quero a moradia T4 em U sem mobília (chave na mão). Podem enviar a proposta para o meu terreno?";
+const MSG_COM = "Olá! Quero a moradia T4 em U já com a mobília da visita 360°. Podem enviar a proposta para o meu terreno?";
 const MSG = "Olá! Vi a moradia T4 em U com pátio no Instagram e quero saber mais para o meu terreno.";
 
 export const metadata: Metadata = {
@@ -120,7 +123,7 @@ export default function Page() {
               <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
               <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
             </div>
-            <a href="#numeros" className={s.h360Desce}>Desliza aqui para ver a planta, o orçamento e os pagamentos</a>
+            <a href="#numeros" className={s.h360Desce}>Desliza para ver a mobília, a planta, o orçamento e os pagamentos</a>
           </div>
         </section>
       )}
@@ -334,6 +337,43 @@ export default function Page() {
           </ol>
           <a href={WA(MSG)} className={s.btnMain}>Começar pelo passo 1</a>
         </div>
+      </section>
+
+      {/* LOJA DA CASA: mobília e decoração da visita 360° */}
+      <section id="mobilia" className={s.block} data-reveal>
+        <h2>Tudo o que vês na visita pode ser teu</h2>
+        <p className={s.lead}>A mobília, os candeeiros, os eletrodomésticos e a decoração da visita 360° são produtos reais, com entrega em Portugal. Compras peça a peça, ao teu ritmo.</p>
+        <div className={s.lojaGaleria}>
+          {[["patio", "Pátio com piscina, espreguiçadeiras e sofá de exterior"], ["sala", "Sala com lareira elétrica, painel ripado e sofá"], ["cozinha", "Cozinha com ilha e bancos altos"], ["jantar", "Zona de jantar com candeeiro linear"], ["suite", "Suíte com cama de casal e apliques"]].map(([f, alt]) => (
+            <Image key={f} src={`/moradia-t4-em-u/casa/${f}.webp`} alt={alt} width={1600} height={900} sizes="(max-width: 700px) 100vw, 50vw" />
+          ))}
+        </div>
+        <div className={s.lojaResumo}>
+          <div className={s.glass}><small>Moradia chave na mão + projeto</small><strong>{eur(VALOR_GLOBAL)}</strong><small>com IVA · sem terreno</small></div>
+          <div className={s.glass}><small>Mobília e decoração ({PRODUTOS.length} produtos)</small><strong>{eur(TOTAL_MOBILIA)}</strong><small>com IVA · preços de {DATA_PRECOS}</small></div>
+          <div className={s.glass}><small>Moradia com mobília</small><strong>{eur(VALOR_GLOBAL + TOTAL_MOBILIA)}</strong><small>construção + projeto + mobília</small></div>
+        </div>
+        <div className={s.ctas}>
+          <a href={WA(MSG_COM)} className={s.btnMain}>Quero a casa com mobília</a>
+          <a href={WA(MSG_SEM)} className={s.btnGhost}>Quero a casa sem mobília</a>
+          <a href="/moradia-t4-em-u/lista-mobilia-t4-em-u.xlsx" className={s.btnGhost} download>Descarregar a lista (Excel)</a>
+          <a href="/moradia-t4-em-u/orcamento-moradia-t4-em-u.pdf" className={s.btnGhost} download>Descarregar o orçamento (PDF)</a>
+        </div>
+        {ZONAS.map((z) => (
+          <details key={z} className={`${s.glass} ${s.lojaZona}`} open={z === "Sala"}>
+            <summary>{z} <span>{eur(PRODUTOS.filter((p) => p.zona === z).reduce((t, p) => t + (p.preco ?? 0) * p.qtd, 0))}</span></summary>
+            <ul className={s.lojaLista}>
+              {PRODUTOS.filter((p) => p.zona === z).map((p) => (
+                <li key={p.link}>
+                  <span className={s.lojaNome}>{p.qtd > 1 ? `${p.qtd} × ` : ""}{p.nome}</span>
+                  <span className={s.lojaPreco}>{p.preco ? eur(p.preco * p.qtd) : "ver na loja"}</span>
+                  <a href={p.link} target="_blank" rel="sponsored nofollow noopener" className={s.lojaBtn}>Comprar</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        <p className={s.lojaNota}>Os produtos são vendidos pela Amazon.es; os preços podem mudar. Na qualidade de Afiliado da Amazon, a OBRASNET obtém receitas pelas compras elegíveis. A mobília não faz parte do contrato de construção. Os carros e as plantas do jardim são ilustrativos.</p>
       </section>
 
       {/* FAQ */}

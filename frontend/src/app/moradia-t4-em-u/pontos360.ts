@@ -6,7 +6,7 @@ import type { Casa360 } from "../visita-3d/cabana-em-a/Pano360";
 
 export const BASE360 = "/moradia-t4-em-u";
 const img = (id: string) => `${BASE360}/360/${id}.webp`;
-const PRONTO = true; // passa a true ponto a ponto quando a imagem final (IA) estiver aprovada
+const PRONTO = true; // passa a true ponto a ponto com as imagens finais do Blender (casa mobilada)
 
 export const PONTOS_T4U: Ponto[] = [
   { id: "jardim_sul", nome: "Jardim", divisao: "jardim_sul", x: -8.0, y: -4.0, z: 1.6, yaw: 0, img: img("jardim_sul"), vizinhos: ["patio_piscina", "patio_sala"], pronto: PRONTO },
@@ -14,7 +14,7 @@ export const PONTOS_T4U: Ponto[] = [
   { id: "patio_sala", nome: "Pátio, junto à sala", divisao: "patio_sala", x: -8.0, y: 10.6, z: 1.6, yaw: 180, img: img("patio_sala"), vizinhos: ["patio_piscina", "sala", "jardim_sul", "escritorio", "quarto4"], pronto: PRONTO },
   { id: "rua", nome: "Entrada pela rua", divisao: "rua", x: -6.5, y: 22.4, z: 1.6, yaw: 180, img: img("rua"), vizinhos: ["hall"], pronto: PRONTO },
   { id: "sala", nome: "Sala", divisao: "sala", x: -9.95, y: 13.1, z: 1.6, yaw: 180, img: img("sala"), vizinhos: ["patio_sala", "jantar", "cozinha", "hall", "corredor", "escritorio"], pronto: PRONTO },
-  { id: "jantar", nome: "Sala de jantar", divisao: "jantar", x: -13.0, y: 14.9, z: 1.6, yaw: 0, img: img("jantar"), vizinhos: ["sala", "cozinha", "corredor"], pronto: PRONTO },
+  { id: "jantar", nome: "Sala de jantar", divisao: "jantar", x: -13.6, y: 15.0, z: 1.6, yaw: 0, img: img("jantar"), vizinhos: ["sala", "cozinha", "corredor"], pronto: PRONTO },
   { id: "cozinha", nome: "Cozinha", divisao: "cozinha", x: -11.6, y: 17.05, z: 1.6, yaw: 180, img: img("cozinha"), vizinhos: ["sala", "jantar", "hall"], pronto: PRONTO },
   { id: "hall", nome: "Hall de entrada", divisao: "hall", x: -6.5, y: 17.3, z: 1.6, yaw: 180, img: img("hall"), vizinhos: ["sala", "cozinha", "rua"], pronto: PRONTO },
   { id: "suite", nome: "Suíte", divisao: "suite", x: -3.6, y: 2.6, z: 1.6, yaw: 90, img: img("suite"), vizinhos: ["wc_suite", "escritorio", "patio_piscina"], pronto: PRONTO },
