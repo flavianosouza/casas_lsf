@@ -264,9 +264,6 @@ export default function PlantaLoja() {
           <a href="/visita-t4/" className={`${s.andar} ${s.visita}`}>
             <b>▶</b> Visita guiada pela casa
           </a>
-          <a href="/moradia-t4-em-u/andar" className={s.andar}>
-            <b>3D</b> Andar livre em 3D
-          </a>
         </div>
         {dica && <div className={s.dica}>Toca num móvel para ver o preço</div>}
         <div className={s.zoom}>
