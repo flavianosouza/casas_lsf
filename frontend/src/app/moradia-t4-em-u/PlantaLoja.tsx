@@ -260,9 +260,14 @@ export default function PlantaLoja() {
             <span>{POR_CHAVE.get(sobre.chave)!.preco ? fmt(POR_CHAVE.get(sobre.chave)!.preco!) : "ver preço"}</span>
           </div>
         )}
-        <a href="/moradia-t4-em-u/andar" className={s.andar} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
-          <b>3D</b> Andar dentro da casa
-        </a>
+        <div className={s.botoes} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
+          <a href="/visita-t4/" className={`${s.andar} ${s.visita}`}>
+            <b>▶</b> Visita guiada pela casa
+          </a>
+          <a href="/moradia-t4-em-u/andar" className={s.andar}>
+            <b>3D</b> Andar livre em 3D
+          </a>
+        </div>
         {dica && <div className={s.dica}>Toca num móvel para ver o preço</div>}
         <div className={s.zoom}>
           <button type="button" onClick={() => zoomBotao(1.6)} aria-label="Aproximar">+</button>
