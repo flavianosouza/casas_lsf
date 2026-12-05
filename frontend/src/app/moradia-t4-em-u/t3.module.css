@@ -289,3 +289,86 @@
   .dentroJanela { position: fixed; inset: 0; z-index: 200; max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .dentroBarra { padding-top: max(7px, env(safe-area-inset-top)); }
 }
+
+/* ===== 05/12/2026: topo a vender a casa, prova real, página mais curta ===== */
+.heroCasa { padding: 100px 0 12px; background: radial-gradient(90% 60% at 50% 0%, #142130 0%, #07090c 70%); color: #fff; }
+.heroCasaTopo { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.25fr .9fr; gap: 28px; align-items: end; }
+.heroCasaTopo h1 { font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.05; font-weight: 900; letter-spacing: -0.03em; margin: .7rem 0 .6rem; }
+.heroCasaTopo h1 em { font-style: normal; background: linear-gradient(90deg, #ffd27f, #ff9900); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.heroCasaTopo p { color: #c3cdd8; font-size: 1rem; margin: 0; max-width: 620px; }
+.heroPreco { display: flex; flex-direction: column; gap: 4px; padding: 1.1rem 1.2rem; border-radius: 20px; background: linear-gradient(135deg, rgba(23, 143, 198, .2), rgba(255, 255, 255, .04)); border: 1px solid var(--borda); }
+.heroPreco > small { color: #a9c7d8; font-size: .8rem; }
+.heroPreco > strong { font-size: clamp(1.9rem, 4.6vw, 2.6rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.heroPreco .start { margin-top: 0; }
+.heroPreco .ctas { margin-top: .7rem; }
+.heroPreco .ctas a { flex: 1 1 150px; padding: .9rem 1rem; }
+.confianca { margin-top: .6rem; font-size: .78rem; color: #9fb0c0; text-decoration: none; }
+.confianca u { color: #ffd29a; text-underline-offset: 2px; }
+.heroVisita { max-width: 1180px; margin: 6px auto 0; padding: 0 24px; scroll-margin-top: 90px; }
+.heroVisita .dentroCapa { margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .heroCasa { padding-top: 84px; }
+  .heroCasaTopo { grid-template-columns: 1fr; gap: 12px; padding: 0 16px; }
+  .heroCasaTopo .pill, .heroCasaTopo p { display: none; }
+  .heroCasaTopo h1 { font-size: 1.55rem; margin: .2rem 0 0; }
+  .heroPreco { padding: .8rem .9rem; border-radius: 16px; }
+  .heroPreco .start { font-size: .86rem; }
+  .heroPreco .ctas { margin-top: .5rem; flex-wrap: nowrap; gap: .5rem; }
+  .heroPreco .ctas a { flex: 1 1 0; padding: .8rem .5rem; font-size: .92rem; white-space: nowrap; }
+  .confianca { font-size: .72rem; }
+  .heroVisita { padding: 0 16px; }
+}
+
+/* obras reais */
+.obras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.obras figure { position: relative; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--borda); background: #0b0f14; }
+.obras img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.obras figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; font-size: .84rem; font-weight: 700; color: #fff; background: linear-gradient(180deg, transparent, rgba(5, 7, 10, .85)); }
+.selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.selos span, .selos a { padding: .5rem .85rem; border-radius: 999px; font-size: .82rem; font-weight: 700; border: 1px solid var(--borda); background: var(--vidro); color: #dfe6ee; text-decoration: none; }
+.selos a { color: #ffd29a; border-color: rgba(255, 178, 107, .4); }
+@media (max-width: 700px) {
+  .obras { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -1.2rem; padding-right: 1.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .obras::-webkit-scrollbar { display: none; }
+  .obras figure { flex: 0 0 82%; scroll-snap-align: start; }
+}
+
+/* orçamento: totais primeiro, capítulos a pedido */
+.totalsTopo { margin: 0 0 1rem; max-width: 720px; margin-left: 0; }
+.capitulos { margin-top: .4rem; }
+.capitulos > summary { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none; padding: .8rem 1.1rem; border-radius: 14px; font-weight: 800; border: 1px solid var(--borda); background: var(--vidro); color: #e9edf2; }
+.capitulos > summary::-webkit-details-marker { display: none; }
+.capitulos > summary::after { content: "+"; color: var(--azul); font-weight: 900; }
+.capitulos[open] > summary::after { content: "–"; }
+.capitulos[open] > summary { margin-bottom: 1rem; }
+
+/* PDF do orçamento */
+.pdfCaixa { width: 100%; max-width: 560px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .6rem; }
+.pdfCaixa b { color: #fff; font-size: 1.05rem; }
+.pdfCaixa p { margin: 0; color: #a9b3bf; font-size: .92rem; }
+.pdfCaixa a { color: #ffd29a; }
+.pdfCaixa small { color: #8d97a3; font-size: .76rem; }
+.pdfCampos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pdfCampos label { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; color: #c9d1da; font-weight: 600; }
+.pdfCampos input { font: inherit; font-size: 16px; padding: .75rem .8rem; border-radius: 12px; border: 1px solid var(--borda); background: rgba(5, 7, 10, .6); color: #fff; width: 100%; }
+.pdfCampos input:focus { outline: 2px solid var(--azul); outline-offset: 1px; }
+.pdfCaixa button { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+.pdfCaixa button:disabled { opacity: .7; cursor: wait; }
+.pdfErro { color: #fca5a5 !important; font-weight: 600; }
+@media (max-width: 560px) { .pdfCampos { grid-template-columns: 1fr; } }
+button.btnGhost { cursor: pointer; font: inherit; font-weight: 800; }
+
+/* cronograma: gráfico no PC, lista com barras no telemóvel */
+.ganttM { display: none; list-style: none; margin: 0; padding: 0; gap: .7rem; }
+.ganttM li { padding: .7rem .9rem; border-radius: 14px; background: var(--vidro); border: 1px solid var(--borda); }
+.ganttM li > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: .45rem; }
+.ganttM b { color: #fff; font-size: .92rem; }
+.ganttM span { color: #8d97a3; font-size: .78rem; white-space: nowrap; }
+.ganttM i { display: block; position: relative; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.ganttM em { position: absolute; top: 0; bottom: 0; border-radius: 999px; min-width: 8px; }
+@media (max-width: 760px) { .ganttPc { display: none; } .ganttM { display: grid; } }
+
+/* loja da casa no fim da página */
+.lojaFim { border-top: 1px solid var(--borda); }
+.lojaMapa { margin: 18px 0 6px; border-radius: 22px; overflow: hidden; }
+@media (max-width: 700px) { .lojaMapa { margin-left: -1.2rem; margin-right: -1.2rem; border-radius: 0; } }

@@ -5,12 +5,11 @@ import Reveal from "./Reveal";
 import PlantaLoja from "./PlantaLoja";
 import WaFixo from "./WaFixo";
 import VisitaDentro from "./VisitaDentro";
+import OrcamentoPdf from "./OrcamentoPdf";
 
-// Cabeçalho: planta da casa vista de cima com a mobília (toca num móvel para ver o preço). NEXT_PUBLIC_T4U_MAPA=0 volta à foto.
-const HERO_MAPA = process.env.NEXT_PUBLIC_T4U_MAPA !== "0";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
-  MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
+  MARCOS, TAREFAS, SEMANAS, eur, INCLUI, NAO_INCLUI,
 } from "./dados";
 import { PRODUTOS, TOTAL_MOBILIA, ZONAS, DATA_PRECOS } from "./mobilia";
 
@@ -63,106 +62,60 @@ function Gantt() {
   );
 }
 
-function CurvaS() {
-  const pts = curvaS();
-  const W = 860, H = 340, L = 50, B = 40, T = 20, R = 20;
-  const x = (w: number) => L + (w / SEMANAS) * (W - L - R);
-  const y = (p: number) => T + (1 - p / 100) * (H - T - B);
-  const d = pts.map((p, w) => `${w ? "L" : "M"}${x(w).toFixed(1)},${y(p).toFixed(1)}`).join(" ");
-  const area = `${d} L${x(SEMANAS)},${y(0)} L${x(0)},${y(0)} Z`;
+/** Cronograma para o telemóvel: uma linha por tarefa, com a barra na posição certa das 24 semanas (cabe no ecrã, sem arrastar). */
+function GanttLista() {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={s.svg} role="img" aria-label="Curva S do avanço financeiro da obra">
-      <defs>
-        <linearGradient id="gS" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#178FC6" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#178FC6" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[0, 25, 50, 75, 100].map((p) => (
-        <g key={p}>
-          <line x1={L} x2={W - R} y1={y(p)} y2={y(p)} className={s.grid} />
-          <text x={L - 8} y={y(p) + 4} textAnchor="end" className={s.axis}>{p}%</text>
-        </g>
+    <ol className={s.ganttM} aria-label="Cronograma da obra em 24 semanas">
+      {TAREFAS.map((t) => (
+        <li key={t.nome}>
+          <div><b>{t.nome}</b><span>semanas {t.ini} a {t.fim}</span></div>
+          <i><em style={{ left: `${((t.ini - 1) / SEMANAS) * 100}%`, width: `${((t.fim - t.ini + 1) / SEMANAS) * 100}%`, background: t.cor }} /></i>
+        </li>
       ))}
-      {[0, 4, 8, 12, 16, 20, 24].map((w) => (
-        <text key={w} x={x(w)} y={H - 14} textAnchor="middle" className={s.axis}>{w === 0 ? "início" : `S${w}`}</text>
-      ))}
-      <path d={area} fill="url(#gS)" />
-      <path d={d} className={s.curve} />
-      {[6, 12, 18].map((w) => (
-        <g key={w}>
-          <circle cx={x(w)} cy={y(pts[w])} r={5} fill="#F07D17" />
-          <text x={x(w) + 8} y={y(pts[w]) - 8} className={s.label}>{Math.round(pts[w])}%</text>
-        </g>
-      ))}
-    </svg>
+    </ol>
   );
 }
 
+const OBRAS: [string, string][] = [
+  ["obra-1", "Moradia de dois pisos, pronta"],
+  ["obra-2", "Moradia pronta, vista de drone"],
+  ["obra-3", "Moradia térrea com a fachada fechada"],
+  ["obra-4", "Moradia térrea, pronta"],
+  ["obra-5", "Estrutura em aço leve de dois pisos"],
+  ["obra-6", "Estrutura em aço leve montada"],
+];
+
 export default function Page() {
   const maior = Math.max(...CAPITULOS.map((c) => c.valor));
+  const sinal = eur(VALOR_GLOBAL * 0.15);
   return (
     <main className={s.page}>
       <Reveal />
+      <WaFixo href={WA(MSG)} />
 
-      {HERO_MAPA && <WaFixo href={WA(MSG)} />}
-
-      {/* CABEÇALHO: VISITA 360° (quando aprovada) */}
-      {HERO_MAPA && (
-        <section className={s.heroMapa}>
-          <div className={s.heroMapaTopo}>
-            <span className={s.pill}>Moradia T4 em U · 4 quartos · piscina</span>
-            <h1>Entra na casa. <em>Escolhe cada peça.</em></h1>
-            <p>Toca no sofá, na cama ou no candeeiro: vês o preço e compras na Amazon. Ou leva a casa toda.</p>
+      {/* TOPO: a casa, o preço, os 15% e o botão no primeiro ecrã; logo a seguir, a visita por dentro */}
+      <section className={s.heroCasa}>
+        <div className={s.heroCasaTopo}>
+          <div>
+            <span className={s.pill}>Moradia T4 em U · 260 m² · 1 piso · chave na mão</span>
+            <h1>A piscina que os vizinhos não veem. <em>A casa em U pode ser tua.</em></h1>
+            <p>Quatro quartos, escritório e garagem à volta de um pátio abrigado. Construída em aço leve (LSF) pela OBRASNET, com projeto e licenciamento incluídos.</p>
           </div>
-          <PlantaLoja />
-          <div className={s.heroMapaPreco}>
-            <div>
-              <small>Moradia chave na mão · com IVA · projeto incluído · sem terreno</small>
-              <strong>{eur(VALOR_GLOBAL)}</strong>
-            </div>
+          <div className={s.heroPreco}>
+            <small>Chave na mão · com IVA · projeto incluído · sem terreno</small>
+            <strong>{eur(VALOR_GLOBAL)}</strong>
+            <span className={s.start}>Começas com <b>15% ({sinal})</b> e travas o preço</span>
             <div className={s.ctas}>
               <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
               <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* VISITA DENTRO DA PÁGINA: a pessoa anda pela casa sem sair daqui (carrega só quando toca) */}
-      {HERO_MAPA && (
-        <section id="visita" className={`${s.block} ${s.dentro}`} data-reveal>
-          <h2>Anda pela casa antes de a construir</h2>
-          <p className={s.lead}>Chegas de drone, escolhes onde pousar e andas pela sala, pela cozinha, pela suíte e pela piscina. Toca nas bolinhas para ver o preço de cada peça.</p>
-          <VisitaDentro wa={WA(MSG)} />
-          <div className={s.ctas}>
-            <a href="/visita-t4/" className={s.btnGhost}>Abrir a visita em ecrã inteiro</a>
-            <a href="#mobilia" className={s.btnGhost}>Ver a mobília</a>
-          </div>
-        </section>
-      )}
-
-      {/* HERO (foto) */}
-      {!HERO_MAPA && <section className={s.hero}>
-        <Image src="/moradia-t4-em-u/vista-dia.webp" alt="Moradia T4 em U vista de cima, com o pátio e a piscina ao centro" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" quality={88} />
-        <Image src="/moradia-t4-em-u/vista-dia.webp" alt="" fill priority className={`${s.heroImg} ${s.heroMob}`} sizes="100vw" quality={90} />
-        <div className={s.heroShade} />
-        <div className={s.heroCard}>
-          <span className={s.pill}>A casa em U do vídeo do @obras_net</span>
-          <h1>A piscina que os vizinhos não veem. <em>A casa em U pode ser tua.</em></h1>
-          <p className={s.lead}>Quatro quartos, escritório e garagem num só piso, em U à volta de um pátio aberto a sul, abrigado do vento e dos vizinhos. Construída em aço leve (LSF) pela OBRASNET, com projeto e licenciamento incluídos.</p>
-          <div className={s.price}>
-            <small>Valor global estimado, chave na mão</small>
-            <strong>{eur(VALOR_GLOBAL)}</strong>
-            <small>com IVA · inclui projeto e licenciamento · sem terreno</small>
-            <span className={s.start}>Começas com <b>15% ({eur(VALOR_GLOBAL * 0.15)})</b> e travas o preço</span>
-          </div>
-          <div className={s.ctas}>
-            <a href={WA(MSG)} className={s.btnMain}>Quero esta casa no meu terreno</a>
-            <a href="#orcamento" className={s.btnGhost}>Ver o orçamento detalhado</a>
+            <a href="#obras" className={s.confianca}>OBRASNET · LSF desde 2016 · Alvará IMPIC 94665 · <u>ver obras reais</u></a>
           </div>
         </div>
-      </section>}
+        <div id="visita" className={s.heroVisita}>
+          <VisitaDentro wa={WA(MSG)} />
+        </div>
+      </section>
 
       {/* NÚMEROS */}
       <section id="numeros" className={s.stats} data-reveal>
@@ -174,6 +127,27 @@ export default function Page() {
         ].map(([a, b]) => (
           <div key={a} className={s.glass}><b>{a}</b><span>{b}</span></div>
         ))}
+      </section>
+
+      {/* PROVA: obras reais */}
+      <section id="obras" className={s.block} data-reveal>
+        <span className={s.kicker}>Não é só 3D</span>
+        <h2>Casas reais, construídas pela OBRASNET</h2>
+        <p className={s.sub}>Construímos em aço leve desde 2016. Estas são obras nossas, da estrutura à casa pronta.</p>
+        <div className={s.obras}>
+          {OBRAS.map(([f, legenda]) => (
+            <figure key={f}>
+              <Image src={`/moradia-t4-em-u/obras/${f}.webp`} alt={`${legenda}. Obra real da OBRASNET.`} width={1200} height={900} sizes="(max-width: 700px) 82vw, 33vw" />
+              <figcaption>{legenda}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className={s.selos}>
+          <span>Alvará IMPIC 94665</span>
+          <span>Construção em LSF desde 2016</span>
+          <span>Sede em Mem Martins, Sintra</span>
+          <a href="https://www.instagram.com/obras_net/" target="_blank" rel="noopener">Ver as obras no Instagram @obras_net</a>
+        </div>
       </section>
 
       {/* A REGRA */}
@@ -231,33 +205,36 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ORÇAMENTO */}
+      {/* ORÇAMENTO: o total à vista; os 16 capítulos abrem a pedido */}
       <section id="orcamento" className={s.block} data-reveal>
         <span className={s.kicker}>Transparência total</span>
-        <h2>O orçamento, capítulo a capítulo</h2>
-        <p className={s.sub}>Sem letras pequenas: vês onde vai cada euro da tua casa.</p>
-        <div className={s.table}>
-          {CAPITULOS.map((c) => (
-            <div key={c.n} className={s.row}>
-              <div className={s.rowTop}>
-                <b>{c.nome}</b>
-                <span>{eur(c.valor)}</span>
-              </div>
-              <div className={s.track}><div className={s.fill} style={{ width: `${(c.valor / maior) * 100}%` }} /></div>
-              <small>{c.inclui} · {pct(c.valor).toFixed(1).replace(".", ",")}% da casa</small>
-            </div>
-          ))}
-        </div>
-        <div className={s.totals}>
+        <h2>O orçamento, sem letras pequenas</h2>
+        <p className={s.sub}>Vês o valor global e, se quiseres, onde vai cada euro da tua casa.</p>
+        <div className={`${s.totals} ${s.totalsTopo}`}>
           <div><span>Construção da casa</span><b>{eur(TOTAL_CASA)}</b></div>
           <div><span>Projeto de arquitetura, especialidades e licenciamento</span><b>{eur(PROJETO)}</b></div>
           <div><span>IVA</span><b>{eur(IVA)}</b></div>
           <div className={s.grand}><span>Valor global estimado, com IVA</span><b>{eur(VALOR_GLOBAL)}</b></div>
           <div className={s.opt}><span>Opcional: piscina no pátio (31 m²)</span><b>+ {eur(PISCINA)}</b></div>
         </div>
+        <details className={s.capitulos}>
+          <summary>Ver os {CAPITULOS.length} capítulos, um a um</summary>
+          <div className={s.table}>
+            {CAPITULOS.map((c) => (
+              <div key={c.n} className={s.row}>
+                <div className={s.rowTop}>
+                  <b>{c.nome}</b>
+                  <span>{eur(c.valor)}</span>
+                </div>
+                <div className={s.track}><div className={s.fill} style={{ width: `${(c.valor / maior) * 100}%` }} /></div>
+                <small>{c.inclui} · {pct(c.valor).toFixed(1).replace(".", ",")}% da casa</small>
+              </div>
+            ))}
+          </div>
+        </details>
         <p className={s.note}>Estimativa feita sobre a planta de estudo, sem terreno. O valor final fecha-se com o projeto aprovado e depende do terreno (acessos, inclinação, muros e arranjos exteriores, que se orçamentam à parte) e dos acabamentos escolhidos.</p>
         <div className={s.ctas} style={{ marginTop: "1.2rem" }}>
-          <a href="/moradia-t4-em-u/orcamento-moradia-t4-em-u.pdf" className={s.btnGhost} download>Descarregar o orçamento em PDF</a>
+          <OrcamentoPdf wa={WA(MSG)} />
         </div>
       </section>
 
@@ -278,26 +255,26 @@ export default function Page() {
         <p className={s.note}>Tudo o que não está incluído pode entrar na tua proposta: diz-nos o que queres e orçamentamos.</p>
       </section>
 
-      {/* 15% */}
-      <section className={s.block} data-reveal>
-        <span className={s.kicker}>Não tens o dinheiro todo? É normal.</span>
-        <h2>Começa com 15% e trava o preço da tua casa</h2>
-        <p className={s.sub}>Muita gente constrói com crédito à habitação. O banco pede o terreno, o projeto aprovado e o orçamento. Tu trazes o terreno; com os 15% tratamos do projeto, do licenciamento e do orçamento.</p>
-        <div className={s.path}>
-          {[
-            ["1", "Tens o terreno", "É o ponto de partida que o banco exige."],
-            ["2", "Pagas 15% de sinal", `${eur(VALOR_GLOBAL * 0.15)}. O preço da casa fica travado.`],
-            ["3", "Projeto e licenciamento", "Fazemos a arquitetura, as especialidades e o pedido na câmara."],
-            ["4", "Vais ao banco", "Com o projeto aprovado e o orçamento, pedes o crédito à habitação."],
-            ["5", "Arranca a obra", "Pagas 20% no início e o resto por fases, à medida que a casa cresce."],
-          ].map(([n, t, x]) => (
-            <div key={n} className={s.pathStep}><span>{n}</span><b>{t}</b><small>{x}</small></div>
-          ))}
-        </div>
-        <div className={s.ctas} style={{ marginTop: "1.6rem" }}>
+      {/* COMO COMPRAR: os 15% e os passos numa só secção */}
+      <section id="comprar" className={s.split} data-reveal>
+        <figure className={s.photo}>
+          <Image src="/moradia-t4-em-u/vista-noite.webp" alt="Moradia T4 em U com pátio vista de cima à noite" width={1408} height={1824} sizes="(max-width: 900px) 100vw, 40vw" />
+        </figure>
+        <div>
+          <span className={s.kicker}>Não tens o dinheiro todo? É normal.</span>
+          <h2>Começa com 15% e trava o preço da tua casa</h2>
+          <p className={s.sub}>Muita gente constrói com crédito à habitação. O banco pede o terreno, o projeto aprovado e o orçamento. Tu trazes o terreno; com os 15% tratamos do resto.</p>
+          <ol className={s.steps}>
+            <li><b>Conversa</b> Mostras-nos o terreno e o que queres mudar. Fechamos o valor para o teu terreno.</li>
+            <li><b>Sinal de 15%</b> {sinal}. O preço da casa fica travado.</li>
+            <li><b>Projeto e licenciamento</b> Fazemos a arquitetura, as especialidades e o pedido na câmara.</li>
+            <li><b>Banco</b> Com o projeto aprovado e o orçamento, pedes o crédito se precisares.</li>
+            <li><b>Obra</b> 20% no arranque e o resto por fases, em 4 a 6 meses.</li>
+            <li><b>Chaves</b> Entregamos a casa pronta a morar.</li>
+          </ol>
           <a href={WA("Olá! Quero travar o preço da moradia T4 em U com pátio com os 15%. Como funciona?")} className={s.btnMain}>Quero travar o preço com 15%</a>
+          <p className={s.note}>A aprovação do crédito é decisão do banco. Nós entregamos-te o projeto aprovado e o orçamento detalhado de que precisas para o pedir.</p>
         </div>
-        <p className={s.note}>A aprovação do crédito é decisão do banco. Nós entregamos-te o projeto aprovado e o orçamento detalhado de que precisas para o pedir.</p>
       </section>
 
       {/* MARCOS */}
@@ -323,71 +300,8 @@ export default function Page() {
         <span className={s.kicker}>Da licença às chaves</span>
         <h2>Cronograma da obra</h2>
         <p className={s.sub}>Cerca de 24 semanas de obra depois de emitida a licença. O tempo do licenciamento depende da câmara do teu concelho.</p>
-        <div className={s.glassWide}><Gantt /></div>
-      </section>
-
-      <section className={s.block} data-reveal>
-        <span className={s.kicker}>Curva S</span>
-        <h2>Como avança o investimento</h2>
-        <p className={s.sub}>Percentagem acumulada do valor da obra, semana a semana. O ritmo acelera na estrutura e nas redes e abranda nos acabamentos.</p>
-        <div className={s.glassWide}><CurvaS /></div>
-      </section>
-
-      {/* VISTA */}
-      <section className={s.split} data-reveal>
-        <figure className={s.photo}>
-          <Image src="/moradia-t4-em-u/vista-noite.webp" alt="Moradia T4 em U com pátio vista de cima à noite" width={1408} height={1824} sizes="(max-width: 900px) 100vw, 40vw" />
-        </figure>
-        <div>
-          <span className={s.kicker}>Como comprar</span>
-          <h2>Seis passos até às chaves</h2>
-          <ol className={s.steps}>
-            <li><b>Conversa</b> Mostras-nos o terreno e o que queres mudar.</li>
-            <li><b>Proposta</b> Fechamos o valor para o teu terreno.</li>
-            <li><b>Sinal de 15%</b> Travamos o preço e começamos o projeto e o licenciamento.</li>
-            <li><b>Banco</b> Com o projeto aprovado, pedes o crédito se precisares.</li>
-            <li><b>Obra</b> 20% no arranque e o resto por fases, em 4 a 6 meses.</li>
-            <li><b>Chaves</b> Entregamos a casa pronta a morar.</li>
-          </ol>
-          <a href={WA(MSG)} className={s.btnMain}>Começar pelo passo 1</a>
-        </div>
-      </section>
-
-      {/* LOJA DA CASA: mobília e decoração da visita 360° */}
-      <section id="mobilia" className={s.block} data-reveal>
-        <h2>Tudo o que vês na visita pode ser teu</h2>
-        <p className={s.lead}>A mobília, os candeeiros, os eletrodomésticos e a decoração da visita 360° são produtos reais, com entrega em Portugal. Compras peça a peça, ao teu ritmo.</p>
-        <div className={s.lojaGaleria}>
-          {[["sala", "Sala com lareira elétrica, painel ripado e sofá"], ["cozinha", "Cozinha com ilha e bancos altos"], ["jantar", "Zona de jantar com candeeiro linear"], ["suite", "Suíte com cama de casal e apliques"]].map(([f, alt]) => (
-            <Image key={f} src={`/moradia-t4-em-u/casa/${f}.webp`} alt={alt} width={1600} height={900} sizes="(max-width: 700px) 100vw, 50vw" />
-          ))}
-        </div>
-        <div className={s.lojaResumo}>
-          <div className={s.glass}><small>Moradia chave na mão + projeto</small><strong>{eur(VALOR_GLOBAL)}</strong><small>com IVA · sem terreno</small></div>
-          <div className={s.glass}><small>Mobília e decoração ({PRODUTOS.length} produtos)</small><strong>{eur(TOTAL_MOBILIA)}</strong><small>com IVA · preços de {DATA_PRECOS}</small></div>
-          <div className={s.glass}><small>Moradia com mobília</small><strong>{eur(VALOR_GLOBAL + TOTAL_MOBILIA)}</strong><small>construção + projeto + mobília</small></div>
-        </div>
-        <div className={s.ctas}>
-          <a href={WA(MSG_COM)} className={s.btnMain}>Quero a casa com mobília</a>
-          <a href={WA(MSG_SEM)} className={s.btnGhost}>Quero a casa sem mobília</a>
-          <a href="/moradia-t4-em-u/lista-mobilia-t4-em-u.xlsx" className={s.btnGhost} download>Descarregar a lista (Excel)</a>
-          <a href="/moradia-t4-em-u/orcamento-moradia-t4-em-u.pdf" className={s.btnGhost} download>Descarregar o orçamento (PDF)</a>
-        </div>
-        {ZONAS.map((z) => (
-          <details key={z} className={`${s.glass} ${s.lojaZona}`} open={z === "Sala"}>
-            <summary>{z} <span>{eur(PRODUTOS.filter((p) => p.zona === z).reduce((t, p) => t + (p.preco ?? 0) * p.qtd, 0))}</span></summary>
-            <ul className={s.lojaLista}>
-              {PRODUTOS.filter((p) => p.zona === z).map((p) => (
-                <li key={p.link}>
-                  <span className={s.lojaNome}>{p.qtd > 1 ? `${p.qtd} × ` : ""}{p.nome}</span>
-                  <span className={s.lojaPreco}>{p.preco ? eur(p.preco * p.qtd) : "ver na loja"}</span>
-                  <a href={p.link} target="_blank" rel="sponsored nofollow noopener" className={s.lojaBtn}>Comprar</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
-        <p className={s.lojaNota}>Os produtos são vendidos pela Amazon.es; os preços podem mudar. Na qualidade de Afiliado da Amazon, a OBRASNET obtém receitas pelas compras elegíveis. A mobília não faz parte do contrato de construção. Os carros e as plantas do jardim são ilustrativos.</p>
+        <div className={`${s.glassWide} ${s.ganttPc}`}><Gantt /></div>
+        <GanttLista />
       </section>
 
       {/* FAQ */}
@@ -418,6 +332,39 @@ export default function Page() {
         <p>Envia-nos a localização ou a caderneta do terreno e respondemos com o que é possível construir lá.</p>
         <a href={WA(MSG)} className={s.btnMain}>Falar no WhatsApp</a>
         <small>OBRASNET · construção em LSF desde 2016 · Alvará IMPIC 94665</small>
+      </section>
+
+      {/* LOJA DA CASA (no fim, para não interromper a compra da casa): planta com a mobília e lista por divisão */}
+      <section id="mobilia" className={`${s.block} ${s.lojaFim}`} data-reveal>
+        <span className={s.kicker}>Extra: a mobília da visita</span>
+        <h2>Tudo o que vês na visita pode ser teu</h2>
+        <p className={s.lead}>A mobília, os candeeiros, os eletrodomésticos e a decoração da visita são produtos reais, com entrega em Portugal. Toca num móvel na planta para ver o preço, ou abre a lista de cada divisão.</p>
+        <div className={s.lojaMapa}><PlantaLoja /></div>
+        <div className={s.lojaResumo}>
+          <div className={s.glass}><small>Moradia chave na mão + projeto</small><strong>{eur(VALOR_GLOBAL)}</strong><small>com IVA · sem terreno</small></div>
+          <div className={s.glass}><small>Mobília e decoração ({PRODUTOS.length} produtos)</small><strong>{eur(TOTAL_MOBILIA)}</strong><small>com IVA · preços de {DATA_PRECOS}</small></div>
+          <div className={s.glass}><small>Moradia com mobília</small><strong>{eur(VALOR_GLOBAL + TOTAL_MOBILIA)}</strong><small>construção + projeto + mobília</small></div>
+        </div>
+        <div className={s.ctas}>
+          <a href={WA(MSG_COM)} className={s.btnMain}>Quero a casa com mobília</a>
+          <a href={WA(MSG_SEM)} className={s.btnGhost}>Quero a casa sem mobília</a>
+          <a href="/moradia-t4-em-u/lista-mobilia-t4-em-u.xlsx" className={s.btnGhost} download>Descarregar a lista (Excel)</a>
+        </div>
+        {ZONAS.map((z) => (
+          <details key={z} className={`${s.glass} ${s.lojaZona}`}>
+            <summary>{z} <span>{eur(PRODUTOS.filter((p) => p.zona === z).reduce((t, p) => t + (p.preco ?? 0) * p.qtd, 0))}</span></summary>
+            <ul className={s.lojaLista}>
+              {PRODUTOS.filter((p) => p.zona === z).map((p) => (
+                <li key={p.link}>
+                  <span className={s.lojaNome}>{p.qtd > 1 ? `${p.qtd} × ` : ""}{p.nome}</span>
+                  <span className={s.lojaPreco}>{p.preco ? eur(p.preco * p.qtd) : "ver na loja"}</span>
+                  <a href={p.link} target="_blank" rel="sponsored nofollow noopener" className={s.lojaBtn}>Comprar</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        <p className={s.lojaNota}>Os produtos são vendidos pela Amazon.es; os preços podem mudar. Na qualidade de Afiliado da Amazon, a OBRASNET obtém receitas pelas compras elegíveis. A mobília não faz parte do contrato de construção. Os carros e as plantas do jardim são ilustrativos.</p>
       </section>
     </main>
   );
