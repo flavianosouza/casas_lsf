@@ -44,7 +44,19 @@ export default function VisitaDentro({ wa }: { wa: string }) {
         <button type="button" onClick={() => setAberta(false)}>← Voltar à página</button>
         <a href={wa}>Quero esta casa</a>
       </div>
-      <iframe src="/visita-t4/" title="Visita guiada à moradia T4 em U" allow="fullscreen; autoplay; accelerometer; gyroscope" allowFullScreen />
+      <iframe
+        src="/visita-t4/"
+        title="Visita guiada à moradia T4 em U"
+        allow="fullscreen; autoplay; accelerometer; gyroscope"
+        allowFullScreen
+        onLoad={(e) => {
+          // dentro da página, o botão da visita que volta à página de venda não faz sentido (abria a página dentro da janela)
+          try {
+            const d = e.currentTarget.contentDocument;
+            if (d) { const st = d.createElement("style"); st.textContent = "#voltar{display:none!important}"; d.head.appendChild(st); }
+          } catch { /* sem acesso: fica como está */ }
+        }}
+      />
     </div>
   );
 }
