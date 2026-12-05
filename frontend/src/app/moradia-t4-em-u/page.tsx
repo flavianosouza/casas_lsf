@@ -4,6 +4,7 @@ import s from "./t3.module.css";
 import Reveal from "./Reveal";
 import PlantaLoja from "./PlantaLoja";
 import WaFixo from "./WaFixo";
+import VisitaDentro from "./VisitaDentro";
 
 // Cabeçalho: planta da casa vista de cima com a mobília (toca num móvel para ver o preço). NEXT_PUBLIC_T4U_MAPA=0 volta à foto.
 const HERO_MAPA = process.env.NEXT_PUBLIC_T4U_MAPA !== "0";
@@ -128,19 +129,14 @@ export default function Page() {
         </section>
       )}
 
-      {/* FILME DA CASA: 16:9 no PC, 9:16 no telemóvel (só descarrega o que está visível) */}
+      {/* VISITA DENTRO DA PÁGINA: a pessoa anda pela casa sem sair daqui (carrega só quando toca) */}
       {HERO_MAPA && (
-        <section className={`${s.block} ${s.filme}`} data-reveal>
-          <h2>A casa por dentro, em 30 segundos</h2>
-          <p className={s.lead}>Do drone à sala, à cozinha, à suíte e à piscina. Cada peça que vês tem preço e está à venda.</p>
-          <video className={s.filmePc} controls playsInline preload="none" poster="/visita-t4/filme/capa_pc.jpg">
-            <source src="/visita-t4/filme/t4_noite_pc.mp4" type="video/mp4" />
-          </video>
-          <video className={s.filmeTel} controls playsInline preload="none" poster="/visita-t4/filme/capa_tel.jpg">
-            <source src="/visita-t4/filme/t4_noite_tel.mp4" type="video/mp4" />
-          </video>
+        <section id="visita" className={`${s.block} ${s.dentro}`} data-reveal>
+          <h2>Anda pela casa antes de a construir</h2>
+          <p className={s.lead}>Chegas de drone, escolhes onde pousar e andas pela sala, pela cozinha, pela suíte e pela piscina. Toca nas bolinhas para ver o preço de cada peça.</p>
+          <VisitaDentro wa={WA(MSG)} />
           <div className={s.ctas}>
-            <a href="/visita-t4/" className={s.btnMain}>Fazer a visita guiada</a>
+            <a href="/visita-t4/" className={s.btnGhost}>Abrir a visita em ecrã inteiro</a>
             <a href="#mobilia" className={s.btnGhost}>Ver a mobília</a>
           </div>
         </section>

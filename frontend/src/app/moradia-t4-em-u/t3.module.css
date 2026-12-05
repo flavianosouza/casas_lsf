@@ -269,8 +269,23 @@
   .heroMapaTopo h1 { font-size: 1.55rem; margin: .2rem 0 0; }
 }
 
-/* filme da casa: horizontal no PC, vertical no telemóvel */
-.filme video { display: block; width: 100%; border-radius: 18px; background: #05070a; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); margin: 18px auto 20px; }
-.filmePc { aspect-ratio: 16 / 9; max-width: 1080px; }
-.filmeTel { aspect-ratio: 9 / 16; max-width: 420px; display: none !important; }
-@media (max-width: 760px) { .filmePc { display: none !important; } .filmeTel { display: block !important; } }
+/* visita dentro da página: capa que abre a visita (no PC no sítio, no telemóvel em ecrã inteiro) */
+.dentroCapa { position: relative; display: block; width: 100%; max-width: 1080px; aspect-ratio: 16 / 9; margin: 18px auto 20px; padding: 0; border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; background: #05070a; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); cursor: pointer; color: #fff; font: inherit; }
+.dentroCapa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.dentroCapa:hover img { transform: scale(1.03); }
+.dentroCapa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 7, 10, .1) 40%, rgba(5, 7, 10, .78)); }
+.dentroEntrar { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1; display: inline-flex; align-items: center; gap: .7rem; padding: .95rem 1.5rem .95rem 1.1rem; border-radius: 999px; background: linear-gradient(90deg, #ffd27f, #ff9900); color: #1a1205; font-weight: 900; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 14px 40px rgba(255, 153, 0, .4); }
+.dentroEntrar i { width: 34px; height: 34px; border-radius: 50%; background: #1a1205 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffb23a'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% center / 18px no-repeat; }
+.dentroCapa small { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 1; text-align: center; color: #d5dde6; font-size: .82rem; padding: 0 12px; }
+.dentroJanela { display: flex; flex-direction: column; width: 100%; max-width: 1180px; height: min(680px, calc(100vh - 110px)); margin: 18px auto 20px; border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; background: #05070a; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.dentroJanela iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; display: block; background: #05070a; }
+.dentroBarra { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; background: #0b1017; border-bottom: 1px solid var(--borda); }
+.dentroBarra button, .dentroBarra a { font: inherit; font-size: .86rem; font-weight: 800; border-radius: 10px; padding: .55rem .9rem; text-decoration: none; cursor: pointer; }
+.dentroBarra button { background: transparent; border: 1px solid var(--borda); color: #e9edf2; }
+.dentroBarra a { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; border: 0; }
+:global(body[data-visita]) .waFixo { display: none; }
+@media (max-width: 760px) {
+  .dentroCapa { aspect-ratio: 1 / 1; max-width: 520px; }
+  .dentroJanela { position: fixed; inset: 0; z-index: 200; max-width: none; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .dentroBarra { padding-top: max(7px, env(safe-area-inset-top)); }
+}
