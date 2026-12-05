@@ -268,3 +268,9 @@
   .heroMapaTopo .pill, .heroMapaTopo p { display: none; }
   .heroMapaTopo h1 { font-size: 1.55rem; margin: .2rem 0 0; }
 }
+
+/* filme da casa: horizontal no PC, vertical no telemóvel */
+.filme video { display: block; width: 100%; border-radius: 18px; background: #05070a; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); margin: 18px auto 20px; }
+.filmePc { aspect-ratio: 16 / 9; max-width: 1080px; }
+.filmeTel { aspect-ratio: 9 / 16; max-width: 420px; display: none !important; }
+@media (max-width: 760px) { .filmePc { display: none !important; } .filmeTel { display: block !important; } }

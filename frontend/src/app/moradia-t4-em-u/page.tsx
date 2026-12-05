@@ -128,6 +128,24 @@ export default function Page() {
         </section>
       )}
 
+      {/* FILME DA CASA: 16:9 no PC, 9:16 no telemóvel (só descarrega o que está visível) */}
+      {HERO_MAPA && (
+        <section className={`${s.block} ${s.filme}`} data-reveal>
+          <h2>A casa por dentro, em 30 segundos</h2>
+          <p className={s.lead}>Do drone à sala, à cozinha, à suíte e à piscina. Cada peça que vês tem preço e está à venda.</p>
+          <video className={s.filmePc} controls playsInline preload="none" poster="/visita-t4/filme/capa_pc.jpg">
+            <source src="/visita-t4/filme/t4_noite_pc.mp4" type="video/mp4" />
+          </video>
+          <video className={s.filmeTel} controls playsInline preload="none" poster="/visita-t4/filme/capa_tel.jpg">
+            <source src="/visita-t4/filme/t4_noite_tel.mp4" type="video/mp4" />
+          </video>
+          <div className={s.ctas}>
+            <a href="/visita-t4/" className={s.btnMain}>Fazer a visita guiada</a>
+            <a href="#mobilia" className={s.btnGhost}>Ver a mobília</a>
+          </div>
+        </section>
+      )}
+
       {/* HERO (foto) */}
       {!HERO_MAPA && <section className={s.hero}>
         <Image src="/moradia-t4-em-u/vista-dia.webp" alt="Moradia T4 em U vista de cima, com o pátio e a piscina ao centro" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" quality={88} />
