@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "./t3.module.css";
 
 /**
@@ -9,6 +9,17 @@ import s from "./t3.module.css";
  */
 export default function VisitaDentro({ wa }: { wa: string }) {
   const [aberta, setAberta] = useState(false);
+  // vídeo do drone que arranca sozinho na capa (sem som, em repetição); o ficheiro é escolhido conforme o ecrã
+  const drone = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = drone.current;
+    if (!v || aberta) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // quem pediu menos movimento fica com a imagem
+    v.muted = true;
+    v.src = window.matchMedia("(max-width: 760px)").matches ? "/visita-t4/drone_v.mp4" : "/visita-t4/drone_h.mp4";
+    v.play().catch(() => { /* se o telemóvel recusar, fica a imagem */ });
+  }, [aberta]);
 
   useEffect(() => {
     if (!aberta) return;
@@ -32,6 +43,7 @@ export default function VisitaDentro({ wa }: { wa: string }) {
           <source media="(max-width: 760px)" srcSet="/moradia-t4-em-u/visita-capa-tel.webp" />
           <img src="/moradia-t4-em-u/visita-capa-pc.webp" alt="Moradia T4 em U vista de drone, à noite, sem telhado" loading="lazy" />
         </picture>
+        <video ref={drone} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
         <span className={s.dentroEntrar}><i aria-hidden="true" />Entrar na casa</span>
         <small>Visita guiada · de dia e de noite · sem instalar nada</small>
       </button>
