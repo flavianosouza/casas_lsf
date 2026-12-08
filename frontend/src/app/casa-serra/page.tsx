@@ -3,6 +3,7 @@ import Image from "next/image";
 import s from "./t3.module.css";
 import Reveal from "./Reveal";
 import WaFixo from "./WaFixo";
+import VisitaDentro from "./VisitaDentro";
 import OrcamentoPdf from "./OrcamentoPdf";
 
 import {
@@ -120,6 +121,7 @@ export default function Page() {
           </div>
         </div>
         <div id="visita" className={s.heroVisita}>
+          <VisitaDentro wa={WA(MSG)} />
           <div className={s.galeria}>
             {GALERIA.map(([f, legenda], i) => (
               <figure key={f}>
