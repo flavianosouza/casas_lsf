@@ -117,6 +117,7 @@ export default function Page() {
               <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
               <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
             </div>
+            <a href="#planta" className={s.confianca}>Vieste pela planta? <u>Ver e descarregar a planta</u></a>
             <a href="#obras" className={s.confianca}>OBRASNET · LSF desde 2016 · Alvará IMPIC 94665 · <u>ver obras reais</u></a>
           </div>
         </div>
@@ -168,7 +169,7 @@ export default function Page() {
       </section>
 
       {/* A REGRA */}
-      <section className={s.split} data-reveal>
+      <section id="planta" className={s.split} data-reveal>
         <div>
           <span className={s.kicker}>Uma casa em L num lote estreito</span>
           <h2>Porque é que esta planta funciona</h2>
@@ -182,6 +183,7 @@ export default function Page() {
         <figure className={s.planta}>
           <Image src="/casa-serra/planta.webp" alt="Planta da Casa Serra, moradia T3 em L com pátio, com as áreas de cada divisão" width={1200} height={2133} sizes="(max-width: 900px) 100vw, 45vw" />
           <figcaption>Planta de estudo · lote de 10 × 30 m, em banda · implantação 127,5 m²</figcaption>
+          <a href="/casa-serra/planta-casa-serra-obrasnet.jpg" download="planta-casa-serra-obrasnet.jpg" className={`${s.btnGhost} ${s.plantaBaixar}`}>Descarregar a planta</a>
         </figure>
       </section>
 

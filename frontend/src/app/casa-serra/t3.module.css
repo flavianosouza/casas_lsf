@@ -383,3 +383,7 @@ button.btnGhost { cursor: pointer; font: inherit; font-weight: 800; }
 .galeriaDica { color: #8d97a3; font-size: .8rem; margin: 6px 0 0; text-align: right; }
 @media (max-width: 900px) { .galeria figure { flex-basis: calc((100% - 20px) / 3); } }
 @media (max-width: 700px) { .galeria figure { flex-basis: 64%; } }
+
+/* botão de descarregar a planta, por baixo da figura */
+.plantaBaixar { display: flex; width: fit-content; margin: 1rem auto 0; }
+.split[id] { scroll-margin-top: 90px; }
