@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Envias o projeto aprovado em PDF e recebes a casa em 3D: fachadas, interiores mobilados e uma visita 360° para andares lá dentro no telemóvel.",
   alternates: { canonical: URL },
-  robots: { index: false, follow: false }, // escondida do Google até o Flaviano aprovar
+  robots: { index: true, follow: true }, // aprovada pelo Flaviano a 08/12/2026 22:47
   openGraph: {
     title: "A tua casa em 3D antes de construir",
     description: "Fachadas, interiores mobilados e visita 360° a partir do teu projeto.",
