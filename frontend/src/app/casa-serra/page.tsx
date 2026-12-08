@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   description:
     "A Casa Serra do @obras_net: T3 térrea em L, com pátio a sul, para um lote de 10 m de frente. Planta, orçamento detalhado por capítulos, marcos de pagamento e cronograma da obra. Projeto e licenciamento incluídos.",
   alternates: { canonical: URL },
-  robots: { index: false, follow: false }, // fora dos motores de busca até o Flaviano aprovar o valor
   openGraph: {
     title: "Casa Serra: T3 com pátio para lote estreito — planta e orçamento completos",
     description: "Planta, orçamento detalhado, marcos de pagamento e cronograma. Construção em aço leve pela OBRASNET.",
