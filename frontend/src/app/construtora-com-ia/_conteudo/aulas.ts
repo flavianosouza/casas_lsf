@@ -8,7 +8,7 @@ export const MODULOS: Modulo[] = [
   {
     id: "m0", titulo: "Começar", resumo: "O que vais montar e as ferramentas de que precisas.",
     aulas: [
-      { id: "m0a1", titulo: "O que é uma construtora com IA", min: 5, corpo: `
+      { id: "m0a1", titulo: "O que é uma construtora com IA", min: 2, video: "m0a1.mp4", corpo: `
 <p>Uma construtora com IA não é uma construtora sem pessoas. É uma construtora onde as tarefas repetitivas de marketing, atendimento e orçamento são feitas por assistentes de IA, e as pessoas ficam com o que só elas sabem fazer: decidir, visitar a obra, fechar o negócio.</p>
 <p>Neste curso montas 5 peças, pela ordem em que dão resultado:</p>
 <ol><li><b>Conteúdo que vende</b>: Reels de casas que as pessoas partilham.</li><li><b>Da planta à imagem</b>: mostrar a casa antes de existir.</li><li><b>Atendimento automático</b>: ninguém fica sem resposta.</li><li><b>Orçamento e proposta</b>: mais rápidos e sem esquecer capítulos.</li><li><b>Página de venda e anúncios</b>: transformar visualizações em pedidos.</li></ol>
@@ -146,7 +146,7 @@ export const MODULOS: Modulo[] = [
 <li>Guarda o token num sítio seguro. Nunca o coloques num vídeo, numa captura de ecrã nem numa mensagem.</li>
 <li>Para responder a comentários de qualquer pessoa, a app tem de estar publicada (modo Live). Segue o que o painel da Meta pedir para as permissões; pode pedir verificação da empresa.</li></ol>
 <div class="dica">O token de longa duração dura cerca de 60 dias. Põe um lembrete para o renovar, ou cria no n8n um pequeno fluxo que o renova sozinho.</div>` },
-      { id: "m6a4", titulo: "Importar o fluxo de respostas automáticas", min: 10, corpo: `
+      { id: "m6a4", titulo: "Importar o fluxo de respostas automáticas", min: 3, video: "m6a4.mp4", corpo: `
 <ol><li>Descarrega o <b>kit Completo</b> e abre o ficheiro fluxo_n8n_respostas_instagram.json no n8n: Workflows → Import from file.</li>
 <li>Cria a credencial <b>Header Auth</b>: Name <code>Authorization</code>, Value <code>Bearer</code> + espaço + o teu token. Escolhe-a nos nós "Resposta pública" e "Mensagem privada".</li>
 <li>No nó "Confirmar token", troca <code>muda-este-texto</code> por um texto teu.</li>
