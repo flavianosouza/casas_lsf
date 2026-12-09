@@ -110,10 +110,10 @@ export const MODULOS: Modulo[] = [
   {
     id: "m5", titulo: "Página de venda e anúncios", resumo: "Transformar visualizações em pedidos.",
     aulas: [
-      { id: "m5a1", titulo: "A página de um modelo de casa", min: 8, corpo: `
+      { id: "m5a1", titulo: "A página de um modelo de casa", min: 8, video: "m5a1.mp4", corpo: `
 <p>Cada casa que mostras num Reel merece uma página: é para lá que a mensagem automática envia as pessoas.</p>
 <ol><li>Usa o ficheiro <b>11 Página de venda</b> para o texto.</li><li>Faz a página num construtor de sites sem programação (o que já usas: WordPress, Wix, Hostinger, Carrd…). Se ainda não tens alojamento, usamos a Hostinger: <a href="https://www.hostinger.com/pt/cart?product=hosting%3Ahostinger_premium%3A12&product=hostinger_mail%3Apremium%3A12&product=reach%3A500%3A12&period=12&referral_type=cart_link&REFERRALCODE=085FLAVIA0QB&referral_id=01a25842-63e4-7608-9cca-25a450db0388" target="_blank" rel="noopener">alojamento, email profissional e marketing por email com desconto</a> Se já tens várias páginas e muito tráfego, há a versão maior: <a href="https://www.hostinger.com/pt/cart?product=hosting%3Acloud_professional%3A12&product=hostinger_mail%3Apremium%3A12&product=reach%3A1000%3A12&period=12&referral_type=cart_link&REFERRALCODE=085FLAVIA0QB&referral_id=01a25843-cf87-7c87-98ab-624026668b56" target="_blank" rel="noopener">alojamento cloud com desconto</a>. (Links de indicação: a OBRASNET recebe uma comissão, sem custo extra para ti.)</li><li>Uma página, um objetivo: um botão principal, repetido no fim.</li><li>Coloca as imagens, a planta, o que inclui e as perguntas frequentes.</li><li>Mede: quantas pessoas chegam pela mensagem e quantas clicam no botão.</li></ol>` },
-      { id: "m5a2", titulo: "Vários criativos a partir de um só vídeo", min: 8, corpo: `
+      { id: "m5a2", titulo: "Vários criativos a partir de um só vídeo", min: 8, video: "m5a2.mp4", corpo: `
 <p>Nos anúncios, um só vídeo raramente chega. O ficheiro <b>12 Criativos de anúncio</b> transforma um vídeo em 8 criativos: aberturas diferentes, versões curtas e completas.</p>
 <ol><li>Corta as versões no CapCut a partir do mesmo vídeo.</li><li>Junta-as num só conjunto de anúncios: o Meta dá mais orçamento aos que funcionam.</li><li>Ao fim de alguns dias, corta os piores e faz variações dos melhores.</li></ol>` },
       { id: "m5a3", titulo: "O número que decide: custo por contacto", min: 6, corpo: `
