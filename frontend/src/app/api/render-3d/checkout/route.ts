@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
   f.set("phone_number_collection[enabled]", "true");
   f.set("billing_address_collection", "auto");
   f.set("locale", m === "br" ? "pt-BR" : "pt");
-  f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}`);
+  f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}&p=${p.id}&m=${m}`);
   f.set("cancel_url", `${base}/render-3d#pacotes`);
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

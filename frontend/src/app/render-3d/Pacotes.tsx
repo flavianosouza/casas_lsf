@@ -16,6 +16,11 @@ export default function Pacotes() {
 
   async function comprar(id: string) {
     setErro(""); setAAbrir(id);
+    const pk = PACOTES.find((x) => x.id === id);
+    try {
+      const w = window as unknown as { fbq?: (...a: unknown[]) => void };
+      if (pk && w.fbq) w.fbq("track", "InitiateCheckout", { value: pk.valor[m] / 100, currency: m === "br" ? "BRL" : "EUR", content_name: `render-3d-${id}` });
+    } catch {}
     try {
       const r = await fetch("/api/render-3d/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pacote: id, moeda: m }) });
       const j = await r.json();
