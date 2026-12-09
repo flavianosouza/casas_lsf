@@ -14,7 +14,7 @@ export const MODULOS: Modulo[] = [
 <ol><li><b>Conteúdo que vende</b>: Reels de casas que as pessoas partilham.</li><li><b>Da planta à imagem</b>: mostrar a casa antes de existir.</li><li><b>Atendimento automático</b>: ninguém fica sem resposta.</li><li><b>Orçamento e proposta</b>: mais rápidos e sem esquecer capítulos.</li><li><b>Página de venda e anúncios</b>: transformar visualizações em pedidos.</li></ol>
 <p>Tudo o que mostramos é o que fazemos todos os dias na OBRASNET, uma construtora de casas em aço leve na Grande Lisboa, com a conta @obras_net.</p>
 <div class="dica"><b>Regra que atravessa o curso:</b> a IA não inventa números. Preços, áreas, prazos e normas vêm de ti ou de uma fonte que possas mostrar. Todos os prompts do kit já trazem esta regra.</div>` },
-      { id: "m0a2", titulo: "As ferramentas e o que custam", min: 6, corpo: `
+      { id: "m0a2", titulo: "As ferramentas e o que custam", min: 6, video: "m0a2.mp4", corpo: `
 <p>Usamos só ferramentas que qualquer pessoa consegue usar no telemóvel ou no computador. Não precisas de programar.</p>
 <table><tr><th>Para quê</th><th>Ferramenta</th><th>Nota</th></tr>
 <tr><td>Escrever (guiões, respostas, orçamentos)</td><td>Claude ou ChatGPT</td><td>Os planos pagos leem PDFs e imagens maiores</td></tr>
@@ -29,21 +29,21 @@ export const MODULOS: Modulo[] = [
   {
     id: "m1", titulo: "Conteúdo que vende", resumo: "Reels de casas que as pessoas guardam, comentam e enviam.",
     aulas: [
-      { id: "m1a1", titulo: "O formato que mais funcionou: a casa no terreno", min: 8, corpo: `
+      { id: "m1a1", titulo: "O formato que mais funcionou: a casa no terreno", min: 8, video: "m1a1.mp4", corpo: `
 <p>Na nossa conta, o formato com mais partilhas foi o "casa no terreno": a planta de uma casa num lote concreto, a casa a aparecer realista, o sol a mostrar para onde viram a sala e os quartos.</p>
 <p>Porque funciona: quem tem terreno vê o seu problema resolvido ("cabe uma casa destas no meu lote?") e envia o vídeo ao marido, à mulher ou ao sócio.</p>
 <h3>A anatomia</h3>
 <ol><li><b>0 a 3 s</b>: a casa já em movimento e uma frase curta no ecrã. Nunca começar com "olá".</li><li><b>Problema</b>: o lote estreito, o vizinho a tapar o sol, a casa a meio do lote que desperdiça espaço.</li><li><b>Solução</b>: a planta, divisão a divisão, com o sol.</li><li><b>Gancho a meio</b>: "parece apertado? espera."</li><li><b>Prova</b>: medidas, imagens realistas, a casa à noite.</li><li><b>Fecho</b>: "Comenta [PALAVRA] e envio-te a planta" + "Envia a quem…".</li></ol>
 <div class="dica">Uma imagem nova a cada 3 segundos. Se a imagem fica parada, as pessoas saem.</div>` },
-      { id: "m1a2", titulo: "O guião em 5 minutos", min: 7, corpo: `
+      { id: "m1a2", titulo: "O guião em 5 minutos", min: 7, video: "m1a2.mp4", corpo: `
 <ol><li>Abre o ficheiro <b>01 Guião de Reel</b> do kit.</li><li>Preenche os dados da casa: tipologia, lote, o que a casa resolve e a palavra para comentar.</li><li>Cola na IA e pede o guião.</li><li>Lê em voz alta. Se tropeças numa frase, pede: "torna esta frase mais curta".</li><li>Confere todos os números: se a IA escreveu um número que não deste, apaga-o.</li></ol>
 <p>Uma fala de 40 a 60 segundos tem cerca de 100 a 150 palavras. Mais do que isso e ficas a falar depressa demais.</p>
 <div class="dica">Guarda os guiões que deram resultado numa pasta. Na próxima casa, dá-os à IA como exemplo: "escreve no mesmo estilo deste".</div>` },
-      { id: "m1a3", titulo: "Ganchos, texto no ecrã e legenda", min: 6, corpo: `
+      { id: "m1a3", titulo: "Ganchos, texto no ecrã e legenda", min: 6, video: "m1a3.mp4", corpo: `
 <p>Usa o ficheiro <b>02 Ganchos e legenda</b>. Pede 10 ganchos e escolhe pelo critério: "a pessoa certa pararia de fazer scroll?"</p>
 <ul><li><b>Curiosidade</b>: "Este lote tem só 10 metros de frente."</li><li><b>Número concreto</b>: só números que sejam teus e verdadeiros.</li><li><b>Problema em casa</b>: "O vizinho tapa-te o sol da tarde?"</li></ul>
 <p>A legenda trabalha para a pesquisa e para a partilha: as palavras que as pessoas procuram no início, uma pergunta aberta para comentarem e um pedido para enviar a alguém concreto.</p>` },
-      { id: "m1a4", titulo: "Gravar ou narrar: a tua cara, a tua voz", min: 7, corpo: `
+      { id: "m1a4", titulo: "Gravar ou narrar: a tua cara, a tua voz", min: 7, video: "m1a4.mp4", corpo: `
 <p>Tens três caminhos, do mais simples ao mais trabalhoso:</p>
 <ol><li><b>Narrar por cima das imagens</b> com o telemóvel. É o mais rápido e funciona muito bem no formato casa no terreno.</li><li><b>Voz gerada com a tua própria voz</b> (ElevenLabs). Gravas uma amostra, a ferramenta lê os teus guiões. Usa só a tua voz, com autorização.</li><li><b>Tu na obra</b>, a falar para a câmara: dá confiança, sobretudo em vídeos de prova.</li></ol>
 <p>Monta no CapCut: imagens, voz, legendas automáticas (confere a ortografia), música baixa, e corta seco no fim para o vídeo recomeçar em loop.</p>
