@@ -258,7 +258,7 @@ const NL: Textos = {
     ogDesc: "Gevels, ingerichte interieurs en een 360°-rondleiding op basis van je plannen.",
   },
   pill: "3D-beelden en 360°-rondleiding · op basis van je plannen",
-  h1a: "Zie je huis af", h1b: "voordat je het bouwt.",
+  h1a: "Zie je huis kant-en-klaar", h1b: "voordat je het bouwt.",
   lead: "Stuur ons je goedgekeurde plannen als pdf. Wij leveren je huis in 3D: gevels, ingerichte interieurs en een rondleiding die je op je telefoon doorloopt.",
   verPacotes: "Bekijk de pakketten", experimentar: "Probeer een 360°-rondleiding", heroAlt: "Woning in 3D 's avonds, met de lichten aan",
   exKicker: "Door ons gemaakt", exTitulo: "Voorbeelden van huizen in 3D",
