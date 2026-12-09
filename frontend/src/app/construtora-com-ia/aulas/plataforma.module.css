@@ -47,3 +47,4 @@
 .corpo ol { list-style: decimal; padding-left: 1.4rem; margin: .6rem 0 1rem; }
 .corpo ul { list-style: disc; padding-left: 1.4rem; margin: .6rem 0 1rem; }
 .corpo p { margin: 0 0 .9rem; }
+.cadeado { font-size: .78rem; font-weight: 800; color: #ffb26b; background: rgba(240,125,23,.15); border: 1px solid rgba(240,125,23,.4); padding: .15rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; }

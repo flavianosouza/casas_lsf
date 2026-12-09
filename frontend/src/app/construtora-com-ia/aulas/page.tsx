@@ -40,5 +40,8 @@ export default async function Aulas({ searchParams }: { searchParams: Promise<{ 
     try { if (await boasVindas(email, al.customer_details?.name || "", link)) await marcarBoasVindas(al.payment_intent); }
     catch (e) { console.error("cia email", (e as Error).name); }
   }
-  return <Plataforma modulos={MODULOS} kit={`/api/cia/kit?s=${encodeURIComponent(sid)}`} nome={(al.customer_details?.name || "").split(" ")[0]} />;
+  const completo = al.metadata?.plano === "completo";
+  const mods = MODULOS.map((m) => (m.completo && !completo ? { ...m, bloqueado: true, aulas: m.aulas.map((a) => ({ ...a, corpo: "" })) } : m));
+  const q = encodeURIComponent(sid);
+  return <Plataforma modulos={mods} kit={`/api/cia/kit?s=${q}`} kitCompleto={completo ? `/api/cia/kit?s=${q}&tipo=completo` : ""} nome={(al.customer_details?.name || "").split(" ")[0]} />;
 }

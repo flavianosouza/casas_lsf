@@ -32,6 +32,7 @@ const FAQ = [
   ["Que ferramentas tenho de pagar à parte?", "Depende do que já usas. Uma IA de conversa (há planos gratuitos e pagos) chega para começar. Na aula 0.2 mostramos para que serve cada uma; confirma os preços no site de cada ferramenta, porque mudam."],
   ["Serve para quem está no Brasil?", "Sim. Os exemplos são de uma construtora em Portugal, mas os prompts têm a opção de tratamento por tu ou você e pedem as regras do teu país ou município, em vez de assumirem as portuguesas."],
   ["Serve para arquitetos e corretores?", "Sim. Os módulos de conteúdo, imagens a partir da planta, atendimento e página de venda servem a quem vende casas ou projetos, não só a quem constrói."],
+  ["Qual é a diferença entre Essencial e Completo?", "O Essencial ensina o sistema com as ferramentas que já existem. O Completo junta o módulo 6: o nosso fluxo do n8n para responderes no Instagram sem plataformas pagas, e o instalador da GPU para fazeres vídeos com o teu avatar pagando só as horas que usas. O Completo é mais técnico."],
   ["Como recebo o acesso?", "Logo a seguir ao pagamento abre-se a área de alunos e enviamos o link para o teu email. As aulas são escritas, passo a passo, e o kit descarrega-se num ficheiro ZIP."],
   ["Vou ter resultados garantidos?", "Não prometemos números de vendas. Ensinamos o sistema que usamos numa construtora real; o resultado depende do teu mercado, das tuas casas e de aplicares o que aprendes."],
 ];
@@ -45,7 +46,7 @@ export default function ConstrutoraComIA() {
           <h1>Põe a IA a trabalhar na tua construtora: <em>conteúdo, atendimento e orçamentos.</em></h1>
           <p className={s.lead}>O sistema que usamos na OBRASNET, uma construtora de casas em aço leve na Grande Lisboa, explicado passo a passo: Reels de casas que as pessoas partilham, imagens da casa a partir da planta, respostas automáticas a quem pede informação e orçamentos sem esquecer capítulos.</p>
           <Comprar />
-          <p className={s.nota}>{MODULOS.length} módulos · {TOTAL_AULAS} aulas · kit com 12 prompts mestre · acesso imediato</p>
+          <p className={s.nota}>{MODULOS.length} módulos · {TOTAL_AULAS} aulas · kit com 12 prompts mestre · acesso imediato · <a href="#comprar" style={{ color: "#8fd0ee" }}>ver as 2 versões</a></p>
         </div>
         <div className={s.vsl}>
           <video src="https://midia.dy3pb5.easypanel.host/reels/vsl_construtora_com_ia.mp4" poster="/construtora-com-ia/vsl-capa.jpg" controls playsInline preload="metadata" />
@@ -86,7 +87,7 @@ export default function ConstrutoraComIA() {
         <div className={s.faq}>
           {MODULOS.map((m, i) => (
             <details key={m.id} open={i === 1}>
-              <summary>Módulo {i} · {m.titulo} <small className={s.min}>{m.aulas.length} aulas</small></summary>
+              <summary>Módulo {i} · {m.titulo} <small className={s.min}>{m.aulas.length} aulas{m.completo ? " · versão Completo" : ""}</small></summary>
               <ul style={{ color: "#c9d1da", lineHeight: 1.7, marginTop: ".6rem" }}>{m.aulas.map((a) => (<li key={a.id}>{a.titulo} <small className={s.min}>{a.min} min</small></li>))}</ul>
             </details>
           ))}
@@ -129,17 +130,33 @@ export default function ConstrutoraComIA() {
       </section>
 
       <section id="comprar" className={s.bloco}>
-        <div className={s.oferta}>
-          <span className={s.kicker}>Construtora com IA</span>
-          <h2>Curso + kit de ferramentas</h2>
-          <ul>
-            <li>{MODULOS.length} módulos e {TOTAL_AULAS} aulas passo a passo</li>
-            <li>Kit com 12 prompts mestre, prontos a colar</li>
-            <li>Para construtoras, empreiteiros, arquitetos e corretores</li>
-            <li>Portugal e Brasil (tu ou você, regras do teu país)</li>
-            <li>Acesso imediato, com o link no teu email</li>
-          </ul>
-          <Comprar caixa />
+        <span className={s.kicker}>Escolhe a tua versão</span>
+        <h2>Duas versões, pagamento único</h2>
+        <div className={s.planos}>
+          <div className={s.oferta}>
+            <span className={s.kicker}>Essencial</span>
+            <h3>Curso + kit de prompts</h3>
+            <ul>
+              <li>Módulos 0 a 5: {TOTAL_AULAS - 6} aulas passo a passo</li>
+              <li>Kit com 12 prompts mestre, prontos a colar</li>
+              <li>Conteúdo, imagens, atendimento, orçamentos, páginas e anúncios</li>
+              <li>Acesso imediato, com o link no teu email</li>
+            </ul>
+            <Comprar caixa plano="essencial" />
+          </div>
+          <div className={`${s.oferta} ${s.destaque}`}>
+            <span className={s.selo}>Sem mensalidades de plataformas</span>
+            <span className={s.kicker}>Completo</span>
+            <h3>Tudo do Essencial + a tua própria máquina</h3>
+            <ul>
+              <li>Tudo da versão Essencial</li>
+              <li>Módulo 6: 6 aulas técnicas, passo a passo</li>
+              <li>O nosso fluxo do n8n: respostas automáticas no Instagram pela API oficial da Meta</li>
+              <li>O instalador da GPU de um comando e o fluxo do avatar com o prompt que funciona</li>
+              <li>Pagas o servidor e as horas de GPU; deixas de pagar plataformas mensais</li>
+            </ul>
+            <Comprar caixa plano="completo" />
+          </div>
         </div>
       </section>
 

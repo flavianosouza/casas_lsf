@@ -5,9 +5,11 @@ import { alunoPago, kitZip } from "../sessao";
 export async function GET(req: NextRequest) {
   const s = await alunoPago(req.nextUrl.searchParams.get("s") || "");
   if (!s) return NextResponse.json({ error: "Pagamento não encontrado" }, { status: 402 });
-  const z = await kitZip();
+  const completo = req.nextUrl.searchParams.get("tipo") === "completo";
+  if (completo && s.metadata?.plano !== "completo") return NextResponse.json({ error: "Disponível na versão Completo" }, { status: 403 });
+  const z = await kitZip(completo);
   if (!z) return NextResponse.json({ error: "Kit indisponível; escreve-nos para orcamento@casaslsf.com" }, { status: 503 });
   return new NextResponse(new Uint8Array(z), {
-    headers: { "Content-Type": "application/zip", "Content-Disposition": 'attachment; filename="Kit_Construtora_com_IA.zip"', "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "application/zip", "Content-Disposition": `attachment; filename="${completo ? "Kit_Completo_Construtora_com_IA.zip" : "Kit_Construtora_com_IA.zip"}"`, "Cache-Control": "private, no-store" },
   });
 }

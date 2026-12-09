@@ -1,24 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // Checkout do curso Construtora com IA: 97 € em Portugal, R$ 497 no Brasil (Pix e cartão).
-const PRECO = { pt: { moeda: "eur", valor: 9700 }, br: { moeda: "brl", valor: 49700 } } as const;
+const PRECO = {
+  essencial: { pt: { moeda: "eur", valor: 9700 }, br: { moeda: "brl", valor: 49700 } },
+  completo: { pt: { moeda: "eur", valor: 19700 }, br: { moeda: "brl", valor: 99700 } },
+} as const;
 
 export async function POST(req: NextRequest) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return NextResponse.json({ error: "Pagamento indisponível" }, { status: 503 });
-  let body: { moeda?: string } = {};
+  let body: { moeda?: string; plano?: string } = {};
   try { body = await req.json(); } catch {}
   const m = body.moeda === "br" ? "br" : "pt";
+  const pl = body.plano === "completo" ? "completo" : "essencial";
+  const P = PRECO[pl][m];
   const base = "https://casaslsf.com";
   const f = new URLSearchParams();
   f.set("mode", "payment");
   f.set("line_items[0][quantity]", "1");
-  f.set("line_items[0][price_data][currency]", PRECO[m].moeda);
-  f.set("line_items[0][price_data][unit_amount]", String(PRECO[m].valor));
-  f.set("line_items[0][price_data][product_data][name]", "Construtora com IA — curso + kit de ferramentas");
+  f.set("line_items[0][price_data][currency]", P.moeda);
+  f.set("line_items[0][price_data][unit_amount]", String(P.valor));
+  f.set("line_items[0][price_data][product_data][name]", pl === "completo" ? "Construtora com IA — Completo (curso + kit + módulo 6: n8n e avatar)" : "Construtora com IA — Essencial (curso + kit de prompts)");
   f.set("line_items[0][price_data][product_data][description]", "Acesso imediato às aulas e ao kit de prompts, por email.");
   f.set("metadata[produto]", "construtora-ia");
   f.set("metadata[mercado]", m);
+  f.set("metadata[plano]", pl);
   f.set("customer_creation", "always");
   f.set("locale", m === "br" ? "pt-BR" : "pt");
   f.set("success_url", `${base}/construtora-com-ia/aulas?s={CHECKOUT_SESSION_ID}`);

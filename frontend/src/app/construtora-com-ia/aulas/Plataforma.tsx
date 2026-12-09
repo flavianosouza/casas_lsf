@@ -3,12 +3,12 @@ import { useEffect, useMemo, useState } from "react";
 import s from "./plataforma.module.css";
 
 type Aula = { id: string; titulo: string; min: number; corpo: string };
-type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[] };
+type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[]; bloqueado?: boolean };
 
 // Área de alunos com aspeto de plataforma de streaming: capa grande, filas de aulas por módulo,
 // "continuar a ver" e aulas vistas guardadas neste navegador.
-export default function Plataforma({ modulos, kit, nome }: { modulos: Modulo[]; kit: string; nome: string }) {
-  const lista = useMemo(() => modulos.flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
+export default function Plataforma({ modulos, kit, kitCompleto, nome }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string }) {
+  const lista = useMemo(() => modulos.filter((m) => !m.bloqueado).flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
   const [vistas, setVistas] = useState<string[]>([]);
   const [aberta, setAberta] = useState<string | null>(null);
   const [ultima, setUltima] = useState<string | null>(null);
@@ -56,18 +56,19 @@ export default function Plataforma({ modulos, kit, nome }: { modulos: Modulo[]; 
           <div className={s.heroBtns}>
             <button className={s.btnPlay} onClick={() => abrir(seguinte.id)}>▶ {vistas.length ? "Continuar" : "Começar"}</button>
             <a className={s.btnSec} href={kit}>⬇ Kit de prompts</a>
+            {kitCompleto && <a className={s.btnSec} href={kitCompleto}>⬇ Kit do módulo 6</a>}
           </div>
           <span className={s.proxima}>A seguir: {seguinte.titulo}</span>
         </div>
       </section>
       {modulos.map((m, mi) => (
         <section key={m.id} className={s.fila}>
-          <h2>Módulo {mi} · {m.titulo} <small>{m.resumo}</small></h2>
+          <h2>Módulo {mi} · {m.titulo} {m.bloqueado && <span className={s.cadeado}>🔒 Versão Completo</span>} <small>{m.resumo}</small></h2>
           <div className={s.trilho}>
             {m.aulas.map((a, ai) => {
               const v = vistas.includes(a.id);
               return (
-                <button key={a.id} className={s.card} onClick={() => abrir(a.id)}>
+                <button key={a.id} className={s.card} onClick={() => (m.bloqueado ? (window.location.href = "mailto:orcamento@casaslsf.com?subject=Quero%20passar%20para%20a%20vers%C3%A3o%20Completo") : abrir(a.id))} style={m.bloqueado ? { opacity: .45 } : undefined}>
                   <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/thumbs/${m.id}.jpg)`, backgroundPosition: `${20 + ai * 20}% 40%` }}>
                     <b className={s.num}>{ai + 1}</b>
                     {v && <i className={s.visto}>✓</i>}

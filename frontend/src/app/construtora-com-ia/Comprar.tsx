@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import s from "./cia.module.css";
 
 // Preço e botão de compra com escolha de moeda (Brasil em reais, Portugal em euros).
-const P = { pt: "97 €", br: "R$ 497" };
+const PR = { essencial: { pt: "97 €", br: "R$ 497" }, completo: { pt: "197 €", br: "R$ 997" } };
 export function useMoeda() {
   const [m, setM] = useState<"pt" | "br">("pt");
   useEffect(() => {
@@ -13,14 +13,15 @@ export function useMoeda() {
   return [m, setM] as const;
 }
 
-export default function Comprar({ caixa = false }: { caixa?: boolean }) {
+export default function Comprar({ caixa = false, plano = "essencial" }: { caixa?: boolean; plano?: "essencial" | "completo" }) {
+  const P = PR[plano];
   const [m, setM] = useMoeda();
   const [a, setA] = useState(false);
   const [erro, setErro] = useState("");
   async function ir() {
     setA(true); setErro("");
     try {
-      const r = await fetch("/api/cia/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ moeda: m }) });
+      const r = await fetch("/api/cia/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ moeda: m, plano }) });
       const j = await r.json();
       if (j.url) { window.location.href = j.url; return; }
       setErro(j.error || "Tenta outra vez.");
@@ -43,5 +44,5 @@ export default function Comprar({ caixa = false }: { caixa?: boolean }) {
 
 export function BarraFixa() {
   const [m] = useMoeda();
-  return <div className={s.barra}><span>Construtora com IA · <b>{P[m]}</b></span><a href="#comprar" className={s.btnBarra}>Entrar</a></div>;
+  return <div className={s.barra}><span>Construtora com IA · desde <b>{PR.essencial[m]}</b></span><a href="#comprar" className={s.btnBarra}>Entrar</a></div>;
 }

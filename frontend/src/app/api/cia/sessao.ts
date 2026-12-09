@@ -10,8 +10,8 @@ export async function alunoPago(id: string): Promise<Sessao | null> {
   return s.payment_status === "paid" && s.metadata?.produto === "construtora-ia" ? s : null;
 }
 
-export async function kitZip(): Promise<Buffer | null> {
-  const u = process.env.CIA_KIT_URL;
+export async function kitZip(completo = false): Promise<Buffer | null> {
+  const u = completo ? process.env.CIA_KIT_COMPLETO_URL : process.env.CIA_KIT_URL;
   if (!u) return null;
   const r = await fetch(u, { cache: "no-store" });
   return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
