@@ -1,4 +1,5 @@
 .page {
+  position: relative;
   --azul: #178fc6;
   --laranja: #f07d17;
   --vidro: rgba(255, 255, 255, 0.06);
@@ -69,3 +70,6 @@ button.btn:disabled { opacity: 0.7; cursor: wait; }
 .form label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 700; }
 .form input[type="file"], .form textarea { font: inherit; font-weight: 400; color: #e9edf2; background: var(--vidro); border: 1px solid var(--borda); border-radius: 12px; padding: 0.8rem; }
 .form .check { flex-direction: row; align-items: flex-start; gap: 0.6rem; font-weight: 400; color: #c9d1da; }
+.linguas { position: absolute; top: 5.2rem; right: 1.2rem; z-index: 3; display: flex; gap: .55rem; flex-wrap: wrap; font-size: .8rem; }
+.linguas a { color: inherit; opacity: .6; text-decoration: none; }
+.linguas a[aria-current="page"] { opacity: 1; font-weight: 700; text-decoration: underline; }

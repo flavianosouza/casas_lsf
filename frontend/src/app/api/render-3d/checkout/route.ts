@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PACOTES, MOEDA, type Moeda } from "@/app/render-3d/pacotes";
+import { TEXTOS, lingua } from "@/app/render-3d/i18n";
 
 // Cria a sessão de pagamento do Stripe para um pacote de 3D e devolve o link do checkout.
 // Sem SDK: chamada direta à API do Stripe. A chave fica só no servidor (STRIPE_SECRET_KEY).
 export async function POST(req: NextRequest) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return NextResponse.json({ error: "Pagamento indisponível" }, { status: 503 });
-  let body: { pacote?: string; moeda?: string };
+  let body: { pacote?: string; moeda?: string; lingua?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Pedido inválido" }, { status: 400 }); }
   const p = PACOTES.find((x) => x.id === body.pacote);
-  const m: Moeda = body.moeda === "br" ? "br" : "pt";
+  const l = lingua(body.lingua);
+  const m: Moeda = l === "pt" && body.moeda === "br" ? "br" : "pt";
   if (!p) return NextResponse.json({ error: "Pacote desconhecido" }, { status: 400 });
 
   const base = "https://casaslsf.com";
@@ -18,17 +20,18 @@ export async function POST(req: NextRequest) {
   f.set("line_items[0][quantity]", "1");
   f.set("line_items[0][price_data][currency]", MOEDA[m]);
   f.set("line_items[0][price_data][unit_amount]", String(p.valor[m]));
-  f.set("line_items[0][price_data][product_data][name]", `Casa em 3D — pacote ${p.nome}`);
-  f.set("line_items[0][price_data][product_data][description]", `Entrega em ${p.prazo} depois de recebermos o projeto.`);
+  f.set("line_items[0][price_data][product_data][name]", l === "pt" ? `Casa em 3D — pacote ${p.nome}` : `3D — ${TEXTOS[l].pacotes[p.id].nome}`);
+  f.set("line_items[0][price_data][product_data][description]", l === "pt" ? `Entrega em ${p.prazo} depois de recebermos o projeto.` : `${TEXTOS[l].entrega} ${TEXTOS[l].pacotes[p.id].prazo}.`);
   f.set("metadata[servico]", "render-3d");
   f.set("metadata[pacote]", p.id);
   f.set("metadata[mercado]", m);
+  f.set("metadata[lingua]", l);
   f.set("customer_creation", "always");
   f.set("phone_number_collection[enabled]", "true");
   f.set("billing_address_collection", "auto");
-  f.set("locale", m === "br" ? "pt-BR" : "pt");
-  f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}&p=${p.id}&m=${m}`);
-  f.set("cancel_url", `${base}/render-3d#pacotes`);
+  f.set("locale", l !== "pt" ? l : m === "br" ? "pt-BR" : "pt");
+  f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}&p=${p.id}&m=${m}&l=${l}`);
+  f.set("cancel_url", `${base}${l === "pt" ? "/render-3d" : "/render-3d/" + l}#pacotes`);
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",

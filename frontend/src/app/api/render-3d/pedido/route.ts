@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { PACOTES } from "@/app/render-3d/pacotes";
+import { TEXTOS, lingua } from "@/app/render-3d/i18n";
 
 // Recebe o PDF do projeto de quem já pagou e envia-o por email à OBRASNET (com o anexo) e uma confirmação ao cliente.
 // Só aceita pedidos com uma sessão do Stripe paga.
@@ -49,6 +50,7 @@ export async function POST(req: NextRequest) {
     subject: `PEDIDO 3D PAGO: ${p?.nome || "?"} — ${nome || email}`,
     html: `<h2>Novo pedido de 3D (pago)</h2><table>${[
       linha("Pacote", `${p?.nome} · entrega em ${p?.prazo}`),
+      linha("Língua do cliente", lingua(s.metadata?.lingua).toUpperCase()),
       linha("Pago", valor),
       linha("Nome", nome), linha("Email", esc(email)), linha("Telefone", tel),
       linha("Estilo", estilo || "—"), linha("Notas", notas || "—"),
@@ -61,12 +63,15 @@ export async function POST(req: NextRequest) {
     console.error("render-3d pedido email", r1.error);
     return NextResponse.json({ error: "Não conseguimos receber os ficheiros. Tenta de novo ou envia pelo WhatsApp." }, { status: 502 });
   }
+  const l = lingua(s.metadata?.lingua || String(fd.get("l") || ""));
+  const tx = TEXTOS[l];
+  const tp = p ? tx.pacotes[p.id] : null;
   if (email)
     await resend.emails.send({
       from: "Casas LSF <leads@casaslsf.com>",
       to: [email],
-      subject: "Recebemos o teu projeto — a tua casa em 3D",
-      html: `<p>Olá${nome ? " " + nome : ""},</p><p>Recebemos o pagamento e o projeto para o pacote <b>${p?.nome}</b>. Antes do trabalho final enviamos-te umas prévias para confirmares que a casa está certa. A entrega é em ${p?.prazo}.</p><p>Se faltar alguma informação no projeto, falamos contigo antes de começar.</p><p>OBRASNET · casaslsf.com</p>`,
+      subject: tx.email.assunto,
+      html: `<p>${tx.email.ola}${nome ? " " + nome : ""},</p><p>${tx.email.corpo(tp?.nome || "", tp?.prazo || "")}</p><p>${tx.email.falta}</p><p>OBRASNET · casaslsf.com</p>`,
     });
   return NextResponse.json({ ok: true });
 }
