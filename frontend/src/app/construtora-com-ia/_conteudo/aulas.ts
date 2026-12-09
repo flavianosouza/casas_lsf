@@ -48,7 +48,7 @@ export const MODULOS: Modulo[] = [
 <ol><li><b>Narrar por cima das imagens</b> com o telemóvel. É o mais rápido e funciona muito bem no formato casa no terreno.</li><li><b>Voz gerada com a tua própria voz</b> (ElevenLabs). Gravas uma amostra, a ferramenta lê os teus guiões. Usa só a tua voz, com autorização.</li><li><b>Tu na obra</b>, a falar para a câmara: dá confiança, sobretudo em vídeos de prova.</li></ol>
 <p>Monta no CapCut: imagens, voz, legendas automáticas (confere a ortografia), música baixa, e corta seco no fim para o vídeo recomeçar em loop.</p>
 <div class="dica">Siglas e números na voz gerada: escreve-os como se leem ("três dê", "pê dê éfe") e ouve antes de publicar.</div>` },
-      { id: "m1a5", titulo: "Publicar e medir o que interessa", min: 6, corpo: `
+      { id: "m1a5", titulo: "Publicar e medir o que interessa", min: 6, video: "m1a5.mp4", corpo: `
 <p>Visualizações não pagam obras. Olha para estes três números em cada Reel:</p>
 <ol><li><b>Partilhas</b>: alguém enviou a casa a outra pessoa. É o sinal de que o tema toca.</li><li><b>Comentários com a palavra-chave</b>: pessoas que pediram a planta. São contactos.</li><li><b>Saídas nos 3 primeiros segundos</b>: se muitas pessoas saem logo, o início não prende.</li></ol>
 <p>Na nossa experiência, publicar muitos Reels no mesmo dia dividiu o alcance entre eles. Publica pouco e bem, e repete o que teve mais partilhas.</p>` },
@@ -57,15 +57,15 @@ export const MODULOS: Modulo[] = [
   {
     id: "m2", titulo: "Da planta à imagem", resumo: "Ler a planta com IA e mostrar a casa antes de existir.",
     aulas: [
-      { id: "m2a1", titulo: "Ler e conferir uma planta com IA", min: 7, corpo: `
+      { id: "m2a1", titulo: "Ler e conferir uma planta com IA", min: 7, video: "m2a1.mp4", corpo: `
 <p>Antes de fazer imagens ou orçamentos, confere a planta. A IA lê a imagem ou o PDF e lista divisões, áreas e dúvidas.</p>
 <ol><li>Usa o ficheiro <b>03 Ler e conferir uma planta</b>.</li><li>Anexa a planta em boa resolução (PDF exportado do projeto é o melhor).</li><li>Confere a soma das áreas com a área total. Se não bate, há uma divisão mal lida.</li><li>Pede a lista de dúvidas e leva-a ao arquiteto ou ao cliente.</li></ol>
 <div class="dica">A IA pode ler mal uma cota. Tudo o que for para orçamento ou para o cliente, confirma tu na planta.</div>` },
-      { id: "m2a2", titulo: "Imagens realistas, sempre da mesma casa", min: 9, corpo: `
+      { id: "m2a2", titulo: "Imagens realistas, sempre da mesma casa", min: 9, video: "m2a2.mp4", corpo: `
 <p>O erro mais comum: cada imagem sai uma casa diferente. A solução é a <b>bíblia visual</b>: um parágrafo que descreve a casa e que se repete em todos os prompts.</p>
 <ol><li>Usa o ficheiro <b>04 Imagens realistas</b>: primeiro a bíblia, depois um prompt por plano.</li><li>Gera a fachada de dia. Só quando estiver certa passas às outras.</li><li>Para a mesma fachada à noite, dá a imagem de dia como referência.</li><li>Interiores: diz para onde dá a janela, para a vista bater com a planta.</li></ol>
 <p>Diz sempre ao cliente que são imagens ilustrativas do projeto.</p>` },
-      { id: "m2a3", titulo: "Mostrar ao cliente: do PDF ao sim", min: 6, corpo: `
+      { id: "m2a3", titulo: "Mostrar ao cliente: do PDF ao sim", min: 6, video: "m2a3.mp4", corpo: `
 <p>As pessoas não leem plantas; imaginam casas. Junta numa só mensagem ou PDF:</p>
 <ul><li>A fachada de dia e à noite.</li><li>A sala e a cozinha.</li><li>A planta com as áreas.</li><li>Uma frase sobre o sol: "a sala recebe sol durante a tarde".</li></ul>
 <p>Para casas que queres vender em série, uma visita 360° (andar dentro da casa no telemóvel) faz muita diferença. Na OBRASNET fazemo-la como serviço à parte; vês um exemplo na página casaslsf.com/visita-serra.</p>` },
@@ -74,11 +74,11 @@ export const MODULOS: Modulo[] = [
   {
     id: "m3", titulo: "Atendimento automático", resumo: "Ninguém fica sem resposta, a qualquer hora.",
     aulas: [
-      { id: "m3a1", titulo: "Comentário com palavra-chave → mensagem com link", min: 8, corpo: `
+      { id: "m3a1", titulo: "Comentário com palavra-chave → mensagem com link", min: 8, video: "m3a1.mp4", corpo: `
 <p>É a automação que mais contactos traz: a pessoa comenta "PLANTA" e recebe logo, por mensagem, o link da página da casa.</p>
 <ol><li>Cria a página da casa (módulo 5) ou usa um PDF com a planta.</li><li>Numa ferramenta de automação para Instagram (ManyChat ou semelhante), cria a regra: comentário com a palavra → resposta pública curta + mensagem privada.</li><li>Resposta pública: "Enviei-te a planta por mensagem". Não peças em público para seguirem a conta.</li><li>Mensagem privada: <b>um só link, em primeiro lugar</b>. Na nossa experiência, o segundo link da mesma mensagem não ficava clicável.</li><li>Termina com uma pergunta: "Tens terreno? Em que zona?"</li></ol>
 <div class="dica">O Instagram só deixa enviar uma mensagem automática por comentário; as seguintes só depois de a pessoa responder.</div>` },
-      { id: "m3a2", titulo: "O assistente que qualifica contactos", min: 9, corpo: `
+      { id: "m3a2", titulo: "O assistente que qualifica contactos", min: 9, video: "m3a2.mp4", corpo: `
 <p>Com o ficheiro <b>05 Assistente de atendimento</b> crias as instruções de um assistente que responde no WhatsApp e no Instagram como a tua melhor comercial.</p>
 <ol><li>Preenche a zona onde trabalhas, os links e os valores que o assistente pode dizer.</li><li>Testa tu primeiro: finge ser cliente, faz as perguntas difíceis ("quanto custa o m²?", "fazem no Algarve?").</li><li>Corrige as instruções até as respostas serem as tuas.</li><li>Liga-o ao WhatsApp e ao Instagram com uma ferramenta de automação (ManyChat, ou uma plataforma de chatbots com IA).</li></ol>
 <p>Define o momento de passar a conversa a uma pessoa: terreno na zona certa + prazo + forma de pagamento.</p>` },
