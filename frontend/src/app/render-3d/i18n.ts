@@ -1,9 +1,9 @@
 // Textos da página do 3D por língua (pt é a original; en/es/fr/nl são traduções para a Europa, 09/12/2026).
-export type Lingua = "pt" | "en" | "es" | "fr" | "nl";
-export const LINGUAS: Lingua[] = ["pt", "en", "es", "fr", "nl"];
-export const OUTRAS: Exclude<Lingua, "pt">[] = ["en", "es", "fr", "nl"];
-export const NOME_LINGUA: Record<Lingua, string> = { pt: "Português", en: "English", es: "Español", fr: "Français", nl: "Nederlands" };
-export const HTML_LANG: Record<Lingua, string> = { pt: "pt-PT", en: "en", es: "es", fr: "fr", nl: "nl" };
+export type Lingua = "pt" | "en" | "es" | "fr" | "nl" | "de";
+export const LINGUAS: Lingua[] = ["pt", "en", "es", "fr", "nl", "de"];
+export const OUTRAS: Exclude<Lingua, "pt">[] = ["en", "es", "fr", "nl", "de"];
+export const NOME_LINGUA: Record<Lingua, string> = { pt: "Português", en: "English", es: "Español", fr: "Français", nl: "Nederlands", de: "Deutsch" };
+export const HTML_LANG: Record<Lingua, string> = { pt: "pt-PT", en: "en", es: "es", fr: "fr", nl: "nl", de: "de" };
 export const caminho = (l: Lingua) => (l === "pt" ? "/render-3d" : `/render-3d/${l}`);
 
 type Pac = { nome: string; prazo: string; inclui: string[] };
@@ -16,7 +16,7 @@ export type Textos = {
   faqKicker: string; faqTitulo: string; faq: [string, string][];
   rodape: string; whats: string; whatsMsg: string;
   pacotes: Record<"fachada" | "completa" | "imersivo", Pac>;
-  maisPedido: string; entrega: string; quero: string; aAbrir: string; nota: string;
+  maisPedido: string; entrega: string; quero: string; aAbrir: string; nota: string; notaFx: string;
   erroPag: string; semLigacao: string;
   enviar: {
     title: string; kicker: string; h2: string; lead: string; semPag: string; recebido: string; recebidoTxt: string;
@@ -63,6 +63,7 @@ const PT: Textos = {
   },
   maisPedido: "O mais pedido", entrega: "Entrega em", quero: "Quero este pacote", aAbrir: "A abrir o pagamento…",
   nota: "Preços com IVA incluído. Pagas com cartão, MB WAY ou Multibanco. Depois de pagar, envias o PDF do projeto.",
+  notaFx: "Pagas com cartão. Depois de pagar, envias o PDF do projeto.",
   erroPag: "Não foi possível abrir o pagamento.", semLigacao: "Sem ligação. Tenta de novo.",
   enviar: {
     title: "Envia o teu projeto — casa em 3D", kicker: "Pagamento recebido", h2: "Agora envia-nos o teu projeto",
@@ -119,6 +120,7 @@ const EN: Textos = {
   },
   maisPedido: "Most popular", entrega: "Delivery in", quero: "I want this package", aAbrir: "Opening payment…",
   nota: "Prices in euros, VAT included. Pay by card. After paying, you send us the PDF of your plans.",
+  notaFx: "Pay by card. After paying, you send us the PDF of your plans.",
   erroPag: "We couldn't open the payment page.", semLigacao: "No connection. Please try again.",
   enviar: {
     title: "Send your plans — house in 3D", kicker: "Payment received", h2: "Now send us your plans",
@@ -175,6 +177,7 @@ const ES: Textos = {
   },
   maisPedido: "El más pedido", entrega: "Entrega en", quero: "Quiero este paquete", aAbrir: "Abriendo el pago…",
   nota: "Precios en euros, IVA incluido. Pagas con tarjeta. Después de pagar, nos envías el PDF del proyecto.",
+  notaFx: "Pagas con tarjeta. Después de pagar, nos envías el PDF del proyecto.",
   erroPag: "No se pudo abrir el pago.", semLigacao: "Sin conexión. Inténtalo de nuevo.",
   enviar: {
     title: "Envía tu proyecto — casa en 3D", kicker: "Pago recibido", h2: "Ahora envíanos tu proyecto",
@@ -231,6 +234,7 @@ const FR: Textos = {
   },
   maisPedido: "La plus demandée", entrega: "Livraison en", quero: "Je veux cette formule", aAbrir: "Ouverture du paiement…",
   nota: "Prix en euros, TVA comprise. Paiement par carte. Après le paiement, vous nous envoyez le PDF de vos plans.",
+  notaFx: "Paiement par carte. Après le paiement, vous nous envoyez le PDF de vos plans.",
   erroPag: "Impossible d'ouvrir le paiement.", semLigacao: "Pas de connexion. Réessayez.",
   enviar: {
     title: "Envoyez vos plans — maison en 3D", kicker: "Paiement reçu", h2: "Envoyez-nous maintenant vos plans",
@@ -287,6 +291,7 @@ const NL: Textos = {
   },
   maisPedido: "Meest gekozen", entrega: "Levering in", quero: "Ik wil dit pakket", aAbrir: "Betaling openen…",
   nota: "Prijzen in euro, inclusief btw. Betalen met kaart. Na de betaling stuur je ons de pdf van je plannen.",
+  notaFx: "Betalen met kaart. Na de betaling stuur je ons de pdf van je plannen.",
   erroPag: "De betaling kon niet worden geopend.", semLigacao: "Geen verbinding. Probeer het opnieuw.",
   enviar: {
     title: "Stuur je plannen — huis in 3D", kicker: "Betaling ontvangen", h2: "Stuur ons nu je plannen",
@@ -306,5 +311,62 @@ const NL: Textos = {
   },
 };
 
-export const TEXTOS: Record<Lingua, Textos> = { pt: PT, en: EN, es: ES, fr: FR, nl: NL };
+const DE: Textos = {
+  meta: {
+    title: "Dein Haus in 3D, bevor du baust: Bilder und 360°-Rundgang aus deinen Plänen",
+    description: "Schick uns deine genehmigten Pläne als PDF und erhalte dein Haus in 3D: Fassaden, möblierte Innenräume und einen 360°-Rundgang auf dem Handy.",
+    ogTitle: "Dein Haus in 3D, bevor du baust",
+    ogDesc: "Fassaden, möblierte Innenräume und 360°-Rundgang aus deinen Plänen.",
+  },
+  pill: "3D-Bilder und 360°-Rundgang · aus deinen Plänen",
+  h1a: "Sieh dein fertiges Haus,", h1b: "bevor du es baust.",
+  lead: "Schick uns deine genehmigten Pläne als PDF. Wir liefern dein Haus in 3D: Fassaden, möblierte Innenräume und einen Rundgang, den du auf dem Handy abläufst.",
+  verPacotes: "Pakete ansehen", experimentar: "360°-Rundgang ausprobieren", heroAlt: "Haus in 3D bei Nacht, mit eingeschaltetem Licht",
+  exKicker: "Von uns gemacht", exTitulo: "Beispiele für Häuser in 3D",
+  exAlts: ["Hausfassade in 3D bei Tag", "Möbliertes Wohnzimmer in 3D mit Glasfront zur Terrasse", "Terrasse mit Pool bei Sonnenuntergang, in 3D", "Möbliertes Schlafzimmer in 3D", "Küche mit Kochinsel in 3D", "Hausfassade in 3D bei Nacht"],
+  pacKicker: "Pakete", pacTitulo: "Wähle, was du brauchst",
+  passosKicker: "So funktioniert es", passosTitulo: "Vom PDF zum fertigen Haus",
+  passos: [
+    ["Du wählst ein Paket", "Drei Pakete mit Festpreis und Lieferzeit."],
+    ["Du schickst deine Pläne", "Das PDF deines Projekts: Grundrisse mit Maßen, Ansichten und Schnitte."],
+    ["Du gibst die Vorschau frei", "Vor der Endfassung bekommst du ein paar schnelle Bilder, um zu prüfen, ob das Haus stimmt."],
+    ["Du bekommst dein Haus", "Bilder in hoher Auflösung und im Paket Immersiv den 360°-Rundgang mit Link zum Teilen."],
+  ],
+  faqKicker: "Fragen", faqTitulo: "Bevor du kaufst",
+  faq: [
+    ["Reicht eine Handskizze?", "Nur wenn die Maße eingetragen sind. Ohne Maße wäre das Haus erfunden. Sprich in dem Fall vor dem Kauf mit uns."],
+    ["Kann ich Stil und Möbel wählen?", "Ja. Sag uns, welcher Stil dir gefällt. Die Möbel sind echte Produkte von Amazon, mit Link, falls du ein Stück kaufen willst."],
+    ["Und wenn das Haus nicht den Plänen entspricht?", "Jedes Paket enthält eine Überarbeitung. Brauchst du mehr, nennen wir dir vorher den Preis."],
+    ["Veröffentlicht ihr mein Haus?", "Nein, nicht ohne deine schriftliche Erlaubnis."],
+    ["Warum ist es günstiger als ein Studio?", "Wir nutzen eigene Software und künstliche Intelligenz, um das Haus zu bauen und einzurichten. Die gesparte Zeit steckt im Preis."],
+  ],
+  rodape: "OBRASNET · Leichtstahlbau seit 2016", whats: "Per WhatsApp schreiben", whatsMsg: "Hallo! Ich habe eine Frage zum 3D meines Hauses.",
+  pacotes: {
+    fachada: { nome: "Fassade", prazo: "5 Werktagen", inclui: ["3D-Modell des Hauses aus deinen Plänen", "4 Außenbilder: Tag, Nacht, Luftbild und Straßenansicht", "1 Überarbeitung"] },
+    completa: { nome: "Ganzes Haus", prazo: "7 Werktagen", inclui: ["Alles aus dem Paket Fassade", "Möblierte und dekorierte Innenräume, Raum für Raum", "Echte Möbel, mit Link zum Kauf jedes Stücks", "1 Überarbeitung"] },
+    imersivo: { nome: "Immersiv", prazo: "10 Werktagen", inclui: ["Alles aus Ganzes Haus", "360°-Rundgang durch das Haus auf dem Handy", "Wege zwischen den Räumen", "Luftvideo des Hauses", "Eigene Seite zum Teilen mit Familie oder Bank"] },
+  },
+  maisPedido: "Am beliebtesten", entrega: "Lieferung in", quero: "Dieses Paket will ich", aAbrir: "Zahlung wird geöffnet…",
+  nota: "Preise inklusive MwSt. Zahlung mit Karte. Nach der Zahlung schickst du uns das PDF deiner Pläne.",
+  notaFx: "Zahlung mit Karte. Nach der Zahlung schickst du uns das PDF deiner Pläne.",
+  erroPag: "Die Zahlung konnte nicht geöffnet werden.", semLigacao: "Keine Verbindung. Bitte versuch es noch einmal.",
+  enviar: {
+    title: "Schick deine Pläne — Haus in 3D", kicker: "Zahlung erhalten", h2: "Schick uns jetzt deine Pläne",
+    lead: "Füge das PDF des genehmigten Projekts hinzu: Grundrisse mit Maßen, Ansichten und Schnitte. Bei mehreren Dateien kannst du alle hinzufügen.",
+    semPag: "Wir haben deine Zahlung nicht gefunden. Wenn du schon bezahlt hast, schreib uns per WhatsApp: +351 930 423 456.",
+    recebido: "Erhalten!", recebidoTxt: "Wir haben dir eine Bestätigung per E-Mail geschickt. Vor der Endfassung bekommst du ein paar Vorschaubilder, um zu prüfen, ob das Haus stimmt.",
+    pdf: "Projekt als PDF", estilo: "Bevorzugter Stil (optional)", estiloPh: "Z. B. modern, helles Holz, schwarze Küche…",
+    notas: "Hinweis für uns (optional)", notasPh: "Z. B. der Pool ist noch nicht in den Plänen, ich will das Haus bei Nacht sehen…",
+    publicar: "Ich erlaube OBRASNET, die Bilder meines Hauses auf Instagram und auf der Website zu zeigen.",
+    erroPdf: "Füge mindestens ein PDF des Projekts hinzu.", erro25: "Die Dateien sind größer als 25 MB. Schick nur Grundrisse, Ansichten und Schnitte.",
+    erroEnvio: "Senden fehlgeschlagen. Bitte versuch es noch einmal.", aEnviar: "Wird gesendet…", botao: "Pläne senden",
+  },
+  email: {
+    assunto: "Wir haben deine Pläne erhalten — dein Haus in 3D", ola: "Hallo",
+    corpo: (p, z) => `Wir haben deine Zahlung und deine Pläne für das Paket <b>${p}</b> erhalten. Vor der Endfassung schicken wir dir ein paar Vorschaubilder, damit du prüfen kannst, ob das Haus stimmt. Die Lieferung erfolgt in ${z}.`,
+    falta: "Wenn in den Plänen etwas fehlt, melden wir uns, bevor wir anfangen.",
+  },
+};
+
+export const TEXTOS: Record<Lingua, Textos> = { pt: PT, en: EN, es: ES, fr: FR, nl: NL, de: DE };
 export const lingua = (x?: string | null): Lingua => (LINGUAS.includes(x as Lingua) ? (x as Lingua) : "pt");

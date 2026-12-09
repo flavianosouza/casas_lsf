@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import s from "./render.module.css";
-import { PACOTES, preco, type Moeda } from "./pacotes";
+import { PACOTES, MOEDA, PAISES_FX, preco, type Moeda } from "./pacotes";
 import { TEXTOS, type Lingua } from "./i18n";
 
 /** Os três pacotes, com o preço em euros (Portugal) ou em reais (Brasil). O botão abre o pagamento do Stripe. */
@@ -12,6 +12,8 @@ export default function Pacotes({ l = "pt" }: { l?: Lingua }) {
   const [aAbrir, setAAbrir] = useState("");
   const [erro, setErro] = useState("");
   useEffect(() => {
+    const pais = new URLSearchParams(window.location.search).get("pais") || "";
+    if ((PAISES_FX as readonly string[]).includes(pais)) { setM(pais as Moeda); return; }
     if (l !== "pt") return;
     const nl = (navigator.language || "").toLowerCase();
     if (nl === "pt-br" || Intl.DateTimeFormat().resolvedOptions().timeZone.startsWith("America/")) setM("br");
@@ -22,7 +24,7 @@ export default function Pacotes({ l = "pt" }: { l?: Lingua }) {
     const pk = PACOTES.find((x) => x.id === id);
     try {
       const w = window as unknown as { fbq?: (...a: unknown[]) => void };
-      if (pk && w.fbq) w.fbq("track", "InitiateCheckout", { value: pk.valor[m] / 100, currency: m === "br" ? "BRL" : "EUR", content_name: `render-3d-${id}` });
+      if (pk && w.fbq) w.fbq("track", "InitiateCheckout", { value: pk.valor[m] / 100, currency: MOEDA[m].toUpperCase(), content_name: `render-3d-${id}` });
     } catch {}
     try {
       const r = await fetch("/api/render-3d/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pacote: id, moeda: m, lingua: l }) });
@@ -35,7 +37,7 @@ export default function Pacotes({ l = "pt" }: { l?: Lingua }) {
 
   return (
     <>
-      {l === "pt" && <div className={s.moeda} role="tablist" aria-label="País">
+      {l === "pt" && (m === "pt" || m === "br") && <div className={s.moeda} role="tablist" aria-label="País">
         <button role="tab" aria-selected={m === "pt"} onClick={() => setM("pt")}>Portugal (€)</button>
         <button role="tab" aria-selected={m === "br"} onClick={() => setM("br")}>Brasil (R$)</button>
       </div>}
@@ -54,7 +56,9 @@ export default function Pacotes({ l = "pt" }: { l?: Lingua }) {
         ))}
       </div>
       {erro && <p className={s.erro}>{erro}</p>}
-      {l === "pt" ? (
+      {(PAISES_FX as readonly string[]).includes(m) ? (
+        <p className={s.nota}>{t.notaFx}</p>
+      ) : l === "pt" ? (
         <p className={s.nota}>
           {m === "pt" ? "Preços com IVA incluído. Pagas com cartão, MB WAY ou Multibanco." : "Preço em reais. Pagas com cartão ou Pix, se aparecer na página de pagamento."} Preço de lançamento, com 5 vagas por semana.
           Depois de pagar, envias o PDF do projeto.
