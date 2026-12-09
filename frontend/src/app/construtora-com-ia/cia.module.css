@@ -150,3 +150,5 @@ button.btn { font: inherit; border: 0; cursor: pointer; }
 .beneficios h3 { margin: 0 0 .3rem; font-size: 1.02rem; }
 .beneficios p { margin: 0; color: #a9b3bf; font-size: .9rem; }
 @media (max-width: 900px) { .provas { grid-template-columns: 1fr; } .beneficios { grid-template-columns: 1fr; } }
+.vsl { display: flex; justify-content: center; }
+.vsl video { width: min(100%, 380px); aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--borda); box-shadow: 0 30px 80px rgba(0,0,0,.55); background: #000; }

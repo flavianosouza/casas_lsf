@@ -47,8 +47,8 @@ export default function ConstrutoraComIA() {
           <Comprar />
           <p className={s.nota}>{MODULOS.length} módulos · {TOTAL_AULAS} aulas · kit com 12 prompts mestre · acesso imediato</p>
         </div>
-        <div className={s.heroImg}>
-          <Image src="/construtora-com-ia/casa-3d.webp" alt="Casa em imagem realista feita a partir da planta" fill priority sizes="(max-width: 900px) 100vw, 45vw" />
+        <div className={s.vsl}>
+          <video src="https://midia.dy3pb5.easypanel.host/reels/vsl_construtora_com_ia.mp4" poster="/construtora-com-ia/vsl-capa.jpg" controls playsInline preload="metadata" />
         </div>
       </section>
 

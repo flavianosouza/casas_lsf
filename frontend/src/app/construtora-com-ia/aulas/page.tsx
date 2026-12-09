@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
 import s from "../cia.module.css";
-import { MODULOS, TOTAL_AULAS } from "../_conteudo/aulas";
+import { MODULOS } from "../_conteudo/aulas";
+import Plataforma from "./Plataforma";
 import { alunoPago, boasVindasEnviadas, marcarBoasVindas } from "@/app/api/cia/sessao";
 
 export const dynamic = "force-dynamic";
@@ -39,33 +40,5 @@ export default async function Aulas({ searchParams }: { searchParams: Promise<{ 
     try { if (await boasVindas(email, al.customer_details?.name || "", link)) await marcarBoasVindas(al.payment_intent); }
     catch (e) { console.error("cia email", (e as Error).name); }
   }
-  return (
-    <main className={s.page}>
-      <section className={s.bloco} style={{ paddingTop: "6.5rem" }}>
-        <span className={s.kicker}>Área de alunos</span>
-        <h2>Construtora com IA</h2>
-        <p className={s.lead}>{MODULOS.length} módulos · {TOTAL_AULAS} aulas · kit com 12 prompts mestre. O link desta página está no teu email: guarda-o.</p>
-        <div className={s.ctas}><a className={s.btn} href={`/api/cia/kit?s=${encodeURIComponent(sid)}`}>Descarregar o kit (ZIP)</a></div>
-        <nav className={s.indice}>
-          {MODULOS.map((m, i) => (<a key={m.id} href={`#${m.id}`}><b>{i}</b>{m.titulo}</a>))}
-        </nav>
-      </section>
-      {MODULOS.map((m, i) => (
-        <section key={m.id} id={m.id} className={s.bloco}>
-          <span className={s.kicker}>Módulo {i}</span>
-          <h2>{m.titulo}</h2>
-          <p className={s.nota} style={{ marginTop: 0 }}>{m.resumo}</p>
-          <div className={s.faq}>
-            {m.aulas.map((a, k) => (
-              <details key={a.id} id={a.id} open={i === 0 && k === 0}>
-                <summary>{i}.{k + 1} · {a.titulo} <small className={s.min}>{a.min} min</small></summary>
-                <div className={s.aula} dangerouslySetInnerHTML={{ __html: a.corpo }} />
-              </details>
-            ))}
-          </div>
-        </section>
-      ))}
-      <footer className={s.rodape}>Dúvidas? <a href="mailto:orcamento@casaslsf.com">orcamento@casaslsf.com</a> · OBRASNET UNIP LDA</footer>
-    </main>
-  );
+  return <Plataforma modulos={MODULOS} kit={`/api/cia/kit?s=${encodeURIComponent(sid)}`} nome={(al.customer_details?.name || "").split(" ")[0]} />;
 }
