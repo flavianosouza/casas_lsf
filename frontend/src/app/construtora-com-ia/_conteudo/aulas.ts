@@ -125,7 +125,7 @@ export const MODULOS: Modulo[] = [
   {
     id: "m6", titulo: "A tua própria máquina", resumo: "Respostas automáticas e avatar sem mensalidades de plataformas (versão Completo).", completo: true,
     aulas: [
-      { id: "m6a1", titulo: "Porquê ter a tua própria máquina", min: 5, corpo: `
+      { id: "m6a1", titulo: "Porquê ter a tua própria máquina", min: 5, video: "m6a1.mp4", corpo: `
 <p>As ferramentas de respostas automáticas e de avatar cobram todos os meses. Neste módulo montas o mesmo sistema que usamos na OBRASNET: as respostas aos comentários e às mensagens correm no <b>n8n</b>, instalado num servidor teu, e o avatar é gerado numa <b>GPU alugada à hora</b>, só quando precisas.</p>
 <table><tr><th>Peça</th><th>Onde corre</th><th>O que pagas</th></tr>
 <tr><td>Respostas no Instagram</td><td>n8n numa VPS</td><td>A VPS, por mês (aula 6.2)</td></tr>
@@ -133,13 +133,13 @@ export const MODULOS: Modulo[] = [
 <tr><td>Vídeo com o teu avatar</td><td>ComfyUI numa GPU alugada</td><td>Só as horas que usas</td></tr></table>
 <div class="dica">Não é "custo zero": pagas o servidor e as horas de GPU. Deixas de pagar mensalidades de plataformas e ficas dono do sistema.</div>
 <p>Este módulo é mais técnico. Faz um passo de cada vez e não saltes as verificações no fim de cada aula.</p>` },
-      { id: "m6a2", titulo: "Instalar o n8n numa VPS", min: 10, corpo: `
+      { id: "m6a2", titulo: "Instalar o n8n numa VPS", min: 10, video: "m6a2.mp4", corpo: `
 <ol><li>Compra uma VPS. Usamos a Hostinger; o plano <b>KVM 2</b> chega para começar. Com o nosso link tens desconto: <a href="https://www.hostinger.com/pt/cart?product=vps%3Avps_kvm_2&period=1&referral_type=cart_link&REFERRALCODE=085FLAVIA0QB&referral_id=01a2583d-e067-77be-bc71-002e014708ae" target="_blank" rel="noopener">alugar a VPS KVM 2</a>. (É um link de indicação: a OBRASNET recebe uma comissão, sem custo extra para ti.)</li>
 <li>Na escolha do sistema, escolhe o modelo com o <b>n8n</b> já instalado (aparece na lista de aplicações da VPS). Se não aparecer, escolhe Ubuntu e instala o n8n com Docker, seguindo a documentação oficial do n8n.</li>
 <li>Abre o endereço que o painel te dá e cria a conta de administrador do n8n.</li>
 <li>Liga um domínio teu (ex.: n8n.a-tua-empresa.com) com HTTPS. A Meta só aceita webhooks com HTTPS.</li></ol>
 <div class="dica"><b>Verificação:</b> abres https://o-teu-n8n/ no telemóvel e vês o ecrã de entrada do n8n com o cadeado do HTTPS.</div>` },
-      { id: "m6a3", titulo: "Ligar o Instagram à API oficial da Meta", min: 12, corpo: `
+      { id: "m6a3", titulo: "Ligar o Instagram à API oficial da Meta", min: 12, video: "m6a3.mp4", corpo: `
 <ol><li>A conta do Instagram tem de ser <b>Profissional</b> (Empresa ou Criador de conteúdo).</li>
 <li>Em developers.facebook.com cria uma app do tipo <b>Empresa</b> e adiciona o produto <b>Instagram</b> → "API com início de sessão do Instagram".</li>
 <li>Adiciona a tua conta do Instagram e gera o <b>token de acesso</b>. Pede as permissões de comentários e de mensagens (instagram_business_manage_comments e instagram_business_manage_messages).</li>
@@ -153,14 +153,14 @@ export const MODULOS: Modulo[] = [
 <li>No nó "Palavras-chave", escreve as tuas palavras, as respostas públicas e as mensagens privadas (um só link, em primeiro lugar).</li>
 <li>Ativa o fluxo. No painel da Meta → Webhooks, cola o endereço de produção do webhook (termina em /webhook/instagram-comentarios), o mesmo texto do passo 3, e subscreve o campo <b>comments</b>.</li></ol>
 <div class="dica"><b>Verificação:</b> com outra conta, comenta uma das tuas palavras num post teu. Em segundos tens a resposta pública e a mensagem privada. Se não, abre "Executions" no n8n e vê em que nó parou.</div>` },
-      { id: "m6a5", titulo: "Alugar a GPU e instalar o avatar com um comando", min: 12, corpo: `
+      { id: "m6a5", titulo: "Alugar a GPU e instalar o avatar com um comando", min: 12, video: "m6a5.mp4", corpo: `
 <ol><li>Aluga uma GPU à hora (usamos a Hostinger, no painel → GPU). Escolhe uma placa com <b>pelo menos 32 GB</b> de memória de vídeo e 64 GB de RAM; com 96 GB (RTX PRO 6000) não há problemas de memória. Vê o preço por hora no painel antes de criar.</li>
 <li>Sistema: <b>Ubuntu 24.04</b>. Junta a tua chave SSH ao criar a máquina.</li>
 <li>Copia para a máquina o <b>instalar_gpu.sh</b> e o <b>workflow_avatar_minimax_h3_api.json</b> do kit e corre: <code>nohup bash ~/instalar_gpu.sh &gt; ~/install.log 2&gt;&amp;1 &amp;</code></li>
 <li>Em cerca de 10 a 60 minutos (depende da velocidade da máquina) o ComfyUI fica pronto com o MiniMax H3.</li>
 <li>Para abrir o ComfyUI no teu computador: <code>ssh -p PORTA -L 8188:127.0.0.1:8188 ubuntu@IP</code> e depois http://127.0.0.1:8188 no navegador.</li></ol>
 <div class="dica"><b>Apaga a máquina quando acabares.</b> Uma GPU ligada sem trabalho continua a cobrar. Guarda primeiro os vídeos no teu computador.</div>` },
-      { id: "m6a6", titulo: "Gerar o vídeo com o teu avatar", min: 12, corpo: `
+      { id: "m6a6", titulo: "Gerar o vídeo com o teu avatar", min: 12, video: "m6a6.mp4", corpo: `
 <ol><li><b>Voz primeiro.</b> Gera a fala com a tua voz clonada (ElevenLabs, só a tua voz e com autorização) e corta-a por frases, em pedaços de 5 a 10 segundos.</li>
 <li>Envia para a pasta <code>ComfyUI/input</code> duas fotos tuas (rosto nítido de frente; e a roupa e o cenário) e os pedaços de voz para <code>ComfyUI/input/voz</code>.</li>
 <li>Abre o fluxo do avatar, escolhe as duas fotos, liga o pedaço de voz como <b>Audio 1</b> e cola o prompt do ficheiro prompt_avatar_modelo.md com a tua descrição e a fala exata.</li>
