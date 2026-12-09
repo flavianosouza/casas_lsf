@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Checkout do curso Construtora com IA: 97 € em Portugal, R$ 497 no Brasil (Pix e cartão).
+// Checkout do curso Construtora com IA: Essencial 47 € / R$ 197; Completo 97 € / R$ 397 (Pix e cartão).
 const PRECO = {
-  essencial: { pt: { moeda: "eur", valor: 9700 }, br: { moeda: "brl", valor: 49700 } },
-  completo: { pt: { moeda: "eur", valor: 19700 }, br: { moeda: "brl", valor: 99700 } },
+  essencial: { pt: { moeda: "eur", valor: 4700 }, br: { moeda: "brl", valor: 19700 } },
+  completo: { pt: { moeda: "eur", valor: 9700 }, br: { moeda: "brl", valor: 39700 } },
 } as const;
 
 export async function POST(req: NextRequest) {

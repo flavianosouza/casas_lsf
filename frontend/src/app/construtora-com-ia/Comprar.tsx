@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import s from "./cia.module.css";
 
 // Preço e botão de compra com escolha de moeda (Brasil em reais, Portugal em euros).
-const PR = { essencial: { pt: "97 €", br: "R$ 497" }, completo: { pt: "197 €", br: "R$ 997" } };
+const PR = { essencial: { pt: "47 €", br: "R$ 197" }, completo: { pt: "97 €", br: "R$ 397" } };
 export function useMoeda() {
   const [m, setM] = useState<"pt" | "br">("pt");
   useEffect(() => {
