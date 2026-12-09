@@ -116,7 +116,7 @@ export const MODULOS: Modulo[] = [
       { id: "m5a2", titulo: "Vários criativos a partir de um só vídeo", min: 8, video: "m5a2.mp4", corpo: `
 <p>Nos anúncios, um só vídeo raramente chega. O ficheiro <b>12 Criativos de anúncio</b> transforma um vídeo em 8 criativos: aberturas diferentes, versões curtas e completas.</p>
 <ol><li>Corta as versões no CapCut a partir do mesmo vídeo.</li><li>Junta-as num só conjunto de anúncios: o Meta dá mais orçamento aos que funcionam.</li><li>Ao fim de alguns dias, corta os piores e faz variações dos melhores.</li></ol>` },
-      { id: "m5a3", titulo: "O número que decide: custo por contacto", min: 6, corpo: `
+      { id: "m5a3", titulo: "O número que decide: custo por contacto", min: 6, video: "m5a3.mp4", corpo: `
 <p>Antes de aumentar o orçamento, responde a uma pergunta: <b>quanto me custa cada contacto e quantos contactos preciso para fechar uma obra?</b></p>
 <p>Exemplo de conta (com números teus): se cada contacto custar X e fechares 1 obra a cada Y contactos, cada obra custa X × Y em anúncios. Compara com a margem da obra. Se compensar, aumenta aos poucos; se não, melhora primeiro o vídeo, a página ou o atendimento.</p>
 <div class="dica">Só escala o que já dá resultado. Mais dinheiro num anúncio fraco é só mais dinheiro perdido.</div>` },
