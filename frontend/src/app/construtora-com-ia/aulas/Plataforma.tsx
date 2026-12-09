@@ -68,7 +68,7 @@ export default function Plataforma({ modulos, kit, nome }: { modulos: Modulo[]; 
               const v = vistas.includes(a.id);
               return (
                 <button key={a.id} className={s.card} onClick={() => abrir(a.id)}>
-                  <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/thumbs/${m.id}.jpg)`, backgroundPosition: `${15 + ai * 22}% 50%` }}>
+                  <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/thumbs/${m.id}.jpg)`, backgroundPosition: `${20 + ai * 20}% 40%` }}>
                     <b className={s.num}>{ai + 1}</b>
                     {v && <i className={s.visto}>✓</i>}
                     <span className={s.play}>▶</span>
