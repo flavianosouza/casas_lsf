@@ -1,7 +1,7 @@
 // Conteúdo das aulas da "Construtora com IA". Só é mostrado na área de alunos, depois de confirmado o pagamento.
 // Cada aula: passos curtos + o ficheiro do kit a usar. Sem números inventados.
 
-export type Aula = { id: string; titulo: string; min: number; corpo: string };
+export type Aula = { id: string; titulo: string; min: number; corpo: string; video?: string };
 export type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[]; completo?: boolean };
 
 export const MODULOS: Modulo[] = [

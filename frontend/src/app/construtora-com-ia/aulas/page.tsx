@@ -43,5 +43,5 @@ export default async function Aulas({ searchParams }: { searchParams: Promise<{ 
   const completo = al.metadata?.plano === "completo";
   const mods = MODULOS.map((m) => (m.completo && !completo ? { ...m, bloqueado: true, aulas: m.aulas.map((a) => ({ ...a, corpo: "" })) } : m));
   const q = encodeURIComponent(sid);
-  return <Plataforma modulos={mods} kit={`/api/cia/kit?s=${q}`} kitCompleto={completo ? `/api/cia/kit?s=${q}&tipo=completo` : ""} nome={(al.customer_details?.name || "").split(" ")[0]} />;
+  return <Plataforma modulos={mods} kit={`/api/cia/kit?s=${q}`} kitCompleto={completo ? `/api/cia/kit?s=${q}&tipo=completo` : ""} nome={(al.customer_details?.name || "").split(" ")[0]} sid={sid} />;
 }

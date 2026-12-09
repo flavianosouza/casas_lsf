@@ -2,12 +2,12 @@
 import { useEffect, useMemo, useState } from "react";
 import s from "./plataforma.module.css";
 
-type Aula = { id: string; titulo: string; min: number; corpo: string };
+type Aula = { id: string; titulo: string; min: number; corpo: string; video?: string };
 type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[]; bloqueado?: boolean };
 
 // Área de alunos com aspeto de plataforma de streaming: capa grande, filas de aulas por módulo,
 // "continuar a ver" e aulas vistas guardadas neste navegador.
-export default function Plataforma({ modulos, kit, kitCompleto, nome }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string }) {
+export default function Plataforma({ modulos, kit, kitCompleto, nome, sid }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string; sid: string }) {
   const lista = useMemo(() => modulos.filter((m) => !m.bloqueado).flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
   const [vistas, setVistas] = useState<string[]>([]);
   const [aberta, setAberta] = useState<string | null>(null);
@@ -34,6 +34,9 @@ export default function Plataforma({ modulos, kit, kitCompleto, nome }: { modulo
           <span className={s.etq}>Módulo {atual.mi} · Aula {atual.ai + 1} · {atual.min} min</span>
           <h1>{atual.titulo}</h1>
         </div>
+        {atual.video && (
+          <div className={s.video}><video key={atual.id} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" /></div>
+        )}
         <article className={s.corpo} dangerouslySetInnerHTML={{ __html: atual.corpo }} />
         <div className={s.acoes}>
           <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? "✓ Vista" : "Marcar como vista"}</button>
