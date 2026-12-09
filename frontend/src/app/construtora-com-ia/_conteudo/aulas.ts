@@ -82,11 +82,11 @@ export const MODULOS: Modulo[] = [
 <p>Com o ficheiro <b>05 Assistente de atendimento</b> crias as instruções de um assistente que responde no WhatsApp e no Instagram como a tua melhor comercial.</p>
 <ol><li>Preenche a zona onde trabalhas, os links e os valores que o assistente pode dizer.</li><li>Testa tu primeiro: finge ser cliente, faz as perguntas difíceis ("quanto custa o m²?", "fazem no Algarve?").</li><li>Corrige as instruções até as respostas serem as tuas.</li><li>Liga-o ao WhatsApp e ao Instagram com uma ferramenta de automação (ManyChat, ou uma plataforma de chatbots com IA).</li></ol>
 <p>Define o momento de passar a conversa a uma pessoa: terreno na zona certa + prazo + forma de pagamento.</p>` },
-      { id: "m3a3", titulo: "Dúvidas técnicas e críticas nos comentários", min: 6, corpo: `
+      { id: "m3a3", titulo: "Dúvidas técnicas e críticas nos comentários", min: 6, video: "m3a3.mp4", corpo: `
 <p>Um comentário sem resposta é alcance perdido. Uma resposta genérica é pior. Usa o ficheiro <b>06 Respostas a comentários</b>:</p>
 <ul><li>Pergunta técnica → resposta técnica, curta e humana.</li><li>Crítica → agradeces, respondes com um facto, não discutes. Se tiver razão, admites.</li><li>Pedido de preço → nunca em público; convidas a comentar a palavra ou a mandar mensagem.</li></ul>
 <p>Dá à IA a lista de factos técnicos que podes afirmar, com fonte. Assim não inventa.</p>` },
-      { id: "m3a4", titulo: "Seguimento sem ser chato", min: 5, corpo: `
+      { id: "m3a4", titulo: "Seguimento sem ser chato", min: 5, video: "m3a4.mp4", corpo: `
 <p>A maioria dos contactos não responde à primeira. O ficheiro <b>07 Mensagens de seguimento</b> escreve 4 mensagens, uma por semana: útil, prova, objeção, despedida.</p>
 <p>Regras: no máximo uma por semana, nada de pressão falsa, e pára quando a pessoa pede para parar.</p>` },
     ],
@@ -94,14 +94,14 @@ export const MODULOS: Modulo[] = [
   {
     id: "m4", titulo: "Orçamento e proposta", resumo: "Mais rápido, sem esquecer capítulos e sem números inventados.",
     aulas: [
-      { id: "m4a1", titulo: "Mapa de quantidades com IA", min: 10, corpo: `
+      { id: "m4a1", titulo: "Mapa de quantidades com IA", min: 10, video: "m4a1.mp4", corpo: `
 <p>A IA mede e conta muito depressa, mas inventa com facilidade. O ficheiro <b>08 Mapa de quantidades</b> obriga cada número a ter origem: projeto, medido, fornecedor, empresa ou critério.</p>
 <ol><li>Envia o PDF do projeto.</li><li>Pede primeiro a calibração da escala e a conferência das áreas.</li><li>Depois o mapa, capítulo a capítulo.</li><li>Tudo o que vier marcado como CRITÉRIO é uma pergunta, não um número.</li><li>Junta os teus preços no fim (a tua tabela fica contigo; não a coloques em sítios públicos).</li></ol>
 <div class="dica">Erros que vimos em orçamentos reais: pavimento exterior com um terço da área do projeto, escadas e guardas esquecidas, portas contadas a mais. Todos se apanham contando com o projeto ao lado.</div>` },
-      { id: "m4a2", titulo: "Conferir orçamentos (os teus e os dos outros)", min: 6, corpo: `
+      { id: "m4a2", titulo: "Conferir orçamentos (os teus e os dos outros)", min: 6, video: "m4a2.mp4", corpo: `
 <p>O ficheiro <b>09 Conferir um orçamento</b> põe a IA do lado do cliente: capítulos em falta, linhas sem quantidade, verbas, plafonds sem regra, e as 10 perguntas a fazer.</p>
 <p>Usa-o em cada orçamento teu antes de o enviar. E quando um cliente te mostrar o orçamento de outro construtor, é a melhor forma de mostrar, com calma, o que falta lá.</p>` },
-      { id: "m4a3", titulo: "A proposta que fecha", min: 7, corpo: `
+      { id: "m4a3", titulo: "A proposta que fecha", min: 7, video: "m4a3.mp4", corpo: `
 <p>Uma proposta que fecha responde às dúvidas antes de serem feitas. O ficheiro <b>10 Proposta comercial</b> monta-a nesta ordem: capa com a imagem da casa, resumo numa página (valor com IVA, prazo, pagamentos), mapa, incluído e excluído, pagamentos por fase concluída, provas reais e aceitação.</p>
 <p>Passa o texto para um documento com o teu logótipo e exporta em PDF.</p>
 <div class="dica">Pagamentos por fase de obra concluída, não por datas: o cliente confia mais e o banco consegue acompanhar.</div>` },
