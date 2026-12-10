@@ -1,0 +1,31 @@
+.ab { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+.lote { padding: 1.4rem; border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.lote h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.lote .h { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; margin: .6rem 0 .2rem; }
+.lote p { margin: .3rem 0 0; color: #c9d1da; }
+.frio { border-color: rgba(154,166,184,.55); } .frio .h { color: #b7c2d2; }
+.quente { border-color: rgba(255,196,0,.7); background: linear-gradient(160deg, rgba(255,196,0,.14), rgba(255,255,255,.03)); } .quente .h { color: #ffc400; }
+.mapa { width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); display: block; }
+.legenda { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .8rem 0 0; color: #c9d1da; font-size: .92rem; }
+.legenda i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: .45rem; vertical-align: -2px; }
+.custos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.custo { padding: 1.3rem 1.4rem; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.custo h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.custo p { margin: 0 0 .6rem; color: #c9d1da; }
+.custo .g { color: #8fd0ee; font-weight: 700; margin: 0; }
+.frase { font-size: clamp(1.4rem, 3.6vw, 2.2rem); font-weight: 900; line-height: 1.15; letter-spacing: -.02em; text-align: center; max-width: 900px; margin: 2.2rem auto 0; }
+.frase em { font-style: normal; color: #ffb26b; }
+.conta { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.conta td { padding: .9rem .6rem; border-bottom: 1px solid rgba(255,255,255,.12); color: #c9d1da; }
+.conta td:last-child { text-align: right; font-weight: 800; color: #e9edf2; white-space: nowrap; }
+.conta tr:last-child td { color: #ffc400; font-size: 1.2rem; border-bottom: 0; }
+.passos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.passos li { padding: 1.1rem 1.2rem; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.passos b { color: #ffb26b; font-weight: 900; margin-right: .4rem; }
+.passos s { color: #8d97a3; }
+.historia { max-width: 760px; }
+.historia p { color: #c9d1da; font-size: 1.08rem; margin: 0 0 .9rem; }
+.historia p b { color: #e9edf2; }
+@media (max-width: 900px) {
+  .ab, .custos, .passos { grid-template-columns: 1fr; }
+}
