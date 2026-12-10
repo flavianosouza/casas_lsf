@@ -187,7 +187,7 @@ export default function LotesSesimbra() {
           <h2>O guia antes de dares sinal</h2>
           <div className={s.preco}>19,99 €<small>pagamento único, IVA incluído</small></div>
           <ul>
-            <li>Guia em PDF (15 páginas, 11 capítulos)</li>
+            <li>Guia em PDF (16 páginas, 11 capítulos)</li>
             <li>Mapa dos 473 lotes da Ribeira do Marchante com o sol de cada um</li>
             <li>As regras de cada zona de Sesimbra, em português simples</li>
             <li>8 armadilhas e as 15 perguntas antes do sinal</li>
