@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { Resend } from "resend";
 import { enviarCapi } from "@/lib/metaCapi";
@@ -12,6 +12,8 @@ import { enviarCapi } from "@/lib/metaCapi";
 
 type Sessao = {
   id: string;
+  payment_status?: string;
+  payment_intent?: string | null;
   success_url?: string;
   amount_total?: number;
   currency?: string;
@@ -59,6 +61,18 @@ function email(titulo: string, texto: string, botao: string, link: string) {
 <p style="font-size:13px;color:#777">Dúvidas? Responde a este email ou escreve-nos no WhatsApp: +351 930 423 456.</p></div></div>`;
 }
 
+// A página de entrega marca o pagamento (metadata *_enviado = 1) quando já mandou o produto.
+async function jaEntregue(pi?: string | null): Promise<boolean> {
+  if (!pi || !process.env.STRIPE_SECRET_KEY) return false;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(pi)}`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }, cache: "no-store" });
+    const j = await r.json();
+    return Object.entries(j?.metadata || {}).some(([k, v]) => k.endsWith("enviado") && v === "1");
+  } catch { return false; }
+}
+
+export const maxDuration = 300;
+
 export async function POST(req: NextRequest) {
   const segredo = process.env.STRIPE_WEBHOOK_SECRET;
   const corpo = await req.text();
@@ -72,6 +86,27 @@ export async function POST(req: NextRequest) {
   const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
   try {
+    // Pagamento imediato concluído: se a pessoa não chegou a abrir a página de entrega
+    // (fechou o separador, perdeu a ligação), manda-lhe o link. Espera 2 min para a página ter tempo de entregar primeiro.
+    if (ev.type === "checkout.session.completed" && s && s.payment_status === "paid") {
+      // Responde já ao Stripe e faz o resto depois (o Stripe repete o aviso se a resposta demorar).
+      after(async () => {
+      await new Promise((r) => setTimeout(r, 120000));
+      if (!(await jaEntregue(s.payment_intent))) {
+        const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);
+        if (resend && para) {
+          await resend.emails.send({
+            from: "OBRASNET · Casas LSF <leads@casaslsf.com>",
+            to: para,
+            replyTo: "orcamento@casaslsf.com",
+            subject: "A tua compra — " + produto(s),
+            html: email("Obrigado pela tua compra", `O pagamento está confirmado. Se ainda não recebeste ${esc(produto(s))}, carrega no botão abaixo.`, "Aceder agora", link),
+          }).catch((e) => console.error("stripe webhook completed", (e as Error).message));
+        }
+      }
+      });
+    }
+
     if (ev.type === "checkout.session.async_payment_succeeded" && s) {
       const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);
       if (resend && para) {

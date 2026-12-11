@@ -32,8 +32,6 @@ export async function POST(req: NextRequest) {
   f.set("after_expiration[recovery][enabled]", "true");
   f.set("consent_collection[promotions]", "auto");
   // Só meios com confirmação no momento: o ficheiro entrega-se na página de obrigado (Multibanco ficaria sem entrega).
-  f.set("payment_method_types[0]", "card");
-  f.set("payment_method_types[1]", moeda === "brl" ? "pix" : "mb_way");
   f.set("custom_text[submit][message]", "Ao pagar pedes o acesso imediato aos ficheiros digitais e aceitas que, por isso, deixa de haver direito de livre resolução de 14 dias. Uso do comprador para uma construção.");
   f.set("success_url", `${base}/pacote-tecnico/obrigado?s={CHECKOUT_SESSION_ID}`);
   f.set("cancel_url", `${base}${m.pagina}#pacote`);

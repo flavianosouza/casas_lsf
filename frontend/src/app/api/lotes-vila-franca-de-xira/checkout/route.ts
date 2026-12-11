@@ -19,8 +19,6 @@ export async function POST(req: NextRequest) {
   if (origem) f.set("metadata[origem]", origem);
   f.set("customer_creation", "always");
   // Só meios com confirmação no momento: o guia entrega-se na página de obrigado (Multibanco ficaria sem entrega).
-  f.set("payment_method_types[0]", "card");
-  f.set("payment_method_types[1]", "mb_way");
   f.set("locale", "pt");
   f.set("custom_text[submit][message]", "Recebes o guia em PDF no teu email logo a seguir ao pagamento, e podes descarregá-lo na página seguinte. Pagamento seguro pelo Stripe.");
   f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
