@@ -2,7 +2,7 @@
 import { useState } from "react";
 import s from "../guia-casa-lsf/guia.module.css";
 
-// Botão de compra: abre o checkout do Stripe (cartão, MB WAY, Multibanco).
+// Botão de compra: abre o checkout do Stripe (cartão ou MB WAY).
 export default function Comprar({ texto = "Quero o guia por 19,99 €", cls }: { texto?: string; cls?: string }) {
   const [a, setA] = useState(false);
   const [erro, setErro] = useState("");

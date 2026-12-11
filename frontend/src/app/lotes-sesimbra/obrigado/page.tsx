@@ -34,7 +34,7 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
     return (
       <main className={s.page}><section className={s.bloco} style={{ paddingTop: "7rem" }}>
         <h2>Ainda não encontrámos o pagamento</h2>
-        <p className={s.lead}>Se pagaste por Multibanco, o guia chega quando o pagamento for confirmado. Se pagaste e vês esta mensagem, escreve-nos para orcamento@casaslsf.com e enviamos tudo.</p>
+        <p className={s.lead}>Se acabaste de pagar por MB WAY, recarrega esta página daqui a um minuto. Se pagaste e continuas a ver esta mensagem, escreve-nos para orcamento@casaslsf.com e enviamos tudo.</p>
       </section></main>
     );
   }

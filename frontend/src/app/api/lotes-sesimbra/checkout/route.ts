@@ -18,6 +18,9 @@ export async function POST(req: NextRequest) {
   f.set("metadata[produto]", PRODUTO);
   if (origem) f.set("metadata[origem]", origem);
   f.set("customer_creation", "always");
+  // Só meios com confirmação no momento: o guia entrega-se na página de obrigado (Multibanco ficaria sem entrega).
+  f.set("payment_method_types[0]", "card");
+  f.set("payment_method_types[1]", "mb_way");
   f.set("locale", "pt");
   f.set("success_url", `${base}/lotes-sesimbra/obrigado?s={CHECKOUT_SESSION_ID}`);
   f.set("cancel_url", `${base}/lotes-sesimbra#comprar`);

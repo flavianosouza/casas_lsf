@@ -29,3 +29,7 @@
 @media (max-width: 900px) {
   .ab, .custos, .passos { grid-template-columns: 1fr; }
 }
+
+/* título do guia, que desceu para depois do mapa grátis (mesmo aspeto do antigo h1) */
+.h2Hero.h2Hero { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.04; font-weight: 900; letter-spacing: -0.03em; margin: 0.9rem 0; }
+.h2Hero em { font-style: normal; background: linear-gradient(90deg, #5bbde0, var(--laranja)); -webkit-background-clip: text; background-clip: text; color: transparent; }

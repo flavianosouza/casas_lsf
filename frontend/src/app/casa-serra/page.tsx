@@ -5,6 +5,8 @@ import Reveal from "./Reveal";
 import WaFixo from "./WaFixo";
 import VisitaDentro from "./VisitaDentro";
 import OrcamentoPdf from "./OrcamentoPdf";
+import Promessa from "../pacote-tecnico/Promessa";
+import Oferta from "../pacote-tecnico/Oferta";
 
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL,
@@ -18,7 +20,7 @@ const MSG = "Olá! Vi a Casa Serra (T3 com pátio) no Instagram e quero saber ma
 export const metadata: Metadata = {
   title: "Casa Serra: moradia T3 com pátio para lote estreito, em LSF — planta, orçamento e prazos",
   description:
-    "A Casa Serra do @obras_net: T3 térrea em L, com pátio a sul, para um lote de 10 m de frente. Planta, orçamento detalhado por capítulos, marcos de pagamento e cronograma da obra. Projeto e licenciamento incluídos.",
+    "A Casa Serra do @obras_net: T3 térrea em L, com pátio a sul, para um lote de 10 m de frente. Planta grátis, pacote técnico em DWG editável para o teu arquiteto, e a construção chave na mão com orçamento detalhado, marcos de pagamento e cronograma.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Casa Serra: T3 com pátio para lote estreito — planta e orçamento completos",
@@ -101,12 +103,27 @@ export default function Page() {
       <Reveal />
       <WaFixo href={WA(MSG)} />
 
-      {/* TOPO: a casa, o preço, os 15% e o botão no primeiro ecrã; logo a seguir, a visita por dentro */}
-      <section className={s.heroCasa}>
+      {/* TOPO: primeiro o que o Reel prometeu (a planta, grátis); logo abaixo, o pacote técnico em DWG (ticket baixo) */}
+      <div className={s.heroCasa} style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <Promessa
+          kicker="Comentaste PISCINA? Aqui está a planta"
+          titulo="A planta da Casa Serra, grátis"
+          texto="T3 térrea em L, com o pátio e a piscina a sul, num lote de 10 m de frente. Descarrega a planta com as áreas de cada divisão."
+          img="/casa-serra/planta.webp" w={1200} h={2133}
+          alt="Planta da Casa Serra, moradia T3 em L com pátio, com as áreas de cada divisão"
+          ficheiro="/casa-serra/planta-casa-serra-obrasnet.jpg" nomeFicheiro="planta-casa-serra-obrasnet.jpg"
+          botao="Descarregar a planta grátis"
+          nota="Planta de estudo, sem revisão de arquiteto · lote de 10 × 30 m, em banda"
+        />
+        <Oferta modelo="casa-serra" amostras={[["/pacote-tecnico/casa-serra-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/casa-serra-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/casa-serra-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/casa-serra-pormenores.webp", "Pormenores construtivos (A06)"]]} />
+      </div>
+
+      {/* A CASA CONSTRUÍDA PELA OBRASNET: o preço chave na mão, os 15% e a visita por dentro (desceu para depois do pacote) */}
+      <section className={s.heroCasa} style={{ paddingTop: 40 }}>
         <div className={s.heroCasaTopo}>
           <div>
             <span className={s.pill}>Casa Serra · T3 em L · 127,5 m² · 1 piso · chave na mão</span>
-            <h1>Um pátio que da rua ninguém vê. <em>A Casa Serra pode ser tua.</em></h1>
+            <h2>Um pátio que da rua ninguém vê. <em>Também construímos a Casa Serra para ti.</em></h2>
             <p>Três quartos e uma sala aberta para um pátio a sul, num lote com 10 m de frente. Construída em aço leve (LSF) pela OBRASNET, com projeto e licenciamento incluídos.</p>
           </div>
           <div className={s.heroPreco}>
@@ -117,7 +134,6 @@ export default function Page() {
               <a href={WA(MSG)} className={s.btnMain}>Quero esta casa</a>
               <a href="#orcamento" className={s.btnGhost}>Ver o orçamento</a>
             </div>
-            <a href="#planta" className={s.confianca}>Vieste pela planta? <u>Ver e descarregar a planta</u></a>
             <a href="#obras" className={s.confianca}>OBRASNET · LSF desde 2016 · Alvará IMPIC 94665 · <u>ver obras reais</u></a>
           </div>
         </div>
@@ -169,7 +185,7 @@ export default function Page() {
       </section>
 
       {/* A REGRA */}
-      <section id="planta" className={s.split} data-reveal>
+      <section id="porque" className={s.split} data-reveal>
         <div>
           <span className={s.kicker}>Uma casa em L num lote estreito</span>
           <h2>Porque é que esta planta funciona</h2>

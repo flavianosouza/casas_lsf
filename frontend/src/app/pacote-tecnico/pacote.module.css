@@ -1,0 +1,46 @@
+/* Promessa no topo + oferta do pacote técnico (partilhado pelas páginas de venda dos modelos) */
+.promessa { max-width: 1180px; margin: 0 auto; padding: 92px 1.2rem 1.6rem; display: grid; grid-template-columns: 1fr .95fr; gap: 2rem; align-items: center; color: #fff; }
+.promessaLarga { grid-template-columns: 1fr; }
+.promessaTxt h1 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.03; font-weight: 900; letter-spacing: -0.03em; margin: .6rem 0 .7rem; }
+.promessaTxt p { color: #c3cdd8; font-size: 1.05rem; margin: 0 0 1.2rem; max-width: 560px; }
+.kicker, .kickerAzul { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .38rem .75rem; border-radius: 999px; }
+.kicker { color: #ffd29a; background: rgba(255, 153, 0, .12); border: 1px solid rgba(255, 153, 0, .35); }
+.kickerAzul { color: #9fd8f5; background: rgba(23, 143, 198, .14); border: 1px solid rgba(23, 143, 198, .4); }
+.btnBaixar { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; max-width: 440px; padding: 1.15rem 1.4rem; border-radius: 16px; font-size: 1.12rem; font-weight: 900; color: #1b1205; text-decoration: none; background: linear-gradient(135deg, #ffd27f, #ff9900); box-shadow: 0 14px 36px rgba(255, 153, 0, .35); transition: transform .2s, box-shadow .2s; }
+.btnBaixar:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(255, 153, 0, .45); }
+.btnBaixar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.notaPromessa { display: block; margin-top: .6rem; color: #8fa0b1; font-size: .78rem; }
+.promessaImg { margin: 0; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.promessaImg img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+.promessaLarga .promessaImg img { max-height: none; }
+
+.oferta { max-width: 1180px; margin: 0 auto; padding: 1.4rem 1.2rem 3rem; color: #fff; }
+.ofertaTopo { display: grid; grid-template-columns: 1.25fr .85fr; gap: 1.6rem; align-items: start; padding: 1.6rem; border-radius: 24px; background: linear-gradient(135deg, rgba(23, 143, 198, .16), rgba(255, 255, 255, .03)); border: 1px solid rgba(23, 143, 198, .35); }
+.ofertaTxt h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em; margin: .6rem 0 .6rem; }
+.lead { color: #c3cdd8; margin: 0 0 1rem; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.lista li { position: relative; padding-left: 1.6rem; color: #d7dee6; font-size: .95rem; }
+.lista li::before { content: ""; position: absolute; left: 0; top: .35rem; width: .9rem; height: .9rem; border-radius: 4px; background: linear-gradient(135deg, #25d366, #128c7e); }
+.caixaCompra { display: flex; flex-direction: column; gap: .3rem; padding: 1.3rem; border-radius: 20px; background: rgba(7, 9, 12, .55); border: 1px solid rgba(255, 255, 255, .14); }
+.caixaCompra > small { color: #9fb0c0; font-size: .78rem; }
+.caixaCompra > strong { font-size: clamp(2.3rem, 5vw, 3rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.caixaCompra > span { color: #a9c7d8; font-size: .85rem; }
+.btnComprar { margin-top: .8rem; padding: 1.05rem 1.2rem; border: 0; border-radius: 14px; font-size: 1.05rem; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(135deg, #1fa3e0, #178fc6); box-shadow: 0 12px 30px rgba(23, 143, 198, .4); transition: transform .2s; }
+.btnComprar:hover { transform: translateY(-2px); }
+.btnComprar:disabled { opacity: .7; cursor: wait; }
+.erro { color: #ffb4a8; font-size: .82rem; font-style: normal; }
+.garantias { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .35rem; color: #9fb0c0; font-size: .8rem; }
+.garantias li::before { content: "✓ "; color: #25d366; font-weight: 900; }
+.amostras { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 1.2rem; }
+.amostras figure { margin: 0; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(255, 255, 255, .12); }
+.amostras img { display: block; width: 100%; height: auto; }
+.amostras figcaption { padding: .45rem .6rem; font-size: .78rem; color: #24313d; font-weight: 700; background: #eef2f5; }
+.aviso { margin: 1rem 0 0; color: #8fa0b1; font-size: .8rem; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .promessa { grid-template-columns: 1fr; padding-top: 84px; gap: 1.2rem; }
+  .promessaImg img { max-height: 64vh; }
+  .ofertaTopo { grid-template-columns: 1fr; padding: 1.1rem; }
+  .amostras { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
+  .amostras figure { scroll-snap-align: start; }
+}

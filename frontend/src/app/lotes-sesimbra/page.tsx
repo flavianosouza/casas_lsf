@@ -3,6 +3,7 @@ import Image from "next/image";
 import s from "../guia-casa-lsf/guia.module.css";
 import l from "./lotes.module.css";
 import Comprar from "./Comprar";
+import Promessa from "../pacote-tecnico/Promessa";
 
 const URL = "https://casaslsf.com/lotes-sesimbra";
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ const RECEBES = [
 
 const FAQ = [
   ["Como recebo?", "Logo a seguir ao pagamento abre-se a página para descarregares o guia e o pacote com os documentos. Enviamos também o guia para o teu email."],
-  ["Como posso pagar?", "Cartão, MB WAY ou Multibanco, num pagamento seguro da Stripe."],
+  ["Como posso pagar?", "Cartão ou MB WAY, num pagamento seguro da Stripe."],
   ["É só para Sesimbra?", "Sim. As regras mudam de concelho para concelho, por isso cada concelho tem o seu guia. Sesimbra é o primeiro porque é onde há mais terrenos pequenos à venda na Grande Lisboa e na Margem Sul."],
   ["Isto substitui a câmara?", "Não. Explica-te as regras e os documentos públicos e diz-te o que perguntar. A informação que vincula a câmara sobre um lote concreto é a que a câmara te dá por escrito, e o guia ensina-te a pedi-la."],
   ["Os documentos são oficiais?", "Sim: são os publicados pela Câmara de Sesimbra, pelo Diário da República e pela DGT. O redesenho do mapa e o estudo do sol são trabalho da OBRASNET e estão identificados como tal."],
@@ -48,16 +49,28 @@ const FAQ = [
 export default function LotesSesimbra() {
   return (
     <main className={s.page}>
-      <section className={s.hero}>
+      {/* TOPO: primeiro o que o Reel prometeu (o mapa, grátis); o guia pago vem logo a seguir */}
+      <Promessa
+        kicker="Comentaste MAPA? Aqui está o mapa"
+        titulo="O mapa dos lotes de Sesimbra, grátis"
+        texto="Os 473 lotes da Ribeira do Marchante, quarteirão a quarteirão, com o lado da rua e o sol de cada lote. Descarrega e vê onde fica o teu."
+        img="/lotes-sesimbra/mapa.webp" w={2400} h={1214}
+        alt="Mapa dos 473 lotes da Ribeira do Marchante, em Sesimbra, com a orientação solar de cada lote"
+        ficheiro="/lotes-sesimbra/mapa-lotes-sesimbra-obrasnet.jpg" nomeFicheiro="mapa-lotes-sesimbra-obrasnet.jpg"
+        botao="Descarregar o mapa grátis"
+        nota="Mapa de estudo feito pela OBRASNET a partir de documentos públicos da câmara"
+        largo
+      />
+      <section className={s.hero} style={{ paddingTop: "2rem" }}>
         <div className={s.heroTxt}>
           <span className={s.pill}>Sesimbra · guia + mapa + 23 documentos · 19,99 €</span>
-          <h1>O lote mais barato pode ser <em>o mais caro que vais comprar.</em></h1>
+          <h2 className={l.h2Hero}>O lote mais barato pode ser <em>o mais caro que vais comprar.</em></h2>
           <p className={s.lead}>Filtraste pelo preço, viste a escola e o supermercado. Falta o resto: o que a câmara te deixa construir, que contas vêm atrás do lote e em que casa vais viver. Em Sesimbra já vimos tudo por ti, lote a lote.</p>
           <div className={s.ctas}>
             <Comprar texto="Quero saber antes de comprar" />
             <a href="#lado" className={s.btnGhost}>Ver o lado da rua</a>
           </div>
-          <p className={s.nota}>Descarregas no momento. Cartão, MB WAY ou Multibanco.</p>
+          <p className={s.nota}>Descarregas no momento. Cartão ou MB WAY.</p>
         </div>
         <div className={s.capa}>
           <Image src="/lotes-sesimbra/p1.webp" alt="Capa do guia Lotes de Sesimbra" width={744} height={1053} priority sizes="(max-width: 900px) 70vw, 34vw" />
@@ -195,7 +208,7 @@ export default function LotesSesimbra() {
             <li>Atualização grátis quando a câmara enviar a planta original</li>
           </ul>
           <Comprar texto="Quero o guia por 19,99 €" cls={s.btnGrande} />
-          <p className={s.nota}>Pagamento seguro pela Stripe: cartão, MB WAY ou Multibanco. Descarregas logo a seguir.</p>
+          <p className={s.nota}>Pagamento seguro pela Stripe: cartão ou MB WAY. Descarregas logo a seguir.</p>
         </div>
       </section>
 
