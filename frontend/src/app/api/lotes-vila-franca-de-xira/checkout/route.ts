@@ -23,7 +23,6 @@ export async function POST(req: NextRequest) {
   f.set("custom_text[submit][message]", "Recebes o guia em PDF no teu email logo a seguir ao pagamento, e podes descarregá-lo na página seguinte. Pagamento seguro pelo Stripe.");
   f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
   f.set("after_expiration[recovery][enabled]", "true");
-  f.set("consent_collection[promotions]", "auto");
   f.set("success_url", `${base}/lotes-vila-franca-de-xira/obrigado?s={CHECKOUT_SESSION_ID}`);
   f.set("cancel_url", `${base}/lotes-vila-franca-de-xira#comprar`);
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

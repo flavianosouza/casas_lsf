@@ -38,7 +38,6 @@ export async function POST(req: NextRequest) {
   // e o Stripe manda-lhe um email com um link novo (precisa da opção ligada no painel do Stripe).
   f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
   f.set("after_expiration[recovery][enabled]", "true");
-  f.set("consent_collection[promotions]", "auto");
   f.set("cancel_url", `${base}${l === "pt" ? "/render-3d" : "/render-3d/" + l}${fx ? "?pais=" + m : ""}#pacotes`);
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
