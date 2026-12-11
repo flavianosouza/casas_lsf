@@ -29,8 +29,9 @@ export async function POST(req: NextRequest) {
   f.set("metadata[mercado]", m);
   f.set("metadata[lingua]", l);
   f.set("customer_creation", "always");
-  f.set("phone_number_collection[enabled]", "true");
   f.set("billing_address_collection", "auto");
+  const MSG: Record<string, string> = {"pt": "Depois de pagar, envias o PDF do projeto na página seguinte e recebes as prévias para aprovar antes da entrega final. Pagamento seguro pelo Stripe.", "en": "After paying, you upload your PDF plans on the next page and approve the previews before the final delivery. Secure payment by Stripe.", "es": "Después de pagar, subes el PDF del proyecto en la página siguiente y apruebas las vistas previas antes de la entrega final. Pago seguro con Stripe.", "fr": "Après le paiement, vous envoyez le PDF de vos plans sur la page suivante et validez les aperçus avant la livraison finale. Paiement sécurisé par Stripe.", "nl": "Na betaling upload je de pdf van je plannen op de volgende pagina en keur je de previews goed voor de definitieve levering. Veilig betalen via Stripe.", "de": "Nach der Zahlung laden Sie die PDF-Pläne auf der nächsten Seite hoch und geben die Vorschauen vor der finalen Lieferung frei. Sichere Zahlung über Stripe."};
+  f.set("custom_text[submit][message]", MSG[l] || MSG.pt);
   f.set("locale", l !== "pt" ? l : m === "br" ? "pt-BR" : "pt");
   f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}&p=${p.id}&m=${m}&l=${l}`);
   // Recuperação de pagamentos abandonados: se a pessoa não pagar, a sessão expira ao fim de 3 h

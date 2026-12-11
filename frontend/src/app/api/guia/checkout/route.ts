@@ -15,6 +15,10 @@ export async function POST() {
   f.set("metadata[produto]", "guia-casa-lsf");
   f.set("customer_creation", "always");
   f.set("locale", "pt");
+  f.set("custom_text[submit][message]", "Recebes o Guia Casa LSF em PDF no teu email logo a seguir ao pagamento, e podes descarregá-lo na página seguinte. Pagamento seguro pelo Stripe.");
+  f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
+  f.set("after_expiration[recovery][enabled]", "true");
+  f.set("consent_collection[promotions]", "auto");
   f.set("success_url", `${base}/guia-casa-lsf/obrigado?s={CHECKOUT_SESSION_ID}`);
   f.set("cancel_url", `${base}/guia-casa-lsf#comprar`);
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

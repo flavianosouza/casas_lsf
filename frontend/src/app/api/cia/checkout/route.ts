@@ -27,6 +27,9 @@ export async function POST(req: NextRequest) {
   f.set("metadata[plano]", pl);
   f.set("customer_creation", "always");
   f.set("locale", m === "br" ? "pt-BR" : "pt");
+  f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
+  f.set("after_expiration[recovery][enabled]", "true");
+  f.set("consent_collection[promotions]", "auto");
   f.set("success_url", `${base}/construtora-com-ia/aulas?s={CHECKOUT_SESSION_ID}`);
   f.set("cancel_url", `${base}/construtora-com-ia#comprar`);
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {

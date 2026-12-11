@@ -28,6 +28,9 @@ export async function POST(req: NextRequest) {
   f.set("payment_intent_data[metadata][modelo]", m.id);
   f.set("customer_creation", "always");
   f.set("locale", moeda === "brl" ? "pt-BR" : "pt");
+  f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
+  f.set("after_expiration[recovery][enabled]", "true");
+  f.set("consent_collection[promotions]", "auto");
   // Só meios com confirmação no momento: o ficheiro entrega-se na página de obrigado (Multibanco ficaria sem entrega).
   f.set("payment_method_types[0]", "card");
   f.set("payment_method_types[1]", moeda === "brl" ? "pix" : "mb_way");
