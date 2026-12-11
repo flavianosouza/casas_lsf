@@ -22,12 +22,13 @@ export default function Pacotes({ l = "pt" }: { l?: Lingua }) {
   async function comprar(id: string) {
     setErro(""); setAAbrir(id);
     const pk = PACOTES.find((x) => x.id === id);
+    const eventId = `ic_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
     try {
       const w = window as unknown as { fbq?: (...a: unknown[]) => void };
-      if (pk && w.fbq) w.fbq("track", "InitiateCheckout", { value: pk.valor[m] / 100, currency: MOEDA[m].toUpperCase(), content_name: `render-3d-${id}` });
+      if (pk && w.fbq) w.fbq("track", "InitiateCheckout", { value: pk.valor[m] / 100, currency: MOEDA[m].toUpperCase(), content_name: `render-3d-${id}` }, { eventID: eventId });
     } catch {}
     try {
-      const r = await fetch("/api/render-3d/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pacote: id, moeda: m, lingua: l }) });
+      const r = await fetch("/api/render-3d/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pacote: id, moeda: m, lingua: l, eventId }) });
       const j = await r.json();
       if (r.ok && j.url) { window.location.href = j.url; return; }
       setErro(l === "pt" ? j.error || t.erroPag : t.erroPag);

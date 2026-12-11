@@ -73,3 +73,9 @@ button.btn:disabled { opacity: 0.7; cursor: wait; }
 .linguas { position: absolute; top: 5.2rem; right: 1.2rem; z-index: 3; display: flex; gap: .55rem; flex-wrap: wrap; font-size: .8rem; }
 .linguas a { color: inherit; opacity: .6; text-decoration: none; }
 .linguas a[aria-current="page"] { opacity: 1; font-weight: 700; text-decoration: underline; }
+
+/* WhatsApp: dúvidas antes de pagar */
+.duvida { text-align: center; margin-top: 1.4rem; }
+.btnWa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; padding: .85rem 1.3rem; border-radius: 999px; text-decoration: none; }
+.btnWa:hover { filter: brightness(.95); }
+.waFlutuante { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }

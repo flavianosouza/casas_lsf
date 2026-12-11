@@ -14,7 +14,7 @@ export type Textos = {
   pacKicker: string; pacTitulo: string;
   passosKicker: string; passosTitulo: string; passos: [string, string][];
   faqKicker: string; faqTitulo: string; faq: [string, string][];
-  rodape: string; whats: string; whatsMsg: string;
+  rodape: string; whats: string; whatsMsg: string; duvida: string;
   pacotes: Record<"fachada" | "completa" | "imersivo", Pac>;
   maisPedido: string; entrega: string; quero: string; aAbrir: string; nota: string; notaFx: string;
   erroPag: string; semLigacao: string;
@@ -55,7 +55,7 @@ const PT: Textos = {
     ["Publicam a minha casa?", "Não, sem a tua autorização por escrito."],
     ["Porque é mais barato do que um estúdio?", "Usamos programas próprios e inteligência artificial para montar e mobilar a casa. O tempo que poupamos vai para o preço."],
   ],
-  rodape: "OBRASNET · construção em aço leve desde 2016", whats: "Falar no WhatsApp", whatsMsg: "Olá! Tenho uma dúvida sobre o 3D da minha casa.",
+  rodape: "OBRASNET · construção em aço leve desde 2016", whats: "Falar no WhatsApp", whatsMsg: "Olá! Tenho uma dúvida sobre o 3D da minha casa.", duvida: "Tens dúvidas antes de pagar? Fala connosco no WhatsApp",
   pacotes: {
     fachada: { nome: "Fachada", prazo: "5 dias úteis", inclui: ["Maquete 3D da casa a partir do teu projeto", "4 imagens exteriores: dia, noite, vista aérea e da rua", "1 revisão"] },
     completa: { nome: "Casa completa", prazo: "7 dias úteis", inclui: ["Tudo o do pacote Fachada", "Interiores mobilados e decorados, divisão a divisão", "Móveis reais, com link para comprar cada peça", "1 revisão"] },
@@ -112,7 +112,7 @@ const EN: Textos = {
     ["Will you publish my house?", "No, not without your written permission."],
     ["Why is it cheaper than a studio?", "We use our own software and artificial intelligence to build and furnish the house. The time we save goes into the price."],
   ],
-  rodape: "OBRASNET · light steel construction since 2016", whats: "Chat on WhatsApp", whatsMsg: "Hi! I have a question about a 3D of my house.",
+  rodape: "OBRASNET · light steel construction since 2016", whats: "Chat on WhatsApp", whatsMsg: "Hi! I have a question about a 3D of my house.", duvida: "Questions before you pay? Chat with us on WhatsApp",
   pacotes: {
     fachada: { nome: "Exterior", prazo: "5 working days", inclui: ["3D model of your house from your plans", "4 exterior images: day, night, aerial and street view", "1 revision"] },
     completa: { nome: "Full house", prazo: "7 working days", inclui: ["Everything in Exterior", "Furnished and decorated interiors, room by room", "Real furniture, with a link to buy each piece", "1 revision"] },
@@ -169,7 +169,7 @@ const ES: Textos = {
     ["¿Publicáis mi casa?", "No, sin tu autorización por escrito."],
     ["¿Por qué es más barato que un estudio?", "Usamos programas propios e inteligencia artificial para montar y amueblar la casa. El tiempo que ahorramos va al precio."],
   ],
-  rodape: "OBRASNET · construcción en acero ligero desde 2016", whats: "Hablar por WhatsApp", whatsMsg: "¡Hola! Tengo una duda sobre el 3D de mi casa.",
+  rodape: "OBRASNET · construcción en acero ligero desde 2016", whats: "Hablar por WhatsApp", whatsMsg: "¡Hola! Tengo una duda sobre el 3D de mi casa.", duvida: "¿Dudas antes de pagar? Escríbenos por WhatsApp",
   pacotes: {
     fachada: { nome: "Fachada", prazo: "5 días laborables", inclui: ["Maqueta 3D de la casa a partir de tu proyecto", "4 imágenes exteriores: día, noche, vista aérea y desde la calle", "1 revisión"] },
     completa: { nome: "Casa completa", prazo: "7 días laborables", inclui: ["Todo lo del paquete Fachada", "Interiores amueblados y decorados, estancia por estancia", "Muebles reales, con enlace para comprar cada pieza", "1 revisión"] },
@@ -226,7 +226,7 @@ const FR: Textos = {
     ["Publiez-vous ma maison ?", "Non, pas sans votre autorisation écrite."],
     ["Pourquoi est-ce moins cher qu'un studio ?", "Nous utilisons nos propres logiciels et l'intelligence artificielle pour construire et meubler la maison. Le temps gagné se retrouve dans le prix."],
   ],
-  rodape: "OBRASNET · construction en acier léger depuis 2016", whats: "Écrire sur WhatsApp", whatsMsg: "Bonjour ! J'ai une question sur la 3D de ma maison.",
+  rodape: "OBRASNET · construction en acier léger depuis 2016", whats: "Écrire sur WhatsApp", whatsMsg: "Bonjour ! J'ai une question sur la 3D de ma maison.", duvida: "Une question avant de payer ? Écrivez-nous sur WhatsApp",
   pacotes: {
     fachada: { nome: "Façade", prazo: "5 jours ouvrés", inclui: ["Maquette 3D de la maison à partir de vos plans", "4 images extérieures : jour, nuit, vue aérienne et depuis la rue", "1 révision"] },
     completa: { nome: "Maison complète", prazo: "7 jours ouvrés", inclui: ["Tout le contenu de la formule Façade", "Intérieurs meublés et décorés, pièce par pièce", "Meubles réels, avec un lien pour acheter chaque pièce", "1 révision"] },
@@ -283,7 +283,7 @@ const NL: Textos = {
     ["Publiceren jullie mijn huis?", "Nee, niet zonder je schriftelijke toestemming."],
     ["Waarom is het goedkoper dan een studio?", "We gebruiken eigen software en kunstmatige intelligentie om het huis te bouwen en in te richten. De tijd die we besparen, zit in de prijs."],
   ],
-  rodape: "OBRASNET · lichte staalbouw sinds 2016", whats: "Chat via WhatsApp", whatsMsg: "Hallo! Ik heb een vraag over de 3D van mijn huis.",
+  rodape: "OBRASNET · lichte staalbouw sinds 2016", whats: "Chat via WhatsApp", whatsMsg: "Hallo! Ik heb een vraag over de 3D van mijn huis.", duvida: "Vragen voor je betaalt? Chat met ons via WhatsApp",
   pacotes: {
     fachada: { nome: "Gevel", prazo: "5 werkdagen", inclui: ["3D-model van het huis op basis van je plannen", "4 buitenbeelden: dag, nacht, luchtfoto en vanaf de straat", "1 revisie"] },
     completa: { nome: "Volledig huis", prazo: "7 werkdagen", inclui: ["Alles uit het pakket Gevel", "Ingerichte en gedecoreerde interieurs, kamer per kamer", "Echte meubels, met een link om elk stuk te kopen", "1 revisie"] },
@@ -340,7 +340,7 @@ const DE: Textos = {
     ["Veröffentlicht ihr mein Haus?", "Nein, nicht ohne deine schriftliche Erlaubnis."],
     ["Warum ist es günstiger als ein Studio?", "Wir nutzen eigene Software und künstliche Intelligenz, um das Haus zu bauen und einzurichten. Die gesparte Zeit steckt im Preis."],
   ],
-  rodape: "OBRASNET · Leichtstahlbau seit 2016", whats: "Per WhatsApp schreiben", whatsMsg: "Hallo! Ich habe eine Frage zum 3D meines Hauses.",
+  rodape: "OBRASNET · Leichtstahlbau seit 2016", whats: "Per WhatsApp schreiben", whatsMsg: "Hallo! Ich habe eine Frage zum 3D meines Hauses.", duvida: "Fragen vor dem Bezahlen? Schreiben Sie uns per WhatsApp",
   pacotes: {
     fachada: { nome: "Fassade", prazo: "5 Werktagen", inclui: ["3D-Modell des Hauses aus deinen Plänen", "4 Außenbilder: Tag, Nacht, Luftbild und Straßenansicht", "1 Überarbeitung"] },
     completa: { nome: "Ganzes Haus", prazo: "7 Werktagen", inclui: ["Alles aus dem Paket Fassade", "Möblierte und dekorierte Innenräume, Raum für Raum", "Echte Möbel, mit Link zum Kauf jedes Stücks", "1 Überarbeitung"] },

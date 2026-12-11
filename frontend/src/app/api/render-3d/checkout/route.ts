@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PACOTES, MOEDA, PAISES_FX, type Moeda } from "@/app/render-3d/pacotes";
 import { TEXTOS, lingua } from "@/app/render-3d/i18n";
+import { enviarCapi, dadosDoPedido } from "@/lib/metaCapi";
 
 // Cria a sessão de pagamento do Stripe para um pacote de 3D e devolve o link do checkout.
 // Sem SDK: chamada direta à API do Stripe. A chave fica só no servidor (STRIPE_SECRET_KEY).
 export async function POST(req: NextRequest) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return NextResponse.json({ error: "Pagamento indisponível" }, { status: 503 });
-  let body: { pacote?: string; moeda?: string; lingua?: string };
+  let body: { pacote?: string; moeda?: string; lingua?: string; eventId?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Pedido inválido" }, { status: 400 }); }
   const p = PACOTES.find((x) => x.id === body.pacote);
   const l = lingua(body.lingua);
@@ -32,6 +33,11 @@ export async function POST(req: NextRequest) {
   f.set("billing_address_collection", "auto");
   f.set("locale", l !== "pt" ? l : m === "br" ? "pt-BR" : "pt");
   f.set("success_url", `${base}/render-3d/enviar?s={CHECKOUT_SESSION_ID}&p=${p.id}&m=${m}&l=${l}`);
+  // Recuperação de pagamentos abandonados: se a pessoa não pagar, a sessão expira ao fim de 3 h
+  // e o Stripe manda-lhe um email com um link novo (precisa da opção ligada no painel do Stripe).
+  f.set("expires_at", String(Math.floor(Date.now() / 1000) + 3 * 3600));
+  f.set("after_expiration[recovery][enabled]", "true");
+  f.set("consent_collection[promotions]", "auto");
   f.set("cancel_url", `${base}${l === "pt" ? "/render-3d" : "/render-3d/" + l}${fx ? "?pais=" + m : ""}#pacotes`);
 
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -44,5 +50,10 @@ export async function POST(req: NextRequest) {
     console.error("render-3d checkout", r.status, j?.error?.message);
     return NextResponse.json({ error: "Não foi possível abrir o pagamento" }, { status: 502 });
   }
+  const eventId = (body.eventId || "").slice(0, 64) || `ic_${j.id}`;
+  await enviarCapi({
+    nome: "InitiateCheckout", eventId, url: req.headers.get("referer") || `${base}/render-3d`,
+    valor: p.valor[m] / 100, moeda: MOEDA[m], conteudo: `render-3d-${p.id}`, ...dadosDoPedido(req.headers),
+  });
   return NextResponse.json({ url: j.url });
 }
