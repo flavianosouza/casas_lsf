@@ -1,0 +1,113 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createHmac, timingSafeEqual } from "crypto";
+import { Resend } from "resend";
+import { enviarCapi } from "@/lib/metaCapi";
+
+// Avisos automáticos do Stripe (webhook), para todos os produtos do casaslsf.com:
+// 1) checkout.session.async_payment_succeeded — pagamentos que só se confirmam depois
+//    (Multibanco, débito SEPA): manda ao cliente o link da página de entrega, que agora já está paga.
+// 2) checkout.session.expired — pagamento abandonado com recuperação ligada: manda um email
+//    com o link para acabar a compra, só a quem deu email e aceitou comunicações.
+// Segredo do webhook: STRIPE_WEBHOOK_SECRET. Emails pelo Resend (RESEND_API_KEY).
+
+type Sessao = {
+  id: string;
+  success_url?: string;
+  amount_total?: number;
+  currency?: string;
+  metadata?: Record<string, string>;
+  customer_details?: { email?: string | null; name?: string | null; phone?: string | null; address?: { country?: string | null } | null } | null;
+  consent?: { promotions?: string | null } | null;
+  after_expiration?: { recovery?: { url?: string | null } | null } | null;
+  locale?: string | null;
+};
+
+function assinaturaValida(corpo: string, cabecalho: string | null, segredo: string): boolean {
+  if (!cabecalho) return false;
+  const partes = Object.fromEntries(cabecalho.split(",").map((p) => p.split("=") as [string, string]));
+  const t = partes["t"];
+  const assinaturas = cabecalho.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
+  if (!t || !assinaturas.length) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 600) return false;
+  const esperado = createHmac("sha256", segredo).update(`${t}.${corpo}`).digest("hex");
+  return assinaturas.some((a) => a.length === esperado.length && timingSafeEqual(Buffer.from(a), Buffer.from(esperado)));
+}
+
+const NOMES: Record<string, string> = {
+  "lotes-sesimbra": "o guia dos lotes de Sesimbra",
+  "lotes-sintra": "o guia dos lotes de Sintra",
+  "lotes-cascais": "o guia dos lotes de Cascais",
+  "lotes-vila-franca-de-xira": "o guia dos lotes de Vila Franca de Xira",
+  "guia-casa-lsf": "o Guia Casa LSF",
+  "construtora-ia": "o curso Construtora com IA",
+  "pacote-tecnico": "o pacote técnico de arquitetura",
+  "render-3d": "a tua casa em 3D",
+};
+
+function produto(s: Sessao): string {
+  const m = s.metadata || {};
+  return NOMES[m.produto || m.servico || ""] || "a tua compra";
+}
+
+const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
+
+function email(titulo: string, texto: string, botao: string, link: string) {
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#333">
+<div style="background:#1B2A4A;color:#fff;padding:18px 22px;font-weight:bold;font-size:18px">OBRASNET · Casas LSF</div>
+<div style="padding:22px"><h2 style="color:#1B2A4A;margin-top:0">${esc(titulo)}</h2><p style="line-height:1.5">${texto}</p>
+<p style="margin:26px 0"><a href="${esc(link)}" style="background:#F5A623;color:#1B2A4A;font-weight:bold;padding:13px 22px;border-radius:6px;text-decoration:none">${esc(botao)}</a></p>
+<p style="font-size:13px;color:#777">Dúvidas? Responde a este email ou escreve-nos no WhatsApp: +351 930 423 456.</p></div></div>`;
+}
+
+export async function POST(req: NextRequest) {
+  const segredo = process.env.STRIPE_WEBHOOK_SECRET;
+  const corpo = await req.text();
+  if (!segredo || !assinaturaValida(corpo, req.headers.get("stripe-signature"), segredo)) {
+    return NextResponse.json({ error: "assinatura" }, { status: 400 });
+  }
+  let ev: { type: string; data: { object: Sessao } };
+  try { ev = JSON.parse(corpo); } catch { return NextResponse.json({ error: "json" }, { status: 400 }); }
+  const s = ev.data?.object;
+  const para = s?.customer_details?.email || "";
+  const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+  try {
+    if (ev.type === "checkout.session.async_payment_succeeded" && s) {
+      const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);
+      if (resend && para) {
+        await resend.emails.send({
+          from: "OBRASNET · Casas LSF <leads@casaslsf.com>",
+          to: para,
+          replyTo: "orcamento@casaslsf.com",
+          subject: "Pagamento confirmado — " + produto(s),
+          html: email("Pagamento confirmado", `Recebemos o teu pagamento. Já podes aceder a ${esc(produto(s))} no link abaixo.`, "Aceder agora", link),
+        });
+      }
+      await enviarCapi({
+        nome: "Purchase", eventId: s.id, url: link, valor: (s.amount_total || 0) / 100, moeda: s.currency || "eur",
+        conteudo: s.metadata?.produto || s.metadata?.servico || "", email: para, telefone: s.customer_details?.phone, pais: s.customer_details?.address?.country,
+      });
+    }
+
+    if (ev.type === "checkout.session.expired" && s) {
+      const link = s.after_expiration?.recovery?.url;
+      if (resend && para && link && s.consent?.promotions === "opt_in") {
+        await resend.emails.send({
+          from: "OBRASNET · Casas LSF <leads@casaslsf.com>",
+          to: para,
+          replyTo: "orcamento@casaslsf.com",
+          subject: "Ficou a meio: " + produto(s),
+          html: email(
+            "O teu pagamento ficou a meio",
+            `Vimos que começaste a comprar ${esc(produto(s))} e não chegaste ao fim. Guardámos tudo: carrega no botão para terminar em 1 minuto (cartão, MB WAY, Multibanco e outros).`,
+            "Terminar a compra",
+            link,
+          ),
+        });
+      }
+    }
+  } catch (e) {
+    console.error("stripe webhook", ev.type, (e as Error).message);
+  }
+  return NextResponse.json({ ok: true });
+}
