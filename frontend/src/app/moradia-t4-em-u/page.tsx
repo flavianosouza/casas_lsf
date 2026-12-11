@@ -6,6 +6,8 @@ import PlantaLoja from "./PlantaLoja";
 import WaFixo from "./WaFixo";
 import VisitaDentro from "./VisitaDentro";
 import OrcamentoPdf from "./OrcamentoPdf";
+import Promessa from "../pacote-tecnico/Promessa";
+import Oferta from "../pacote-tecnico/Oferta";
 
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL, PISCINA,
@@ -93,12 +95,27 @@ export default function Page() {
       <Reveal />
       <WaFixo href={WA(MSG)} />
 
-      {/* TOPO: a casa, o preço, os 15% e o botão no primeiro ecrã; logo a seguir, a visita por dentro */}
-      <section className={s.heroCasa}>
+      {/* TOPO: primeiro o que o Reel prometeu (a planta, grátis); logo abaixo, o pacote técnico em DWG (ticket baixo) */}
+      <div className={s.heroCasa} style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <Promessa
+          kicker="Comentaste T4? Aqui está a planta"
+          titulo="A planta da casa em U, grátis"
+          texto="T4 com escritório, térrea, à volta de um pátio com piscina aberto a sul, num lote de 26 × 40 m. Descarrega a planta com as áreas de cada divisão."
+          img="/moradia-t4-em-u/planta.webp" w={1200} h={2133}
+          alt="Planta da moradia T4 em U com pátio, com as áreas de cada divisão"
+          ficheiro="/moradia-t4-em-u/planta-moradia-t4-em-u-obrasnet.jpg" nomeFicheiro="planta-moradia-t4-em-u-obrasnet.jpg"
+          botao="Descarregar a planta grátis"
+          nota="Planta de estudo, sem revisão de arquiteto · moradia isolada"
+        />
+        <Oferta modelo="moradia-t4-em-u" amostras={[["/pacote-tecnico/moradia-t4-em-u-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/moradia-t4-em-u-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/moradia-t4-em-u-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/moradia-t4-em-u-pormenores.webp", "Pormenores construtivos (A06)"]]} />
+      </div>
+
+      {/* A CASA CONSTRUÍDA PELA OBRASNET: o preço chave na mão, os 15% e a visita por dentro (desceu para depois do pacote) */}
+      <section className={s.heroCasa} style={{ paddingTop: 40 }}>
         <div className={s.heroCasaTopo}>
           <div>
             <span className={s.pill}>Moradia T4 em U · 260 m² · 1 piso · chave na mão</span>
-            <h1>A piscina que os vizinhos não veem. <em>A casa em U pode ser tua.</em></h1>
+            <h2>A piscina que os vizinhos não veem. <em>Também construímos a casa em U para ti.</em></h2>
             <p>Quatro quartos, escritório e garagem à volta de um pátio abrigado. Construída em aço leve (LSF) pela OBRASNET, com projeto e licenciamento incluídos.</p>
           </div>
           <div className={s.heroPreco}>

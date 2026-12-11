@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import s from "./t3.module.css";
 import Reveal from "./Reveal";
+import Promessa from "../pacote-tecnico/Promessa";
+import Oferta from "../pacote-tecnico/Oferta";
 import {
   CAPITULOS, TOTAL_CASA, PROJETO, IVA, VALOR_GLOBAL,
   MARCOS, TAREFAS, SEMANAS, curvaS, eur, INCLUI, NAO_INCLUI,
@@ -96,14 +98,27 @@ export default function Page() {
     <main className={s.page}>
       <Reveal />
 
-      {/* HERO */}
+      {/* TOPO: primeiro o que o Reel prometeu (a planta, grátis); logo abaixo, o pacote técnico em DWG (ticket baixo) */}
+      <Promessa
+        kicker="Comentaste PATIO? Aqui está a planta"
+        titulo="A planta da casa em L, grátis"
+        texto="T3 térrea em L, com o pátio aberto a sul e abrigado do vento norte, num lote de 20 × 34 m. Descarrega a planta com as áreas de cada divisão."
+        img="/moradia-t3-em-l/planta.webp" w={1200} h={2133}
+        alt="Planta da moradia T3 em L com pátio, com as áreas de cada divisão"
+        ficheiro="/moradia-t3-em-l/planta-moradia-t3-em-l-obrasnet.jpg" nomeFicheiro="planta-moradia-t3-em-l-obrasnet.jpg"
+        botao="Descarregar a planta grátis"
+        nota="Planta de estudo, sem revisão de arquiteto · moradia isolada"
+      />
+      <Oferta modelo="moradia-t3-em-l" amostras={[["/pacote-tecnico/moradia-t3-em-l-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/moradia-t3-em-l-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/moradia-t3-em-l-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/moradia-t3-em-l-pormenores.webp", "Pormenores construtivos (A06)"]]} />
+
+      {/* A CASA CONSTRUÍDA PELA OBRASNET (desceu para depois do pacote) */}
       <section className={s.hero}>
         <Image src="/moradia-t3-em-l/vista-dia.webp" alt="Moradia T3 em L com pátio vista de cima, com o pátio em deck e a garagem" fill priority className={`${s.heroImg} ${s.heroDesk}`} sizes="100vw" quality={88} />
         <Image src="/moradia-t3-em-l/vista-dia.webp" alt="" fill priority className={`${s.heroImg} ${s.heroMob}`} sizes="100vw" quality={90} />
         <div className={s.heroShade} />
         <div className={s.heroCard}>
           <span className={s.pill}>A casa do vídeo do @obras_net</span>
-          <h1>O L que ganha um pátio. <em>Agora pode ser teu.</em></h1>
+          <h2>O L que ganha um pátio. <em>Também o construímos para ti.</em></h2>
           <p className={s.lead}>Três quartos e garagem num só piso, em L à volta de um pátio aberto a sul e abrigado do vento norte. Construída em aço leve (LSF) pela OBRASNET, com projeto e licenciamento incluídos.</p>
           <div className={s.price}>
             <small>Valor global estimado, chave na mão</small>
