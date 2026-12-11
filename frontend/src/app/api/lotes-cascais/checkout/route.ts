@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
+import { enviarCapi, dadosDoPedido } from "@/lib/metaCapi";
 import { PRODUTO } from "../sessao";
 
 // Sessão de pagamento do Stripe para o guia "Lotes de Cascais" (19,99 €). Sem SDK; a chave fica só no servidor.
@@ -7,7 +8,12 @@ export async function POST(req: NextRequest) {
   if (!key) return NextResponse.json({ error: "Pagamento indisponível" }, { status: 503 });
   const base = "https://casaslsf.com";
   let origem = "";
-  try { origem = String((await req.json())?.origem || "").slice(0, 60); } catch {}
+  let eventId = "";
+  try {
+    const b = await req.json();
+    origem = String(b?.origem || "").slice(0, 100);
+    eventId = String(b?.eventId || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 40);
+  } catch {}
   const f = new URLSearchParams();
   f.set("mode", "payment");
   f.set("line_items[0][quantity]", "1");
@@ -34,6 +40,11 @@ export async function POST(req: NextRequest) {
   if (!r.ok || !j.url) {
     console.error("lotes cascais checkout", r.status, j?.error?.message);
     return NextResponse.json({ error: "Não foi possível abrir o pagamento" }, { status: 502 });
+  }
+  // Avisa a Meta pelo servidor (o pixel do navegador perde eventos com bloqueadores e iPhones); mesmo eventId = não conta a dobrar.
+  if (eventId) {
+    const dados = dadosDoPedido(req.headers);
+    after(() => enviarCapi({ nome: "InitiateCheckout", eventId, url: `${base}/lotes-cascais`, valor: 19.99, moeda: "EUR", conteudo: "lotes-cascais", ...dados }));
   }
   return NextResponse.json({ url: j.url });
 }

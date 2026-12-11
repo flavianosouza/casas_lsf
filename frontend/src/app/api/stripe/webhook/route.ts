@@ -91,6 +91,12 @@ export async function POST(req: NextRequest) {
     if (ev.type === "checkout.session.completed" && s && s.payment_status === "paid") {
       // Responde já ao Stripe e faz o resto depois (o Stripe repete o aviso se a resposta demorar).
       after(async () => {
+      // Compra na Meta pelo servidor, para todos os produtos (o event_id é o id da sessão, igual ao do pixel na página de obrigado).
+      await enviarCapi({
+        nome: "Purchase", eventId: s.id, url: (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id),
+        valor: (s.amount_total || 0) / 100, moeda: s.currency || "eur", conteudo: s.metadata?.produto || s.metadata?.servico || "",
+        email: para, telefone: s.customer_details?.phone, pais: s.customer_details?.address?.country,
+      });
       await new Promise((r) => setTimeout(r, 120000));
       if (!(await jaEntregue(s.payment_intent))) {
         const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);

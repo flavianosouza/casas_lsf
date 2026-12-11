@@ -10,11 +10,12 @@ export default function Comprar({ texto = "Quero o guia por 19,99 €", cls }: {
     setA(true); setErro("");
     try {
       const q = new URLSearchParams(window.location.search);
-      const origem = q.get("utm_campaign") || q.get("utm_source") || "";
-      const r = await fetch("/api/lotes-cascais/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origem }) });
+      const origem = [q.get("utm_campaign") || q.get("utm_source") || "", q.get("utm_content") || ""].filter(Boolean).join(":");
+      const eventId = "ic_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const r = await fetch("/api/lotes-cascais/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origem, eventId }) });
       const j = await r.json();
       if (j.url) {
-        try { (window as unknown as { fbq?: (...x: unknown[]) => void }).fbq?.("track", "InitiateCheckout", { value: 19.99, currency: "EUR", content_name: "lotes-cascais" }); } catch {}
+        try { (window as unknown as { fbq?: (...x: unknown[]) => void }).fbq?.("track", "InitiateCheckout", { value: 19.99, currency: "EUR", content_name: "lotes-cascais" }, { eventID: eventId }); } catch {}
         window.location.href = j.url; return;
       }
       setErro(j.error || "Tenta outra vez.");
