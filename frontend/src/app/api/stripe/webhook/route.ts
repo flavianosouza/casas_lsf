@@ -83,6 +83,11 @@ async function stripeGet(path: string) {
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
+// O nó do Telegram no n8n usa Markdown: escapar _ * ` [ para emails, links e nomes de anúncios não partirem a mensagem.
+const md = (x: string) => x.replace(/([_*`\[])/g, "\\$1");
+async function enviarAviso(msg: string) {
+  await fetch(AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: md(msg) }) });
+}
 async function avisoVenda(s: Sessao) {
   try {
     const m = s.metadata || {};
@@ -116,7 +121,7 @@ async function avisoVenda(s: Sessao) {
       `🕒 ${hora}`,
       pi ? `🔗 https://dashboard.stripe.com/payments/${pi}` : "",
     ].filter((l, i) => i === 1 || l !== "").join("\n");
-    await fetch(AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
+    await enviarAviso(msg);
   } catch (e) { console.error("aviso venda", (e as Error).message); }
 }
 
@@ -141,7 +146,7 @@ async function avisoAbandono(s: Sessao) {
       `📣 Origem: ${origem}`,
       s.after_expiration?.recovery?.url ? `🔁 Link para acabar a compra: ${s.after_expiration.recovery.url}` : "",
     ].filter((l, i) => i === 1 || l !== "").join("\n");
-    await fetch(AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
+    await enviarAviso(msg);
   } catch (e) { console.error("aviso abandono", (e as Error).message); }
 }
 
