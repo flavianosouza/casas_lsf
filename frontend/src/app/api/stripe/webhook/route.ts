@@ -89,7 +89,7 @@ async function avisoVenda(s: Sessao) {
     const itens = await stripeGet(`checkout/sessions/${encodeURIComponent(s.id)}/line_items?limit=5`);
     const nomeProduto = (itens?.data || []).map((i: { description?: string }) => i.description).filter(Boolean).join(" + ") || produto(s);
     let metodo = "";
-    let pi = typeof s.payment_intent === "string" ? s.payment_intent : "";
+    const pi = typeof s.payment_intent === "string" ? s.payment_intent : "";
     if (pi) {
       const p = await stripeGet(`payment_intents/${encodeURIComponent(pi)}?expand[]=latest_charge`);
       const det = p?.latest_charge?.payment_method_details;
