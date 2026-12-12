@@ -120,6 +120,31 @@ async function avisoVenda(s: Sessao) {
   } catch (e) { console.error("aviso venda", (e as Error).message); }
 }
 
+
+// Lead quente: abriu o pagamento e não pagou (a sessão expirou). Só avisa se o Stripe tiver email ou telefone.
+async function avisoAbandono(s: Sessao) {
+  try {
+    const cd = s.customer_details || {};
+    if (!cd.email && !cd.phone) return;
+    const m = s.metadata || {};
+    const itens = await stripeGet(`checkout/sessions/${encodeURIComponent(s.id)}/line_items?limit=5`);
+    const nomeProduto = (itens?.data || []).map((i: { description?: string }) => i.description).filter(Boolean).join(" + ") || produto(s);
+    const valor = ((s.amount_total || 0) / 100).toLocaleString("pt-PT", { minimumFractionDigits: 2 }) + " " + String(s.currency || "eur").toUpperCase();
+    const origem = m.origem ? m.origem.replace(/^guias_lotes:/, "anúncio guias dos lotes → ").replace(/^render3d_c1:/, "anúncio Render 3D → ").replace(/^ig_dm/, "DM do Instagram") : "orgânico / sem anúncio";
+    const msg = [
+      `🔥 LEAD QUENTE: abriu o pagamento e não pagou`,
+      ``,
+      `📦 Produto: ${nomeProduto} (${valor})`,
+      `👤 Nome: ${cd.name || "-"}`,
+      `✉️ Email: ${cd.email || "-"}`,
+      `📞 Telefone: ${cd.phone || "-"}`,
+      `📣 Origem: ${origem}`,
+      s.after_expiration?.recovery?.url ? `🔁 Link para acabar a compra: ${s.after_expiration.recovery.url}` : "",
+    ].filter((l, i) => i === 1 || l !== "").join("\n");
+    await fetch(AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
+  } catch (e) { console.error("aviso abandono", (e as Error).message); }
+}
+
 export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
@@ -182,6 +207,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (ev.type === "checkout.session.expired" && s) {
+      after(() => avisoAbandono(s));
       const link = s.after_expiration?.recovery?.url;
       if (resend && para && link && s.consent?.promotions === "opt_in") {
         await resend.emails.send({
