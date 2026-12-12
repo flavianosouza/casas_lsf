@@ -71,6 +71,55 @@ async function jaEntregue(pi?: string | null): Promise<boolean> {
   } catch { return false; }
 }
 
+
+// Aviso de venda no Telegram do Flaviano (workflow n8n "LSF - Notify Human", texto simples).
+const AVISO_URL = process.env.NOTIFY_HUMAN_URL || "https://n8n.lsfbuilderpro.com/webhook/notify-human";
+const METODOS: Record<string, string> = { card: "Cartão", mb_way: "MB WAY", multibanco: "Multibanco", link: "Link (Stripe)", paypal: "PayPal", revolut_pay: "Revolut Pay", ideal: "iDEAL", eps: "EPS", bancontact: "Bancontact", sepa_debit: "Débito SEPA", klarna: "Klarna", pix: "PIX", apple_pay: "Apple Pay", google_pay: "Google Pay" };
+async function stripeGet(path: string) {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) return null;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${key}` }, cache: "no-store" });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+async function avisoVenda(s: Sessao) {
+  try {
+    const m = s.metadata || {};
+    const itens = await stripeGet(`checkout/sessions/${encodeURIComponent(s.id)}/line_items?limit=5`);
+    const nomeProduto = (itens?.data || []).map((i: { description?: string }) => i.description).filter(Boolean).join(" + ") || produto(s);
+    let metodo = "";
+    let pi = typeof s.payment_intent === "string" ? s.payment_intent : "";
+    if (pi) {
+      const p = await stripeGet(`payment_intents/${encodeURIComponent(pi)}?expand[]=latest_charge`);
+      const det = p?.latest_charge?.payment_method_details;
+      const tipo = det?.card?.wallet?.type || det?.type || "";
+      metodo = METODOS[tipo] || tipo;
+      if (det?.card?.brand) metodo += ` (${String(det.card.brand).toUpperCase()} …${det.card.last4 || ""})`;
+    }
+    const cd = s.customer_details || {};
+    const valor = ((s.amount_total || 0) / 100).toLocaleString("pt-PT", { minimumFractionDigits: 2 }) + " " + String(s.currency || "eur").toUpperCase();
+    const origem = m.origem ? m.origem.replace(/^guias_lotes:/, "anúncio guias dos lotes → ").replace(/^render3d_c1:/, "anúncio Render 3D → ").replace(/^ig_dm/, "DM do Instagram") : "orgânico / sem anúncio";
+    const extra = [m.modelo && `Modelo: ${m.modelo}`, m.pacote && `Pacote: ${m.pacote}`, m.plano && `Plano: ${m.plano}`, m.mercado && `Mercado: ${m.mercado}`].filter(Boolean).join("\n");
+    const hora = new Date().toLocaleString("pt-PT", { timeZone: "Europe/Lisbon", dateStyle: "short", timeStyle: "short" });
+    const msg = [
+      `💰 VENDA FEITA: ${valor}`,
+      ``,
+      `📦 Produto: ${nomeProduto}`,
+      extra,
+      `👤 Cliente: ${cd.name || "(sem nome)"}`,
+      `✉️ Email: ${cd.email || "-"}`,
+      `📞 Telefone: ${cd.phone || "-"}`,
+      `🌍 País: ${cd.address?.country || "-"}`,
+      `💳 Pagamento: ${metodo || "-"}`,
+      `📣 Origem: ${origem}`,
+      `🕒 ${hora}`,
+      pi ? `🔗 https://dashboard.stripe.com/payments/${pi}` : "",
+    ].filter((l, i) => i === 1 || l !== "").join("\n");
+    await fetch(AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
+  } catch (e) { console.error("aviso venda", (e as Error).message); }
+}
+
 export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
@@ -91,6 +140,7 @@ export async function POST(req: NextRequest) {
     if (ev.type === "checkout.session.completed" && s && s.payment_status === "paid") {
       // Responde já ao Stripe e faz o resto depois (o Stripe repete o aviso se a resposta demorar).
       after(async () => {
+      await avisoVenda(s);
       // Compra na Meta pelo servidor, para todos os produtos (o event_id é o id da sessão, igual ao do pixel na página de obrigado).
       await enviarCapi({
         nome: "Purchase", eventId: s.id, url: (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id),
@@ -114,6 +164,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (ev.type === "checkout.session.async_payment_succeeded" && s) {
+      after(() => avisoVenda(s));
       const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);
       if (resend && para) {
         await resend.emails.send({
