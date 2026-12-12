@@ -100,7 +100,7 @@ export default function Page() {
       <Reveal />
       <WaFixo href={WA(MSG)} />
 
-      {/* TOPO: a planta grátis (a promessa) e logo a seguir o vídeo e o pacote em DWG */}
+      {/* TOPO: primeiro o que o Reel prometeu (a planta, grátis); logo abaixo, o pacote técnico em DWG (ticket baixo) */}
       <div className={s.heroCasa} style={{ paddingTop: 0, paddingBottom: 0 }}>
         <Promessa
           kicker="Casa do Arco · T2 + T3 num só lote"
@@ -113,30 +113,11 @@ export default function Page() {
           nota="Planta de estudo, sem revisão de arquiteto · lote 15 da Rua de Olhão, Casal de Cambra (Sintra)"
         />
 
-        <section id="video" className={s.vslBloco}>
-          <div className={s.vslVideo}>
-            <video src="/casa-do-arco/vsl.mp4" poster="/casa-do-arco/vsl-capa.jpg" controls playsInline preload="metadata" />
-          </div>
-          <div className={s.vslTxt}>
-            <span className={s.kicker}>A casa em 1 minuto</span>
-            <h2>Vives em baixo. <em>O andar de cima paga a casa.</em></h2>
-            <ul>
-              <li>O T2 do rés-do-chão, com jardim, fica para ti.</li>
-              <li>O T3 de cima tem porta e escada próprias: arrendas, ou ficam os teus pais ao lado.</li>
-              <li>Portal em arco de 4,46 m e telhado de 4 águas com beiral: não é mais um caixote.</li>
-              <li>Estrutura em aço leve já desenhada peça a peça: 106 painéis de parede, laje e cobertura.</li>
-            </ul>
-            <div className={s.ctas}>
-              <a href="#orcamento" className={s.btnMain}>Ver o orçamento</a>
-              <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 100 €</a>
-            </div>
-          </div>
-        </section>
 
         <Oferta modelo="casa-do-arco" amostras={[["/pacote-tecnico/casa-do-arco-paineis-rc.webp", "Painéis de parede do rés-do-chão (E03)"], ["/pacote-tecnico/casa-do-arco-laje.webp", "Laje do 1.º andar (E04)"], ["/pacote-tecnico/casa-do-arco-portal.webp", "Viga do portal em arco (E06)"], ["/pacote-tecnico/casa-do-arco-cobertura.webp", "Cobertura de 4 águas (E07)"]]} />
       </div>
 
-      {/* A CASA */}
+      {/* A CASA CONSTRUÍDA PELA OBRASNET: o preço chave na mão, os 15% e o vídeo (no lugar da visita 3D, que ainda não existe) */}
       <section className={s.heroCasa} style={{ paddingTop: 40 }}>
         <div className={s.heroCasaTopo}>
           <div>
@@ -155,7 +136,26 @@ export default function Page() {
             <a href="#obras" className={s.confianca}>OBRASNET · LSF desde 2016 · Alvará IMPIC 94665 · <u>ver obras reais</u></a>
           </div>
         </div>
-        <div className={s.heroVisita}>
+        <div id="visita" className={s.heroVisita}>
+          <div id="video" className={s.vslBloco}>
+            <div className={s.vslVideo}>
+              <video src="/casa-do-arco/vsl.mp4" poster="/casa-do-arco/vsl-capa.jpg" controls playsInline preload="metadata" />
+            </div>
+            <div className={s.vslTxt}>
+              <span className={s.kicker}>A casa em 1 minuto</span>
+              <h2>Vives em baixo. <em>O andar de cima paga a casa.</em></h2>
+              <ul>
+                <li>O T2 do rés-do-chão, com jardim, fica para ti.</li>
+                <li>O T3 de cima tem porta e escada próprias: arrendas, ou ficam os teus pais ao lado.</li>
+                <li>Portal em arco de 4,46 m e telhado de 4 águas com beiral: não é mais um caixote.</li>
+                <li>Estrutura em aço leve já desenhada peça a peça: 106 painéis de parede, laje e cobertura.</li>
+              </ul>
+              <div className={s.ctas}>
+                <a href="#orcamento" className={s.btnMain}>Ver o orçamento</a>
+                <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 100 €</a>
+              </div>
+            </div>
+          </div>
           <div className={`${s.galeria} ${s.galeriaL}`}>
             {GALERIA.map(([f, legenda], i) => (
               <figure key={f}>
@@ -180,7 +180,45 @@ export default function Page() {
         ))}
       </section>
 
-      {/* OS DOIS FOGOS */}
+      {/* PROVA: obras reais */}
+      <section id="obras" className={s.block} data-reveal>
+        <span className={s.kicker}>Não é só 3D</span>
+        <h2>Casas reais, construídas pela OBRASNET</h2>
+        <p className={s.sub}>Construímos em aço leve desde 2016. Estas são obras nossas, da estrutura à casa pronta.</p>
+        <div className={s.obras}>
+          {OBRAS.map(([f, legenda]) => (
+            <figure key={f}>
+              <Image src={`/moradia-t4-em-u/obras/${f}.webp`} alt={`${legenda}. Obra real da OBRASNET.`} width={1200} height={900} sizes="(max-width: 700px) 82vw, 33vw" />
+              <figcaption>{legenda}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className={s.selos}>
+          <span>Alvará IMPIC 94665</span>
+          <span>Construção em LSF desde 2016</span>
+          <span>Sede em Mem Martins, Sintra</span>
+          <a href="https://www.instagram.com/obras_net/" target="_blank" rel="noopener">Ver as obras no Instagram @obras_net</a>
+        </div>
+      </section>
+
+      {/* A REGRA: porque esta casa funciona */}
+      <section id="porque" className={s.split} data-reveal>
+        <figure className={s.photo}>
+          <Image src="/casa-do-arco/portal.webp" alt="Portal em arco da Casa do Arco, com as duas entradas" width={1072} height={670} sizes="(max-width: 900px) 100vw, 45vw" />
+        </figure>
+        <div>
+          <span className={s.kicker}>Não é mais um caixote branco</span>
+          <h2>Um arco que a rua inteira olha</h2>
+          <ul className={s.checks}>
+            <li>Portal em arco de 4,46 m, em terracota, com as duas portas de entrada protegidas lá dentro.</li>
+            <li>Telhado de 4 águas com beiral de 1,10 m, que faz sombra às janelas no verão.</li>
+            <li>Fachada simétrica para a rua; os quartos viram-se para o jardim, longe do barulho.</li>
+            <li>Afastamentos laterais de 3,3 m e índice de implantação de 0,32, dentro do alvará do loteamento.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* DIVISÕES: os dois fogos */}
       <section id="fogos" className={s.split} data-reveal>
         <div>
           <span className={s.kicker}>Uma casa para viver, outra para render</span>
@@ -222,23 +260,6 @@ export default function Page() {
         </figure>
       </section>
 
-      {/* A FRENTE */}
-      <section className={s.split} data-reveal>
-        <figure className={s.photo}>
-          <Image src="/casa-do-arco/portal.webp" alt="Portal em arco da Casa do Arco, com as duas entradas" width={1072} height={670} sizes="(max-width: 900px) 100vw, 45vw" />
-        </figure>
-        <div>
-          <span className={s.kicker}>Não é mais um caixote branco</span>
-          <h2>Um arco que a rua inteira olha</h2>
-          <ul className={s.checks}>
-            <li>Portal em arco de 4,46 m, em terracota, com as duas portas de entrada protegidas lá dentro.</li>
-            <li>Telhado de 4 águas com beiral de 1,10 m, que faz sombra às janelas no verão.</li>
-            <li>Fachada simétrica para a rua; os quartos viram-se para o jardim, longe do barulho.</li>
-            <li>Afastamentos laterais de 3,3 m e índice de implantação de 0,32, dentro do alvará do loteamento.</li>
-          </ul>
-        </div>
-      </section>
-
       {/* ESTRUTURA LSF */}
       <section id="estrutura" className={s.block} data-reveal>
         <span className={s.kicker}>Desenhada antes de cortar</span>
@@ -263,27 +284,6 @@ export default function Page() {
           <li>Obra em 4 a 6 meses depois da licença, contra 14 a 18 meses na construção tradicional.</li>
         </ul>
         <a href={WA("Olá! Quero saber como é a construção em LSF da Casa do Arco.")} className={s.btnGhost}>Tirar dúvidas sobre o LSF</a>
-      </section>
-
-      {/* PROVA: obras reais */}
-      <section id="obras" className={s.block} data-reveal>
-        <span className={s.kicker}>Não é só 3D</span>
-        <h2>Casas reais, construídas pela OBRASNET</h2>
-        <p className={s.sub}>Construímos em aço leve desde 2016. Estas são obras nossas, da estrutura à casa pronta.</p>
-        <div className={s.obras}>
-          {OBRAS.map(([f, legenda]) => (
-            <figure key={f}>
-              <Image src={`/moradia-t4-em-u/obras/${f}.webp`} alt={`${legenda}. Obra real da OBRASNET.`} width={1200} height={900} sizes="(max-width: 700px) 82vw, 33vw" />
-              <figcaption>{legenda}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className={s.selos}>
-          <span>Alvará IMPIC 94665</span>
-          <span>Construção em LSF desde 2016</span>
-          <span>Sede em Mem Martins, Sintra</span>
-          <a href="https://www.instagram.com/obras_net/" target="_blank" rel="noopener">Ver as obras no Instagram @obras_net</a>
-        </div>
       </section>
 
       {/* ORÇAMENTO: o total à vista; os capítulos abrem a pedido */}
