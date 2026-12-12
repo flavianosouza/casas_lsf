@@ -36,11 +36,13 @@ export default function Oferta({ modelo, amostras }: { modelo: string; amostras:
           <h2>Queres esta casa em formato profissional?</h2>
           <p className={p.lead}>O pacote técnico da {m.nome}, com todos os desenhos em <b>DWG editável</b>: o teu arquiteto abre-os no AutoCAD, adapta a casa ao teu terreno e às regras da tua câmara, e submete o projeto. Poupas o desenho de raiz.</p>
           <ul className={p.lista}>
-            <li><b>Desenhos em DWG e DXF</b>: {m.desenhos}</li>
-            <li><b>Os mesmos desenhos em PDF</b>, folha a folha e num só ficheiro</li>
-            <li><b>Mapa de quantidades em Excel</b>, com fórmulas: envias a várias construtoras, elas só preenchem os preços e comparas artigo a artigo</li>
-            <li><b>Mapa de materiais</b>, <b>memória descritiva</b> e <b>caderno de encargos</b></li>
-            <li><b>Imagens 3D</b> da casa</li>
+            {m.itens ? m.itens.map((t) => <li key={t} dangerouslySetInnerHTML={{ __html: t }} />) : (<>
+              <li><b>Desenhos em DWG e DXF</b>: {m.desenhos}</li>
+              <li><b>Os mesmos desenhos em PDF</b>, folha a folha e num só ficheiro</li>
+              <li><b>Mapa de quantidades em Excel</b>, com fórmulas: envias a várias construtoras, elas só preenchem os preços e comparas artigo a artigo</li>
+              <li><b>Mapa de materiais</b>, <b>memória descritiva</b> e <b>caderno de encargos</b></li>
+              <li><b>Imagens 3D</b> da casa</li>
+            </>)}
           </ul>
         </div>
         <div className={p.caixaCompra}>
@@ -52,7 +54,7 @@ export default function Oferta({ modelo, amostras }: { modelo: string; amostras:
           <ul className={p.garantias}>
             <li>Descarregas logo a seguir ao pagamento e recebes o link por email</li>
             <li>Pagamento seguro pela Stripe</li>
-            <li>Ficheiros: DWG, DXF, PDF, XLSX e CSV ({m.tamanho})</li>
+            <li>Ficheiros: {m.formatos || "DWG, DXF, PDF, XLSX e CSV"} ({m.tamanho})</li>
           </ul>
         </div>
       </div>

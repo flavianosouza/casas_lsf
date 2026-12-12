@@ -14,9 +14,29 @@ export type Modelo = {
   ficheiro: string; // ZIP na pasta privada do servidor (PACOTE_TEC_BASE_URL)
   tamanho: string;
   desenhos: string;
+  itens?: string[]; // conteúdo próprio do pacote (HTML simples); sem isto, a oferta usa a lista-padrão
+  formatos?: string; // ex.: "DWG, DXF, PDF, XLSX e CSV"
 };
 
 export const MODELOS: Record<string, Modelo> = {
+  "casa-do-arco": {
+    id: "casa-do-arco",
+    codigo: "OBN-PT-ARCO-T2T3",
+    nome: "Casa do Arco",
+    tipo: "moradia isolada com 2 fogos (T2 no rés-do-chão e T3 no 1.º andar), lote 15 da Rua de Olhão, Casal de Cambra",
+    pagina: "/casa-do-arco",
+    ficheiro: "OBN-PT-ARCO-T2T3_Pacote_Tecnico_v1.zip",
+    tamanho: "16 MB",
+    desenhos: "plantas do rés-do-chão e do 1.º andar, cobertura de 4 águas e alçados",
+    itens: [
+      "<b>Desenhos em DWG e DXF</b>, por camadas: plantas do rés-do-chão e do 1.º andar com cotas e mobiliário, cobertura de 4 águas e alçados",
+      "<b>A estrutura em aço leve já desenhada</b>: painéis de parede do rés-do-chão e do 1.º andar, laje e cobertura, em DWG e em 11 folhas PDF",
+      "<b>Aço por perfil e quadro de vãos de obra em Excel</b>: peças, metros e quilos de cada perfil, e as medidas de cada vão para o caixilheiro",
+      "<b>Verificação da planta</b> pelo RGEU, compartimento a compartimento",
+      "<b>Imagens 3D</b> da casa e da estrutura",
+    ],
+    formatos: "DWG, DXF, PDF, XLSX e CSV",
+  },
   "casa-serra": {
     id: "casa-serra",
     codigo: "OBN-PT-SERRA-T3",
