@@ -45,3 +45,5 @@
 .lisoBege { background: #d4bc84; }
 .lisoVerde { background: #7da06c; }
 @media (max-width: 900px) { .cores { grid-template-columns: 1fr; } }
+
+@media (max-width: 800px) { .vslGrid { grid-template-columns: 1fr !important; } }

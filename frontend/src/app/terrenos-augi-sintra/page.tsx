@@ -85,6 +85,21 @@ export default function TerrenosAugiSintra() {
         ))}
       </section>
 
+      {/* VSL: o vídeo do loteamento */}
+      <section className={s.bloco} id="video">
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(240px, 360px) 1fr", gap: "2rem", alignItems: "center" }} className={l.vslGrid}>
+          <div style={{ borderRadius: 22, overflow: "hidden", aspectRatio: "9 / 16", background: "#000", boxShadow: "0 24px 70px rgba(0,0,0,.45)" }}>
+            <video src="/terrenos-augi-sintra/vsl.mp4" poster="/terrenos-augi-sintra/vsl-capa.jpg" controls playsInline preload="metadata" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          </div>
+          <div>
+            <span className={s.kicker}>Em 1 minuto e meio</span>
+            <h2>Porque é que estes terrenos são tão baratos</h2>
+            <p className={s.lead}>O que vem escrito nos processos da câmara e nunca aparece no anúncio: ruas por fazer, taxas por lote e terreno a ceder. E como ver, lote a lote, o que podes construir.</p>
+            <div className={s.ctas}><Comprar texto={`Quero o guia por ${PRECO}`} /></div>
+          </div>
+        </div>
+      </section>
+
       <section className={s.bloco}>
         <span className={s.kicker}>Tu fazes o que toda a gente faz</span>
         <h2>Vês um terreno de 500 m² em Casal de Cambra por 58.000 €. E ligas logo.</h2>
@@ -140,6 +155,19 @@ export default function TerrenosAugiSintra() {
           {[["p6", "Rua de Olhão, lote a lote"], ["p7", "O que podes construir em cada lote"], ["p8", "Mato Corte: 36 lotes vazios"], ["p9", "Varge Mondar: 9 lotes novos"], ["p10", "Quanto custa legalizar"], ["p12", "As perguntas antes do sinal"]].map(([f, a]) => (
             <figure key={f}><Image src={`/terrenos-augi-sintra/${f}.webp`} alt={a} width={744} height={1053} sizes="(max-width: 700px) 50vw, 30vw" /><figcaption>{a}</figcaption></figure>
           ))}
+        </div>
+      </section>
+
+      {/* QUE CASA CABE: a Casa do Arco foi desenhada para o lote 15 da Rua de Olhão */}
+      <section className={s.bloco}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.6rem", alignItems: "center" }} className={l.vslGrid}>
+          <Image src="/casa-do-arco/frente-tarde.webp" alt="Casa do Arco, desenhada para o lote 15 da Rua de Olhão, em Casal de Cambra" width={1072} height={670} sizes="(max-width: 800px) 100vw, 50vw" style={{ width: "100%", height: "auto", borderRadius: 18 }} />
+          <div>
+            <span className={s.kicker}>Que casa cabe num lote destes?</span>
+            <h2>A Casa do Arco: duas casas num lote da Rua de Olhão</h2>
+            <p className={s.lead}>Desenhámo-la para o lote 15 da Rua de Olhão, em Casal de Cambra, com as regras do alvará do loteamento: um T2 com jardim no rés-do-chão e um T3 com entrada própria no 1.º andar. Planta grátis, projeto em DWG e orçamento na página.</p>
+            <div className={s.ctas}><a href="/casa-do-arco" className={s.btnGhost}>Ver a Casa do Arco</a></div>
+          </div>
         </div>
       </section>
 
