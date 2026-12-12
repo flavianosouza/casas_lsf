@@ -17,7 +17,7 @@ export default function Oferta({ modelo, amostras }: { modelo: string; amostras:
     setA(true); setErro("");
     try {
       const q = new URLSearchParams(window.location.search);
-      const origem = q.get("utm_campaign") || q.get("utm_source") || "";
+      const origem = [q.get("utm_campaign") || q.get("utm_source") || "", q.get("utm_content") || ""].filter(Boolean).join(":");
       const r = await fetch("/api/pacote-tecnico/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ modelo, origem }) });
       const j = await r.json();
       if (j.url) {
