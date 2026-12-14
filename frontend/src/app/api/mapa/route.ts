@@ -15,6 +15,7 @@ export async function POST(req: NextRequest) {
   const email = String(b.email || "").trim().toLowerCase().slice(0, 254);
   const nome = String(b.nome || "").trim().replace(/[<>]/g, "").slice(0, 60);
   const whats = String(b.whatsapp || "").replace(/[^0-9+ ]/g, "").trim().slice(0, 20);
+  const origem = String(b.origem || "organico").replace(/[^A-Za-z0-9_:\-]/g, "").slice(0, 80) || "organico";
   const eventId = String(b.eventId || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 40);
   if (!ehConcelho(concelho)) return NextResponse.json({ error: "Concelho desconhecido" }, { status: 400 });
   if (!emailOk(email)) return NextResponse.json({ error: "Escreve um email válido." }, { status: 400 });
@@ -54,7 +55,12 @@ export async function POST(req: NextRequest) {
       }).catch((e) => ({ error: { message: (e as Error).message } }));
       if ("error" in r && r.error) console.error("mapa: agendar", m.dia, r.error.message);
     }
-    await resend.contacts.create({ email, firstName: nome || undefined, unsubscribed: false }).catch(() => {});
+    // Contacto no Resend com o concelho e a origem (funil do mapa: origem começa por "mapa:").
+    const props = { concelho, origem: "mapa:" + origem };
+    const c = await resend.contacts.create({ email, firstName: nome || undefined, unsubscribed: false, properties: props }).catch((e) => ({ error: { message: (e as Error).message } }));
+    if ("error" in c && c.error) {
+      await resend.contacts.update({ email, unsubscribed: false, properties: props, ...(nome ? { firstName: nome } : {}) }).catch((e) => console.error("mapa: contacto", (e as Error).message));
+    }
     if (eventId) {
       await enviarCapi({ nome: "Lead", eventId, url, conteudo: "mapa-" + concelho, email, telefone: whats || null, ...pedido });
     }

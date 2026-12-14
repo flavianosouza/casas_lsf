@@ -26,7 +26,10 @@ export default function Captura({ concelho, nome, capa, perguntas }: { concelho:
     try {
       const r = await fetch("/api/mapa", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, concelho, consentimento: true, eventId }),
+        body: JSON.stringify({ ...f, concelho, consentimento: true, eventId, origem: (() => {
+          const q = new URLSearchParams(window.location.search);
+          return [q.get("utm_campaign") || q.get("utm_source") || "", q.get("utm_content") || ""].filter(Boolean).join(":") || "organico";
+        })() }),
       });
       const j = await r.json();
       if (!r.ok || !j.ok) { setErro(j.error || "Tenta outra vez."); setEstado(""); return; }
