@@ -100,11 +100,12 @@ export default function Page() {
         <Promessa
           kicker="Comentaste T4? Aqui está a planta"
           titulo="A planta da casa em U, grátis"
-          texto="T4 com escritório, térrea, à volta de um pátio com piscina aberto a sul, num lote de 26 × 40 m. Descarrega a planta com as áreas de cada divisão."
+          texto="T4 com escritório, térrea, à volta de um pátio com piscina aberto a sul, num lote de 26 × 40 m. Recebe a planta por email, com as áreas de cada divisão."
           img="/moradia-t4-em-u/planta.webp" w={1200} h={2133}
           alt="Planta da moradia T4 em U com pátio, com as áreas de cada divisão"
           ficheiro="/moradia-t4-em-u/planta-moradia-t4-em-u-obrasnet.jpg" nomeFicheiro="planta-moradia-t4-em-u-obrasnet.jpg"
-          botao="Descarregar a planta grátis"
+          botao="Receber a planta grátis"
+          captura="/planta/t4-em-u"
           nota="Planta de estudo, sem revisão de arquiteto · moradia isolada"
         />
         <Oferta modelo="moradia-t4-em-u" amostras={[["/pacote-tecnico/moradia-t4-em-u-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/moradia-t4-em-u-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/moradia-t4-em-u-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/moradia-t4-em-u-pormenores.webp", "Pormenores construtivos (A06)"]]} />
