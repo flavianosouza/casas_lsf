@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { Resend } from "resend";
 import { enviarCapi } from "@/lib/metaCapi";
+import { cancelarFunil } from "@/lib/mapaFunil";
 
 // Avisos automáticos do Stripe (webhook), para todos os produtos do casaslsf.com:
 // 1) checkout.session.async_payment_succeeded — pagamentos que só se confirmam depois
@@ -171,6 +172,8 @@ export async function POST(req: NextRequest) {
       // Responde já ao Stripe e faz o resto depois (o Stripe repete o aviso se a resposta demorar).
       after(async () => {
       await avisoVenda(s);
+      // Comprou um guia dos lotes: para a sequência de emails do mapa grátis.
+      if ((s.metadata?.produto || "").startsWith("lotes-") && para) await cancelarFunil(para).catch(() => 0);
       // Compra na Meta pelo servidor, para todos os produtos (o event_id é o id da sessão, igual ao do pixel na página de obrigado).
       await enviarCapi({
         nome: "Purchase", eventId: s.id, url: (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id),
@@ -194,7 +197,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (ev.type === "checkout.session.async_payment_succeeded" && s) {
-      after(() => avisoVenda(s));
+      after(async () => { await avisoVenda(s); if ((s.metadata?.produto || "").startsWith("lotes-") && para) await cancelarFunil(para).catch(() => 0); });
       const link = (s.success_url || "https://casaslsf.com").replace("{CHECKOUT_SESSION_ID}", s.id);
       if (resend && para) {
         await resend.emails.send({
