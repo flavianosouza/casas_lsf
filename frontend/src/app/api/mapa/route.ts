@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { Resend } from "resend";
 import { enviarCapi, dadosDoPedido } from "@/lib/metaCapi";
-import { CONCELHOS, ehConcelho, mensagens, quando, MARCA_ASSUNTO } from "@/lib/mapaFunil";
+import { CONCELHOS, ehConcelho, mensagens, quando, MARCA_ASSUNTO, SEGMENTO_MAPA } from "@/lib/mapaFunil";
 
 // Recebe o pedido do mapa grátis: envia o mapa na hora, agenda os 3 emails seguintes,
 // guarda o contacto no Resend e avisa a Meta (Lead). Sem aviso no Telegram: não é lead quente.
@@ -57,9 +57,10 @@ export async function POST(req: NextRequest) {
     }
     // Contacto no Resend com o concelho e a origem (funil do mapa: origem começa por "mapa:").
     const props = { concelho, origem: "mapa:" + origem };
-    const c = await resend.contacts.create({ email, firstName: nome || undefined, unsubscribed: false, properties: props }).catch((e) => ({ error: { message: (e as Error).message } }));
+    const c = await resend.contacts.create({ email, firstName: nome || undefined, unsubscribed: false, properties: props, segments: [{ id: SEGMENTO_MAPA }] }).catch((e) => ({ error: { message: (e as Error).message } }));
     if ("error" in c && c.error) {
       await resend.contacts.update({ email, unsubscribed: false, properties: props, ...(nome ? { firstName: nome } : {}) }).catch((e) => console.error("mapa: contacto", (e as Error).message));
+      await resend.contacts.segments.add({ email, segmentId: SEGMENTO_MAPA }).catch(() => {});
     }
     if (eventId) {
       await enviarCapi({ nome: "Lead", eventId, url, conteudo: "mapa-" + concelho, email, telefone: whats || null, ...pedido });

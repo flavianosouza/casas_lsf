@@ -56,6 +56,9 @@ export const CONCELHOS: Record<Concelho, Dados> = {
   },
 };
 
+// Grupo "Mapa dos lotes" no Resend (criado a 14/12/2026).
+export const SEGMENTO_MAPA = "247541bb-0e27-4c2a-8318-646c9ae40dda";
+
 export const ehConcelho = (x: string): x is Concelho => x in CONCELHOS;
 
 const SITE = "https://casaslsf.com";
