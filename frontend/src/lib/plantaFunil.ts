@@ -2,7 +2,7 @@ import { MODELOS } from "@/app/pacote-tecnico/modelos";
 import { token } from "./mapaFunil";
 
 // Funil da planta grátis: a pessoa deixa o email, recebe a planta do modelo na hora
-// e mais 3 emails (dia 1, 3 e 5) que levam ao pacote técnico em DWG (100 €). Os emails não falam do preço do Brasil (ordem do Flaviano, 14/12/2026): a página mostra a moeda certa a cada pessoa.
+// e mais 3 emails (dia 1, 3 e 5) que levam ao pacote técnico em DWG. Os emails não dizem preço nenhum (ordem do Flaviano, 14/12/2026): a página mostra o valor na moeda certa a cada pessoa.
 // Os 3 emails ficam agendados no Resend; se a pessoa comprar o pacote, o webhook do Stripe cancela-os.
 // Todos os textos e números vêm das páginas dos modelos e da oferta do pacote técnico.
 
@@ -149,7 +149,7 @@ export function mensagensPlanta(m: ModeloPlanta, nomePessoa: string, email: stri
         lista(conteudoPacote(m).map(esc)),
         `O teu arquiteto abre os desenhos no AutoCAD, adapta a casa ao teu terreno e às regras da tua câmara, e submete o projeto. Não tem de desenhar tudo do zero.`,
         `O que o pacote não é: não é um projeto licenciado nem assinado, e não inclui as especialidades nem o licenciamento. É uma base de referência de arquitetura, que o teu arquiteto confirma e assina.`,
-      ], { texto: "Ver o pacote técnico · 100 €", link: pacote(m, "e3") }, email),
+      ], { texto: "Ver o pacote técnico", link: pacote(m, "e3") }, email),
     },
     {
       dia: 5,
@@ -157,10 +157,10 @@ export function mensagensPlanta(m: ModeloPlanta, nomePessoa: string, email: stri
       html: corpo([
         ola,
         `Este é o último email desta série.`,
-        `O pacote técnico d${esc(d.nome)}, com os desenhos em DWG editável, custa 100 €, com IVA incluído e pagamento único.`,
+        `Se queres levar ${esc(d.nome)} ao teu arquiteto, o pacote técnico com os desenhos em DWG editável continua disponível.`,
         `Pagas e descarregas logo a seguir, e recebes também o link por email. O pagamento é feito pela Stripe.`,
         `Se tiveres uma dúvida antes de comprar, responde a este email ou manda mensagem no WhatsApp para o 930 423 456.`,
-      ], { texto: "Comprar o pacote por 100 €", link: pacote(m, "e4") }, email),
+      ], { texto: "Ver o pacote técnico", link: pacote(m, "e4") }, email),
     },
   ];
 }
