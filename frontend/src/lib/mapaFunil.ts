@@ -145,7 +145,7 @@ export function quando(dias: number) {
 }
 
 // Cancela os emails do funil ainda agendados para este endereço (compra feita ou pedido para sair).
-export async function cancelarFunil(email: string) {
+export async function cancelarFunil(email: string, marcas: string[] = [MARCA_ASSUNTO]) {
   const key = process.env.RESEND_API_KEY;
   if (!key || !email) return 0;
   const resend = new Resend(key);
@@ -156,7 +156,7 @@ export async function cancelarFunil(email: string) {
     const r = await resend.emails.list({ limit: 100, ...(after ? { after } : {}) } as never);
     const lista = r.data?.data || [];
     for (const m of lista) {
-      if (m.last_event === "scheduled" && m.subject.endsWith(MARCA_ASSUNTO) && m.to.some((t) => t.toLowerCase() === alvo)) {
+      if (m.last_event === "scheduled" && marcas.some((x) => m.subject.endsWith(x)) && m.to.some((t) => t.toLowerCase() === alvo)) {
         await resend.emails.cancel(m.id).then(() => n++).catch(() => {});
       }
     }

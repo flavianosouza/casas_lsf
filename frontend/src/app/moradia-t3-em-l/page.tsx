@@ -102,11 +102,12 @@ export default function Page() {
       <Promessa
         kicker="Comentaste PATIO? Aqui está a planta"
         titulo="A planta da casa em L, grátis"
-        texto="T3 térrea em L, com o pátio aberto a sul e abrigado do vento norte, num lote de 20 × 34 m. Descarrega a planta com as áreas de cada divisão."
+        texto="T3 térrea em L, com o pátio aberto a sul e abrigado do vento norte, num lote de 20 × 34 m. Recebe a planta por email, com as áreas de cada divisão."
         img="/moradia-t3-em-l/planta.webp" w={1200} h={2133}
         alt="Planta da moradia T3 em L com pátio, com as áreas de cada divisão"
         ficheiro="/moradia-t3-em-l/planta-moradia-t3-em-l-obrasnet.jpg" nomeFicheiro="planta-moradia-t3-em-l-obrasnet.jpg"
-        botao="Descarregar a planta grátis"
+        botao="Receber a planta grátis"
+        captura="/planta/t3-em-l"
         nota="Planta de estudo, sem revisão de arquiteto · moradia isolada"
       />
       <Oferta modelo="moradia-t3-em-l" amostras={[["/pacote-tecnico/moradia-t3-em-l-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/moradia-t3-em-l-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/moradia-t3-em-l-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/moradia-t3-em-l-pormenores.webp", "Pormenores construtivos (A06)"]]} />

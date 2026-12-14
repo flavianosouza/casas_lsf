@@ -108,11 +108,12 @@ export default function Page() {
         <Promessa
           kicker="Comentaste PISCINA? Aqui está a planta"
           titulo="A planta da Casa Serra, grátis"
-          texto="T3 térrea em L, com o pátio e a piscina a sul, num lote de 10 m de frente. Descarrega a planta com as áreas de cada divisão."
+          texto="T3 térrea em L, com o pátio e a piscina a sul, num lote de 10 m de frente. Recebe a planta por email, com as áreas de cada divisão."
           img="/casa-serra/planta.webp" w={1200} h={2133}
           alt="Planta da Casa Serra, moradia T3 em L com pátio, com as áreas de cada divisão"
           ficheiro="/casa-serra/planta-casa-serra-obrasnet.jpg" nomeFicheiro="planta-casa-serra-obrasnet.jpg"
-          botao="Descarregar a planta grátis"
+          botao="Receber a planta grátis"
+          captura="/planta/casa-serra"
           nota="Planta de estudo, sem revisão de arquiteto · lote de 10 × 30 m, em banda"
         />
         <Oferta modelo="casa-serra" amostras={[["/pacote-tecnico/casa-serra-planta.webp", "Planta cotada (A01)"], ["/pacote-tecnico/casa-serra-alcados.webp", "Alçados (A04)"], ["/pacote-tecnico/casa-serra-cortes.webp", "Cortes (A05)"], ["/pacote-tecnico/casa-serra-pormenores.webp", "Pormenores construtivos (A06)"]]} />
@@ -199,7 +200,7 @@ export default function Page() {
         <figure className={s.planta}>
           <Image src="/casa-serra/planta.webp" alt="Planta da Casa Serra, moradia T3 em L com pátio, com as áreas de cada divisão" width={1200} height={2133} sizes="(max-width: 900px) 100vw, 45vw" />
           <figcaption>Planta de estudo · lote de 10 × 30 m, em banda · implantação 127,5 m²</figcaption>
-          <a href="/casa-serra/planta-casa-serra-obrasnet.jpg" download="planta-casa-serra-obrasnet.jpg" className={`${s.btnGhost} ${s.plantaBaixar}`}>Descarregar a planta</a>
+          <a href="/planta/casa-serra" className={`${s.btnGhost} ${s.plantaBaixar}`}>Receber a planta por email</a>
         </figure>
       </section>
 
