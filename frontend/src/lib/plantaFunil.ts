@@ -6,7 +6,7 @@ import { token } from "./mapaFunil";
 // Os 3 emails ficam agendados no Resend; se a pessoa comprar o pacote, o webhook do Stripe cancela-os.
 // Todos os textos e números vêm das páginas dos modelos e da oferta do pacote técnico.
 
-export type ModeloPlanta = "t3-em-l" | "t4-em-u" | "casa-serra" | "casa-do-arco";
+export type ModeloPlanta = "t3-em-l" | "t4-em-u" | "casa-serra" | "casa-do-arco" | "casa-em-c";
 
 type Dados = {
   nome: string; // "a casa em L"
@@ -95,6 +95,25 @@ export const PLANTAS: Record<ModeloPlanta, Dados> = {
     ],
     nota: "Esta casa precisa de um lote onde o alvará ou o PDM deixe fazer dois pisos e dois fogos, e cada câmara tem as suas regras.",
     amostras: [["/pacote-tecnico/casa-do-arco-paineis-rc.webp", "Painéis de parede do rés-do-chão (E03)"], ["/pacote-tecnico/casa-do-arco-laje.webp", "Laje do 1.º andar (E04)"], ["/pacote-tecnico/casa-do-arco-portal.webp", "Viga do portal em arco (E06)"], ["/pacote-tecnico/casa-do-arco-cobertura.webp", "Cobertura de 4 águas (E07)"]],
+  },
+  "casa-em-c": {
+    nome: "a Casa em C",
+    nomeCurto: "Casa em C",
+    pacote: "casa-em-c",
+    pagina: "/casa-em-c",
+    ficheiro: "/casa-em-c/planta-casa-em-c-obrasnet.jpg",
+    titulo: "A planta da Casa em C, grátis no teu email",
+    texto: "Moradia T4 isolada de dois pisos à volta de um pátio, num lote de 15 × 25 m: sala virada a sul, 3,25 m livres de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. Recebes a planta com as áreas de cada divisão.",
+    img: "/casa-em-c/planta.webp", w: 1200, h: 1384,
+    alt: "Planta da Casa em C: piso 0 com entrada, escritório, sala e cozinha, e piso 1 com 3 quartos e terraço, com as áreas de cada divisão",
+    porque: [
+      ["O sol.", "A sala abre a sul, para o jardim, e do outro lado para o pátio. A pala faz sombra no verão e deixa o sol entrar no inverno."],
+      ["O vizinho.", "3,25 m de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. As únicas janelas de lado ficam no pátio, a mais de 7 m do muro."],
+      ["O espaço.", "172 m² de construção com menos de 30% de implantação: sobra jardim à frente, atrás e dos dois lados."],
+      ["O bónus.", "O telhado da frente é um terraço, com saída pelo piso de cima."],
+    ],
+    nota: "Os afastamentos e a área de implantação mudam de câmara para câmara.",
+    amostras: [["/pacote-tecnico/casa-em-c-planta-piso-0.webp", "Planta do piso 0, com cotas (A01)"], ["/pacote-tecnico/casa-em-c-planta-piso-1.webp", "Planta do piso 1 e terraço (A02)"], ["/pacote-tecnico/casa-em-c-alcados.webp", "Alçados norte e sul (A05)"], ["/pacote-tecnico/casa-em-c-cortes.webp", "Cortes A-A e B-B (A07)"]],
   },
 };
 
