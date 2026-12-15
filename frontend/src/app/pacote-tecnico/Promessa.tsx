@@ -1,12 +1,16 @@
 import Image from "next/image";
 import p from "./pacote.module.css";
+import PopupPlanta from "../planta/PopupPlanta";
+import { PLANTAS, ehModeloPlanta } from "@/lib/plantaFunil";
 
 // Topo das páginas de venda: primeiro o que o Reel prometeu, com o botão para descarregar grátis.
 export default function Promessa(props: {
   kicker: string; titulo: string; texto: string; img: string; w: number; h: number; alt: string;
   ficheiro: string; nomeFicheiro: string; botao: string; nota?: string; largo?: boolean;
-  captura?: string; // página de captura (/planta/<modelo>): com isto, a planta pede-se por email em vez de se descarregar aqui
+  captura?: string; // página de captura (/planta/<modelo>): com isto, a planta pede-se por email, num popup aberto nesta página
 }) {
+  const slug = props.captura ? props.captura.split("/").pop() || "" : "";
+  const d = ehModeloPlanta(slug) ? PLANTAS[slug] : null;
   return (
     <section id="planta" className={`${p.promessa} ${props.largo ? p.promessaLarga : ""}`}>
       <div className={p.promessaTxt}>
@@ -24,6 +28,7 @@ export default function Promessa(props: {
           <Image src={props.img} alt={props.alt} width={props.w} height={props.h} priority sizes={props.largo ? "(max-width: 1180px) 100vw, 1180px" : "(max-width: 900px) 100vw, 46vw"} />
         </a>
       </figure>
+      {d && <PopupPlanta modelo={slug} nome={d.nome} titulo={d.titulo} />}
     </section>
   );
 }

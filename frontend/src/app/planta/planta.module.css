@@ -49,3 +49,14 @@
 .feitoTopo .feito { max-width: 640px; }
 .ofertaTitulo { max-width: 1180px; margin: 0 auto; padding: 2rem 1.2rem 0; color: #9fb0c0; font-size: .95rem; }
 @media (max-width: 900px) { .feitoTopo { padding-top: 84px; } }
+
+/* Popup de captura dentro da página de venda (15/12/2026) */
+.popupFundo { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(4, 9, 16, .78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); overscroll-behavior: contain; }
+.popup { position: relative; width: 100%; max-width: 480px; max-height: calc(100dvh - 28px); overflow-y: auto; padding: 1.5rem 1.3rem 1.3rem; border-radius: 20px; background: #101a26; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); color: #c3cdd8; }
+.popupFechar { position: absolute; top: 8px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: #c3cdd8; font-size: 1.9rem; line-height: 1; cursor: pointer; }
+.popupFechar:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.popupTit { margin: .8rem 0 1rem; padding-right: 30px; font-size: 1.35rem; line-height: 1.2; font-weight: 900; color: #fff; }
+.popupForm { max-width: none; padding: 0; background: none; border: 0; }
+.popupTxt { margin: 0; font-size: 1rem; line-height: 1.5; color: #c3cdd8; }
+.popupSec { width: 100%; padding: .95rem 1.2rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .28); background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.popupSec:hover { background: rgba(255, 255, 255, .08); }
