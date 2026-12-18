@@ -36,4 +36,12 @@ export const PAGINA: Record<Concelho, {
     alt: "Planta de ordenamento do PDM de Vila Franca de Xira com as zonas de todo o concelho",
     capa: "/lotes-vila-franca-de-xira/p1.webp",
   },
+  palmela: {
+    nome: "Palmela",
+    titulo: "O mapa das zonas do PDM de Palmela, grátis no teu email",
+    texto: "O plano mudou em agosto e a carta oficial na internet ainda mostra o de 1997. Desenhei as 146 zonas onde o plano novo admite mesmo uma casa: vê-as antes de dares sinal.",
+    img: "/lotes-palmela/mapa.webp", w: 2000, h: 1308,
+    alt: "Planta de ordenamento do PDM de Palmela com as zonas onde o plano admite casa",
+    capa: "/lotes-palmela/p1.webp",
+  },
 };
