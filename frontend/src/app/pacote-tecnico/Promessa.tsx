@@ -18,7 +18,9 @@ export default function Promessa(props: {
         <h1>{props.titulo}</h1>
         <p>{props.texto}</p>
         <a className={p.btnBaixar} {...(props.captura ? { href: props.captura } : { href: props.ficheiro, download: props.nomeFicheiro })}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+          {props.captura
+            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7" /></svg>
+            : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>}
           {props.botao}
         </a>
         {props.nota && <small className={p.notaPromessa}>{props.nota}</small>}
