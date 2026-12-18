@@ -51,13 +51,14 @@ export default function LotesSesimbra() {
     <main className={s.page}>
       {/* TOPO: primeiro o que o Reel prometeu (o mapa, grátis); o guia pago vem logo a seguir */}
       <Promessa
-        kicker="Comentaste MAPA? Aqui está o mapa"
+        kicker="Grátis · o mapa no teu email"
         titulo="O mapa dos lotes de Sesimbra, grátis"
-        texto="Os 473 lotes da Ribeira do Marchante, quarteirão a quarteirão, com o lado da rua e o sol de cada lote. Descarrega e vê onde fica o teu."
+        texto="Os 473 lotes da Ribeira do Marchante, quarteirão a quarteirão, com o lado da rua e o sol de cada lote. Recebe-o no teu email e vê onde fica o teu."
         img="/lotes-sesimbra/mapa.webp" w={2400} h={1214}
         alt="Mapa dos 473 lotes da Ribeira do Marchante, em Sesimbra, com a orientação solar de cada lote"
         ficheiro="/lotes-sesimbra/mapa-lotes-sesimbra-obrasnet.jpg" nomeFicheiro="mapa-lotes-sesimbra-obrasnet.jpg"
-        botao="Descarregar o mapa grátis"
+        botao="Receber o mapa grátis"
+        captura="/mapa/sesimbra"
         nota="Mapa de estudo feito pela OBRASNET a partir de documentos públicos da câmara"
         largo
       />

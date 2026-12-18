@@ -58,13 +58,14 @@ export default function LotesSintra() {
     <main className={s.page}>
       {/* TOPO: primeiro o que o Reel prometeu (o mapa, gratis); o guia pago vem logo a seguir */}
       <Promessa
-        kicker="Comentaste MAPA? Aqui está o mapa"
+        kicker="Grátis · o mapa no teu email"
         titulo="O mapa das zonas do PDM de Sintra, grátis"
-        texto="Todo o concelho numa só imagem, com a cor de cada terreno: às riscas é solo urbano, de cor lisa é solo rústico. Descarrega e procura a tua zona."
+        texto="Todo o concelho numa só imagem, com a cor de cada terreno: às riscas é solo urbano, de cor lisa é solo rústico. Recebe-o no teu email e procura a tua zona."
         img="/lotes-sintra/mapa.webp" w={2400} h={2120}
         alt="Planta de ordenamento do PDM de Sintra com as zonas de todo o concelho"
         ficheiro="/lotes-sintra/mapa-zonas-pdm-sintra-obrasnet.jpg" nomeFicheiro="mapa-zonas-pdm-sintra-obrasnet.jpg"
-        botao="Descarregar o mapa grátis"
+        botao="Receber o mapa grátis"
+        captura="/mapa/sintra"
         nota="Planta oficial do PDM (DGT/SNIT), com as 9 folhas juntas pela OBRASNET"
       />
       <section className={s.hero} style={{ paddingTop: "2rem" }}>

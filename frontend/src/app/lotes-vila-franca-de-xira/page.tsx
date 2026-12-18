@@ -59,13 +59,14 @@ export default function LotesVFX() {
     <main className={s.page}>
       {/* TOPO: primeiro o que o Reel prometeu (o mapa, gratis); o guia pago vem logo a seguir */}
       <Promessa
-        kicker="Comentaste MAPA? Aqui está o mapa"
+        kicker="Grátis · o mapa no teu email"
         titulo="O mapa das zonas do PDM de Vila Franca de Xira, grátis"
-        texto="Todo o concelho numa só imagem, com a cor de cada terreno. Descarrega e procura a tua zona."
+        texto="Todo o concelho numa só imagem, com a cor de cada terreno. Recebe-o no teu email e procura a tua zona."
         img="/lotes-vila-franca-de-xira/mapa.webp" w={2000} h={2201}
         alt="Planta de ordenamento do PDM de Vila Franca de Xira com as zonas de todo o concelho"
         ficheiro="/lotes-vila-franca-de-xira/mapa-zonas-pdm-vila-franca-de-xira-obrasnet.jpg" nomeFicheiro="mapa-zonas-pdm-vila-franca-de-xira-obrasnet.jpg"
-        botao="Descarregar o mapa grátis"
+        botao="Receber o mapa grátis"
+        captura="/mapa/vila-franca-de-xira"
         nota="Planta oficial do PDM (site da Câmara Municipal de Vila Franca de Xira), com as 2 folhas juntas pela OBRASNET"
       />
       <section className={s.hero} style={{ paddingTop: "2rem" }}>

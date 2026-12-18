@@ -59,13 +59,14 @@ export default function LotesCascais() {
     <main className={s.page}>
       {/* TOPO: primeiro o que o Reel prometeu (o mapa, gratis); o guia pago vem logo a seguir */}
       <Promessa
-        kicker="Comentaste MAPA? Aqui está o mapa"
+        kicker="Grátis · o mapa no teu email"
         titulo="O mapa das zonas do PDM de Cascais, grátis"
-        texto="Todo o concelho numa só imagem, com a cor de cada terreno e a chave para a leres. Descarrega e procura a tua zona."
+        texto="Todo o concelho numa só imagem, com a cor de cada terreno e a chave para a leres. Recebe-o no teu email e procura a tua zona."
         img="/lotes-cascais/mapa.webp" w={2000} h={1384}
         alt="Planta de ordenamento do PDM de Cascais com as zonas de todo o concelho"
         ficheiro="/lotes-cascais/mapa-zonas-pdm-cascais-obrasnet.jpg" nomeFicheiro="mapa-zonas-pdm-cascais-obrasnet.jpg"
-        botao="Descarregar o mapa grátis"
+        botao="Receber o mapa grátis"
+        captura="/mapa/cascais"
         nota="Planta oficial do PDM de Cascais (Qualificação do Solo, 2024, DGT/SNIT), colocada no mapa pela OBRASNET"
       />
       <section className={s.hero} style={{ paddingTop: "2rem" }}>
