@@ -5,7 +5,7 @@ import { Resend } from "resend";
 // e mais 3 emails (dia 1, 3 e 5) que levam ao guia de 19,99 €.
 // Os 3 emails ficam agendados no Resend; se a pessoa comprar o guia, o webhook do Stripe cancela-os.
 
-export type Concelho = "cascais" | "sintra" | "sesimbra" | "vila-franca-de-xira";
+export type Concelho = "cascais" | "sintra" | "sesimbra" | "vila-franca-de-xira" | "palmela";
 
 type Dados = {
   nome: string;
@@ -53,6 +53,15 @@ export const CONCELHOS: Record<Concelho, Dados> = {
     facto: "Desde novembro de 2024, nas zonas de cheia de perigo médio, alto ou muito alto de Vila Franca de Xira, já não se constrói de novo. Há terrenos à venda nessas zonas, e o anúncio não o diz.",
     perguntas: ["Está numa zona de cheia?", "O «urbanizável» depende de um plano?", "Há obras da AUGI por pagar?"],
     traz: ["o mapa das zonas do PDM e o das zonas de cheia", "o que podes construir em cada cor", "as 8 armadilhas", "as perguntas antes do sinal", "os documentos oficiais"],
+  },
+  palmela: {
+    nome: "Palmela",
+    mapaTitulo: "o mapa das zonas do PDM de Palmela",
+    ficheiro: "/lotes-palmela/mapa-zonas-pdm-palmela-obrasnet.jpg",
+    dica: "antes de olhares para o preço, vê em que zona cai o terreno. Em Palmela só há quatro zonas onde o plano admite uma casa; em todas as outras, não há casa nenhuma.",
+    facto: "O PDM de Palmela mudou a 11 de agosto de 2026, mas a carta oficial que toda a gente consulta na internet ainda serve o plano de 1997. Ainda mostra terrenos como «urbanizável», uma classe que já não existe. Quem compara o anúncio com essa carta está a comparar com um plano revogado.",
+    perguntas: ["Em que zona cai o terreno no plano novo?", "A rua tem água pública?", "Quantos metros de frente tem para a rua?"],
+    traz: ["o mapa das 146 zonas onde o plano admite casa", "a área mínima e a construção permitida em cada uma", "a conta da frente de rua, que é o que decide o tamanho da casa", "as regras do destaque, que travam quem quer dividir", "as perguntas antes do sinal e o modelo do pedido de informação prévia", "os documentos oficiais, com os artigos que contam marcados a amarelo"],
   },
 };
 
@@ -145,7 +154,7 @@ export function quando(dias: number) {
 }
 
 // Cancela os emails do funil ainda agendados para este endereço (compra feita ou pedido para sair).
-export async function cancelarFunil(email: string) {
+export async function cancelarFunil(email: string, marcas: string[] = [MARCA_ASSUNTO]) {
   const key = process.env.RESEND_API_KEY;
   if (!key || !email) return 0;
   const resend = new Resend(key);
@@ -156,7 +165,7 @@ export async function cancelarFunil(email: string) {
     const r = await resend.emails.list({ limit: 100, ...(after ? { after } : {}) } as never);
     const lista = r.data?.data || [];
     for (const m of lista) {
-      if (m.last_event === "scheduled" && m.subject.endsWith(MARCA_ASSUNTO) && m.to.some((t) => t.toLowerCase() === alvo)) {
+      if (m.last_event === "scheduled" && marcas.some((x) => m.subject.endsWith(x)) && m.to.some((t) => t.toLowerCase() === alvo)) {
         await resend.emails.cancel(m.id).then(() => n++).catch(() => {});
       }
     }

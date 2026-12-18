@@ -107,11 +107,12 @@ export default function Page() {
         <Promessa
           kicker="Casa em C · T4 isolada · lote de 15 × 25 m"
           titulo="A planta da Casa em C, grátis"
-          texto="Moradia T4 isolada de dois pisos à volta de um pátio: sala virada a sul, 3,25 m livres de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. Descarrega a planta com as áreas de cada divisão."
+          texto="Moradia T4 isolada de dois pisos à volta de um pátio: sala virada a sul, 3,25 m livres de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. Recebe a planta por email, com as áreas de cada divisão."
           img="/casa-em-c/planta.webp" w={1200} h={1384}
           alt="Planta da Casa em C: piso 0 com entrada, escritório, sala e cozinha, e piso 1 com 3 quartos e terraço, com as áreas de cada divisão"
           ficheiro="/casa-em-c/planta-casa-em-c-obrasnet.jpg" nomeFicheiro="planta-casa-em-c-obrasnet.jpg"
-          botao="Descarregar a planta grátis"
+          botao="Receber a planta grátis"
+          captura="/planta/casa-em-c"
           nota="Planta de estudo, sem revisão de arquiteto · os afastamentos e a área de implantação mudam de câmara para câmara"
         />
 
@@ -257,7 +258,7 @@ export default function Page() {
         <figure className={s.planta}>
           <Image src="/casa-em-c/planta.webp" alt="Planta da Casa em C: piso 0 e piso 1" width={1200} height={1384} sizes="(max-width: 900px) 100vw, 45vw" />
           <figcaption>Planta de estudo · lote de 15 × 25 m · implantação 111,5 m² (29,7%)</figcaption>
-          <a href="/casa-em-c/planta-casa-em-c-obrasnet.jpg" download="planta-casa-em-c-obrasnet.jpg" className={`${s.btnGhost} ${s.plantaBaixar}`}>Descarregar a planta</a>
+          <a href="/planta/casa-em-c" className={`${s.btnGhost} ${s.plantaBaixar}`}>Receber a planta por email</a>
         </figure>
       </section>
 

@@ -6,9 +6,10 @@ import ComprarCascais from "../../lotes-cascais/Comprar";
 import ComprarSintra from "../../lotes-sintra/Comprar";
 import ComprarSesimbra from "../../lotes-sesimbra/Comprar";
 import ComprarVfx from "../../lotes-vila-franca-de-xira/Comprar";
+import ComprarPalmela from "../../lotes-palmela/Comprar";
 import m from "../mapa.module.css";
 
-const COMPRAR = { cascais: ComprarCascais, sintra: ComprarSintra, sesimbra: ComprarSesimbra, "vila-franca-de-xira": ComprarVfx };
+const COMPRAR = { cascais: ComprarCascais, sintra: ComprarSintra, sesimbra: ComprarSesimbra, "vila-franca-de-xira": ComprarVfx, palmela: ComprarPalmela };
 
 export default function Captura({ concelho, nome, capa, perguntas }: { concelho: Concelho; nome: string; capa: string; perguntas: string[] }) {
   const [f, setF] = useState({ nome: "", email: "", whatsapp: "", site: "" });

@@ -105,11 +105,12 @@ export default function Page() {
         <Promessa
           kicker="Casa do Arco · T2 + T3 num só lote"
           titulo="A planta da Casa do Arco, grátis"
-          texto="Duas casas num lote de 370 m²: um T2 com jardim no rés-do-chão e um T3 no 1.º andar, com entrada e escada próprias. Descarrega a planta com as áreas de cada divisão."
+          texto="Duas casas num lote de 370 m²: um T2 com jardim no rés-do-chão e um T3 no 1.º andar, com entrada e escada próprias. Recebe a planta por email, com as áreas de cada divisão."
           img="/casa-do-arco/planta.webp" w={1200} h={2437}
           alt="Planta da Casa do Arco: T2 no rés-do-chão e T3 no 1.º andar, com as áreas de cada divisão"
           ficheiro="/casa-do-arco/planta-casa-do-arco-obrasnet.jpg" nomeFicheiro="planta-casa-do-arco-obrasnet.jpg"
-          botao="Descarregar a planta grátis"
+          botao="Receber a planta grátis"
+          captura="/planta/casa-do-arco"
           nota="Planta de estudo, sem revisão de arquiteto · lote 15 da Rua de Olhão, Casal de Cambra (Sintra)"
         />
 
@@ -256,7 +257,7 @@ export default function Page() {
         <figure className={s.planta}>
           <Image src="/casa-do-arco/planta.webp" alt="Planta da Casa do Arco: T2 no rés-do-chão e T3 no 1.º andar" width={1200} height={2437} sizes="(max-width: 900px) 100vw, 45vw" />
           <figcaption>Planta de estudo · lote 15 da Rua de Olhão · implantação 118,1 m²</figcaption>
-          <a href="/casa-do-arco/planta-casa-do-arco-obrasnet.jpg" download="planta-casa-do-arco-obrasnet.jpg" className={`${s.btnGhost} ${s.plantaBaixar}`}>Descarregar a planta</a>
+          <a href="/planta/casa-do-arco" className={`${s.btnGhost} ${s.plantaBaixar}`}>Receber a planta por email</a>
         </figure>
       </section>
 
