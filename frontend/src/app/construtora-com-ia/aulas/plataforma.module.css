@@ -70,3 +70,4 @@
 .heroLinguas { margin-top: 1rem; }
 .leitor audio { color-scheme: dark; }
 .videoNota { margin: .7rem 0 0; color: #a3a9b3; font-size: .9rem; }
+.videoLinguas { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .9rem; }

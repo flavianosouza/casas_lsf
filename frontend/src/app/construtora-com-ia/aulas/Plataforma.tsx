@@ -16,13 +16,13 @@ const UI = {
     continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
   },
   br: {
-    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma", videoNota: "O vídeo está em português de Portugal. O áudio e o texto abaixo estão em português do Brasil.",
+    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma", videoNota: "A voz está em português do Brasil. As legendas e as telas do vídeo estão em português de Portugal.",
     vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Baixar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
     resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
     continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
   },
   en: {
-    todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language", videoNota: "The video is in European Portuguese. The audio and the text below are in English.",
+    todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language", videoNota: "The voice is in English. The captions and screens in the video are in Portuguese.",
     vista: "✓ Watched", marcar: "Mark as watched", proxima: "Next", kit: "Download the kit", ola: "Hi", modulos: "modules", aulas: "lessons",
     resumo: "kit with 12 master prompts. The system of a real construction company, step by step.", de: "of", vistas: "lessons watched",
     continuar: "Continue", comecar: "Start", kitBtn: "⬇ Prompt kit", kit6: "⬇ Module 6 kit", aSeguir: "Up next", completo: "🔒 Complete version", jaVista: "watched", duvidas: "Questions?",
@@ -95,11 +95,12 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
         </div>
         {atual.video && (
           <div className={s.video}>
-            <video key={atual.id} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" />
+            <video key={`${atual.id}-${lingua}`} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" />
+            <div className={s.videoLinguas}><span className={s.leitorEtq}>{t.lingua}</span>{pilulas}</div>
             {t.videoNota && <p className={s.videoNota}>{t.videoNota}</p>}
           </div>
         )}
-        <div className={s.leitor} style={atual.video ? { marginTop: 0 } : undefined}>
+        {!atual.video && <div className={s.leitor}>
           <Professor aFalar={aFalar} />
           <div className={s.leitorTxt}>
             <span className={s.leitorEtq}>{t.audio}</span>
@@ -107,7 +108,7 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
             <audio key={`${atual.id}-${lingua}`} src={`/api/cia/audio?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} controls preload="metadata"
               onPlay={() => setAFalar(true)} onPause={() => setAFalar(false)} onEnded={() => setAFalar(false)} />
           </div>
-        </div>
+        </div>}
         <article className={s.corpo} dangerouslySetInnerHTML={{ __html: atual.corpo }} />
         <div className={s.acoes}>
           <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? t.vista : t.marcar}</button>

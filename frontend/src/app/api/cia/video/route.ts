@@ -16,7 +16,11 @@ export async function GET(req: NextRequest) {
   if (!base) return NextResponse.json({ error: "Indisponível" }, { status: 503 });
   const h: Record<string, string> = {};
   const r = req.headers.get("range"); if (r) h.range = r;
-  const up = await fetch(base + "aulas/" + aula.video, { headers: h, cache: "no-store" });
+  // Vídeo com a voz da língua pedida (aulas/<pt|br|en>/); se não existir, serve o vídeo original.
+  const l = q.get("l") || "";
+  const lin = l === "pt" || l === "br" || l === "en" ? l : "";
+  let up = lin ? await fetch(base + "aulas/" + lin + "/" + aula.video, { headers: h, cache: "no-store" }) : null;
+  if (!up || up.status === 404) up = await fetch(base + "aulas/" + aula.video, { headers: h, cache: "no-store" });
   const out = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600" });
   for (const k of ["content-length", "content-range"]) { const v = up.headers.get(k); if (v) out.set(k, v); }
   return new NextResponse(up.body, { status: up.status, headers: out });
