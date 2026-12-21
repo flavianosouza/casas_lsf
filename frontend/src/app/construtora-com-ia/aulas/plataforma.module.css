@@ -50,3 +50,20 @@
 .cadeado { font-size: .78rem; font-weight: 800; color: #ffb26b; background: rgba(240,125,23,.15); border: 1px solid rgba(240,125,23,.4); padding: .15rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; }
 .video { max-width: 1100px; margin: -2rem auto 1.5rem; padding: 0 4vw; position: relative; z-index: 2; }
 .video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.6); display: block; }
+
+/* Leitor de áudio com o professor (substitui o vídeo do avatar) */
+.leitor { max-width: 860px; margin: -2rem 4vw 1.6rem; position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.6rem; padding: 1.3rem 1.5rem; border-radius: 16px; background: #14161b; border: 1px solid #2a2e36; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.prof { width: 132px; height: 132px; flex: 0 0 auto; border-radius: 50%; box-shadow: 0 0 0 3px #f07d17; }
+.olhos { transform-box: fill-box; transform-origin: center; animation: piscar 4.4s infinite; }
+.boca { transform-box: fill-box; transform-origin: center; }
+.aFalar .boca { animation: falar .26s ease-in-out infinite alternate; }
+.aFalar { box-shadow: 0 0 0 3px #f07d17, 0 0 0 9px rgba(240,125,23,.22); }
+@keyframes piscar { 0%, 91%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.08); } }
+@keyframes falar { from { transform: scaleY(.5); } to { transform: scaleY(2.2); } }
+.leitorTxt { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: .7rem; }
+.leitorEtq { color: #f07d17; font-weight: 800; letter-spacing: .08em; font-size: .78rem; text-transform: uppercase; }
+.linguas { display: flex; flex-wrap: wrap; gap: .45rem; }
+.lingua, .linguaOn { font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; min-height: 44px; padding: 0 1rem; border-radius: 22px; border: 1px solid #3a3f48; background: transparent; color: #c3c8d0; }
+.linguaOn { background: #f4f5f7; border-color: #f4f5f7; color: #111; }
+.leitor audio { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .olhos, .aFalar .boca { animation: none; } }

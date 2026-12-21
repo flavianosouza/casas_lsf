@@ -7,15 +7,40 @@ type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[]; bloqu
 
 // Área de alunos com aspeto de plataforma de streaming: capa grande, filas de aulas por módulo,
 // "continuar a ver" e aulas vistas guardadas neste navegador.
-export default function Plataforma({ modulos, kit, kitCompleto, nome, sid }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string; sid: string }) {
+type Lingua = "pt" | "br" | "en";
+const LINGUAS: { id: Lingua; nome: string }[] = [{ id: "pt", nome: "Português (PT)" }, { id: "br", nome: "Português (BR)" }, { id: "en", nome: "English" }];
+
+// O professor: um boneco desenhado que pisca os olhos e mexe a boca enquanto o áudio toca.
+function Professor({ aFalar }: { aFalar: boolean }) {
+  return (
+    <svg className={`${s.prof} ${aFalar ? s.aFalar : ""}`} viewBox="0 0 120 120" role="img" aria-label="Professor">
+      <circle cx="60" cy="60" r="58" fill="#1b1e25" />
+      <path d="M18 120c2-24 20-34 42-34s40 10 42 34z" fill="#f07d17" />
+      <path d="M48 88l12 12 12-12-4-8H52z" fill="#f4f5f7" />
+      <rect x="52" y="70" width="16" height="16" rx="6" fill="#e2a678" />
+      <ellipse cx="60" cy="50" rx="24" ry="27" fill="#f0b98a" />
+      <path d="M36 46c-2-20 10-30 24-30s27 9 24 30c-4-9-9-13-24-13s-20 4-24 13z" fill="#2b2118" />
+      <g className={s.olhos}><ellipse cx="50" cy="51" rx="2.6" ry="3.2" fill="#1b1e25" /><ellipse cx="70" cy="51" rx="2.6" ry="3.2" fill="#1b1e25" /></g>
+      <g fill="none" stroke="#1b1e25" strokeWidth="2"><rect x="42" y="44" width="15" height="13" rx="5" /><rect x="63" y="44" width="15" height="13" rx="5" /><path d="M57 50h6" /></g>
+      <ellipse className={s.boca} cx="60" cy="66" rx="6" ry="2.4" fill="#7a3b2e" />
+    </svg>
+  );
+}
+
+export default function Plataforma({ modulos, kit, kitCompleto, nome, sid, linguaInicial }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string; sid: string; linguaInicial: Lingua }) {
   const lista = useMemo(() => modulos.filter((m) => !m.bloqueado).flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
   const [vistas, setVistas] = useState<string[]>([]);
   const [aberta, setAberta] = useState<string | null>(null);
   const [ultima, setUltima] = useState<string | null>(null);
+  const [lingua, setLingua] = useState<Lingua>(linguaInicial);
+  const [aFalar, setAFalar] = useState(false);
+  const mudarLingua = (l: Lingua) => { setLingua(l); setAFalar(false); try { localStorage.setItem("cia_lingua", l); } catch {} };
   useEffect(() => {
     try {
       setVistas(JSON.parse(localStorage.getItem("cia_vistas") || "[]"));
       setUltima(localStorage.getItem("cia_ultima"));
+      const l = localStorage.getItem("cia_lingua");
+      if (l === "pt" || l === "br" || l === "en") setLingua(l);
     } catch {}
   }, []);
   // A área de membros liga a uma aula concreta com #a=<id>.
@@ -39,9 +64,19 @@ export default function Plataforma({ modulos, kit, kitCompleto, nome, sid }: { m
           <span className={s.etq}>Módulo {atual.mi} · Aula {atual.ai + 1} · {atual.min} min</span>
           <h1>{atual.titulo}</h1>
         </div>
-        {atual.video && (
-          <div className={s.video}><video key={atual.id} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" /></div>
-        )}
+        <div className={s.leitor}>
+          <Professor aFalar={aFalar} />
+          <div className={s.leitorTxt}>
+            <span className={s.leitorEtq}>Aula em áudio · voz do professor</span>
+            <div className={s.linguas} role="group" aria-label="Língua do áudio">
+              {LINGUAS.map((l) => (
+                <button key={l.id} type="button" className={l.id === lingua ? s.linguaOn : s.lingua} aria-pressed={l.id === lingua} onClick={() => mudarLingua(l.id)}>{l.nome}</button>
+              ))}
+            </div>
+            <audio key={`${atual.id}-${lingua}`} src={`/api/cia/audio?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} controls preload="metadata"
+              onPlay={() => setAFalar(true)} onPause={() => setAFalar(false)} onEnded={() => setAFalar(false)} />
+          </div>
+        </div>
         <article className={s.corpo} dangerouslySetInnerHTML={{ __html: atual.corpo }} />
         <div className={s.acoes}>
           <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? "✓ Vista" : "Marcar como vista"}</button>
