@@ -19,6 +19,14 @@ export async function kitZip(completo = false): Promise<Buffer | null> {
   return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
 }
 
+// Kit de prompts traduzido (br ou en), guardado ao lado do kit original no servidor privado.
+export async function kitZipLingua(l: "br" | "en"): Promise<Buffer | null> {
+  const base = (process.env.CIA_KIT_URL || "").replace(/[^/]+$/, "");
+  if (!base) return null;
+  const r = await fetch(`${base}kit_cia_${l}.zip`, { cache: "no-store" });
+  return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+}
+
 async function pi(id: string, body?: string) {
   const r = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(id)}`, {
     method: body ? "POST" : "GET",

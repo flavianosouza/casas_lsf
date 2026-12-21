@@ -106,7 +106,7 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
         <div className={s.acoes}>
           <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? t.vista : t.marcar}</button>
           {prox && <button className={s.btn} onClick={() => { if (!vista) guarda([...vistas, atual.id]); abrir(prox.id); }}>{t.proxima}: {prox.titulo} →</button>}
-          <a className={s.btnSec} href={kit}>{t.kit}</a>
+          <a className={s.btnSec} href={`${kit}&l=${lingua}`}>{t.kit}</a>
         </div>
       </main>
     );
@@ -123,7 +123,7 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
           <small>{feitas} {t.de} {lista.length} {t.vistas}</small>
           <div className={s.heroBtns}>
             <button className={s.btnPlay} onClick={() => abrir(seguinte.id)}>▶ {feitas ? t.continuar : t.comecar}</button>
-            <a className={s.btnSec} href={kit}>{t.kitBtn}</a>
+            <a className={s.btnSec} href={`${kit}&l=${lingua}`}>{t.kitBtn}</a>
             {kitCompleto && <a className={s.btnSec} href={kitCompleto}>{t.kit6}</a>}
           </div>
           <span className={s.proxima}>{t.aSeguir}: {seguinte.titulo}</span>
