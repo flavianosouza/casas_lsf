@@ -10,19 +10,19 @@ const LINGUAS: { id: Lingua; nome: string }[] = [{ id: "pt", nome: "Português (
 // Textos da própria plataforma em cada língua (os das aulas vêm do servidor).
 const UI = {
   pt: {
-    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Língua",
+    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Língua", videoNota: "",
     vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Descarregar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
     resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
     continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
   },
   br: {
-    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma",
+    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma", videoNota: "O vídeo está em português de Portugal. O áudio e o texto abaixo estão em português do Brasil.",
     vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Baixar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
     resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
     continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
   },
   en: {
-    todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language",
+    todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language", videoNota: "The video is in European Portuguese. The audio and the text below are in English.",
     vista: "✓ Watched", marcar: "Mark as watched", proxima: "Next", kit: "Download the kit", ola: "Hi", modulos: "modules", aulas: "lessons",
     resumo: "kit with 12 master prompts. The system of a real construction company, step by step.", de: "of", vistas: "lessons watched",
     continuar: "Continue", comecar: "Start", kitBtn: "⬇ Prompt kit", kit6: "⬇ Module 6 kit", aSeguir: "Up next", completo: "🔒 Complete version", jaVista: "watched", duvidas: "Questions?",
@@ -93,7 +93,13 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
           <span className={s.etq}>{t.modulo} {atual.mi} · {t.aula} {atual.ai + 1} · {atual.min} min</span>
           <h1>{atual.titulo}</h1>
         </div>
-        <div className={s.leitor}>
+        {atual.video && (
+          <div className={s.video}>
+            <video key={atual.id} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" />
+            {t.videoNota && <p className={s.videoNota}>{t.videoNota}</p>}
+          </div>
+        )}
+        <div className={s.leitor} style={atual.video ? { marginTop: 0 } : undefined}>
           <Professor aFalar={aFalar} />
           <div className={s.leitorTxt}>
             <span className={s.leitorEtq}>{t.audio}</span>

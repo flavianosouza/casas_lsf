@@ -69,3 +69,4 @@
 @media (prefers-reduced-motion: reduce) { .olhos, .aFalar .boca { animation: none; } }
 .heroLinguas { margin-top: 1rem; }
 .leitor audio { color-scheme: dark; }
+.videoNota { margin: .7rem 0 0; color: #a3a9b3; font-size: .9rem; }
