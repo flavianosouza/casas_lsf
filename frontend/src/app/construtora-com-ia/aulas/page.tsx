@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
 import s from "../cia.module.css";
-import { MODULOS } from "../_conteudo/aulas";
+import type { Modulo } from "../_conteudo/aulas";
+import { modulosEm } from "../_conteudo/traducoes";
 import Plataforma from "./Plataforma";
 import { alunoPago, boasVindasEnviadas, marcarBoasVindas } from "@/app/api/cia/sessao";
 
@@ -41,7 +42,9 @@ export default async function Aulas({ searchParams }: { searchParams: Promise<{ 
     catch (e) { console.error("cia email", (e as Error).name); }
   }
   const completo = al.metadata?.plano === "completo";
-  const mods = MODULOS.map((m) => (m.completo && !completo ? { ...m, bloqueado: true, aulas: m.aulas.map((a) => ({ ...a, corpo: "" })) } : m));
+  // O módulo 6 só leva o texto das aulas a quem tem o plano Completo, em qualquer língua.
+  const corta = (ms: Modulo[]) => ms.map((m) => (m.completo && !completo ? { ...m, bloqueado: true, aulas: m.aulas.map((a) => ({ ...a, corpo: "" })) } : m));
+  const textos = { pt: corta(modulosEm("pt")), br: corta(modulosEm("br")), en: corta(modulosEm("en")) };
   const q = encodeURIComponent(sid);
-  return <Plataforma modulos={mods} kit={`/api/cia/kit?s=${q}`} kitCompleto={completo ? `/api/cia/kit?s=${q}&tipo=completo` : ""} nome={(al.customer_details?.name || "").split(" ")[0]} sid={sid} linguaInicial={al.metadata?.mercado === "br" ? "br" : "pt"} />;
+  return <Plataforma textos={textos} kit={`/api/cia/kit?s=${q}`} kitCompleto={completo ? `/api/cia/kit?s=${q}&tipo=completo` : ""} nome={(al.customer_details?.name || "").split(" ")[0]} sid={sid} linguaInicial={al.metadata?.mercado === "br" ? "br" : "pt"} />;
 }

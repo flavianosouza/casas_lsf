@@ -67,3 +67,5 @@
 .linguaOn { background: #f4f5f7; border-color: #f4f5f7; color: #111; }
 .leitor audio { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .olhos, .aFalar .boca { animation: none; } }
+.heroLinguas { margin-top: 1rem; }
+.leitor audio { color-scheme: dark; }

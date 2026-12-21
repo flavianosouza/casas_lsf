@@ -4,11 +4,30 @@ import s from "./plataforma.module.css";
 
 type Aula = { id: string; titulo: string; min: number; corpo: string; video?: string };
 type Modulo = { id: string; titulo: string; resumo: string; aulas: Aula[]; bloqueado?: boolean };
-
-// Área de alunos com aspeto de plataforma de streaming: capa grande, filas de aulas por módulo,
-// "continuar a ver" e aulas vistas guardadas neste navegador.
 type Lingua = "pt" | "br" | "en";
 const LINGUAS: { id: Lingua; nome: string }[] = [{ id: "pt", nome: "Português (PT)" }, { id: "br", nome: "Português (BR)" }, { id: "en", nome: "English" }];
+
+// Textos da própria plataforma em cada língua (os das aulas vêm do servidor).
+const UI = {
+  pt: {
+    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Língua",
+    vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Descarregar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
+    resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
+    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
+  },
+  br: {
+    todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma",
+    vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Baixar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
+    resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
+    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
+  },
+  en: {
+    todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language",
+    vista: "✓ Watched", marcar: "Mark as watched", proxima: "Next", kit: "Download the kit", ola: "Hi", modulos: "modules", aulas: "lessons",
+    resumo: "kit with 12 master prompts. The system of a real construction company, step by step.", de: "of", vistas: "lessons watched",
+    continuar: "Continue", comecar: "Start", kitBtn: "⬇ Prompt kit", kit6: "⬇ Module 6 kit", aSeguir: "Up next", completo: "🔒 Complete version", jaVista: "watched", duvidas: "Questions?",
+  },
+};
 
 // O professor: um boneco desenhado que pisca os olhos e mexe a boca enquanto o áudio toca.
 function Professor({ aFalar }: { aFalar: boolean }) {
@@ -27,13 +46,17 @@ function Professor({ aFalar }: { aFalar: boolean }) {
   );
 }
 
-export default function Plataforma({ modulos, kit, kitCompleto, nome, sid, linguaInicial }: { modulos: Modulo[]; kit: string; kitCompleto: string; nome: string; sid: string; linguaInicial: Lingua }) {
-  const lista = useMemo(() => modulos.filter((m) => !m.bloqueado).flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
+// Área de alunos com aspeto de plataforma de streaming: capa grande, filas de aulas por módulo,
+// "continuar a ver" e aulas vistas guardadas neste navegador. Cada aula é áudio (PT, BR ou EN) + texto na mesma língua.
+export default function Plataforma({ textos, kit, kitCompleto, nome, sid, linguaInicial }: { textos: Record<Lingua, Modulo[]>; kit: string; kitCompleto: string; nome: string; sid: string; linguaInicial: Lingua }) {
   const [vistas, setVistas] = useState<string[]>([]);
   const [aberta, setAberta] = useState<string | null>(null);
   const [ultima, setUltima] = useState<string | null>(null);
   const [lingua, setLingua] = useState<Lingua>(linguaInicial);
   const [aFalar, setAFalar] = useState(false);
+  const modulos = textos[lingua];
+  const t = UI[lingua];
+  const lista = useMemo(() => modulos.filter((m) => !m.bloqueado).flatMap((m, mi) => m.aulas.map((a, ai) => ({ ...a, mi, ai, mod: m }))), [modulos]);
   const mudarLingua = (l: Lingua) => { setLingua(l); setAFalar(false); try { localStorage.setItem("cia_lingua", l); } catch {} };
   useEffect(() => {
     try {
@@ -41,72 +64,75 @@ export default function Plataforma({ modulos, kit, kitCompleto, nome, sid, lingu
       setUltima(localStorage.getItem("cia_ultima"));
       const l = localStorage.getItem("cia_lingua");
       if (l === "pt" || l === "br" || l === "en") setLingua(l);
+      // A área de membros liga a uma aula concreta com #a=<id>.
+      const h = window.location.hash.match(/^#a=([a-z0-9]+)$/);
+      if (h) { setAberta(h[1]); window.history.replaceState(null, "", window.location.pathname + window.location.search); }
     } catch {}
   }, []);
-  // A área de membros liga a uma aula concreta com #a=<id>.
-  useEffect(() => {
-    const h = window.location.hash.match(/^#a=([a-z0-9]+)$/);
-    if (h && lista.some((x) => x.id === h[1])) setAberta(h[1]);
-  }, [lista]);
   const guarda = (v: string[]) => { setVistas(v); try { localStorage.setItem("cia_vistas", JSON.stringify(v)); } catch {} };
-  const abrir = (id: string) => { setAberta(id); setUltima(id); try { localStorage.setItem("cia_ultima", id); } catch {} window.scrollTo({ top: 0 }); };
+  const abrir = (id: string) => { setAberta(id); setUltima(id); setAFalar(false); try { localStorage.setItem("cia_ultima", id); } catch {} window.scrollTo({ top: 0 }); };
   const atual = lista.find((x) => x.id === aberta);
   const prox = atual ? lista[lista.indexOf(atual) + 1] : undefined;
   const seguinte = lista.find((x) => x.id === ultima) || lista.find((x) => !vistas.includes(x.id)) || lista[0];
-  const pct = Math.round((vistas.length / lista.length) * 100);
+  const feitas = lista.filter((x) => vistas.includes(x.id)).length;
+  const pct = Math.round((feitas / lista.length) * 100);
+  const pilulas = (
+    <div className={s.linguas} role="group" aria-label={t.lingua}>
+      {LINGUAS.map((l) => (
+        <button key={l.id} type="button" className={l.id === lingua ? s.linguaOn : s.lingua} aria-pressed={l.id === lingua} onClick={() => mudarLingua(l.id)}>{l.nome}</button>
+      ))}
+    </div>
+  );
 
   if (atual) {
     const vista = vistas.includes(atual.id);
     return (
-      <main className={s.pl}>
+      <main className={s.pl} lang={lingua === "en" ? "en" : lingua === "br" ? "pt-BR" : "pt-PT"}>
         <div className={s.aulaTopo} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,8,10,.2),#07080a 92%),url(/construtora-com-ia/thumbs/${atual.mod.id}.jpg)` }}>
-          <button className={s.voltar} onClick={() => setAberta(null)}>← Todas as aulas</button>
-          <span className={s.etq}>Módulo {atual.mi} · Aula {atual.ai + 1} · {atual.min} min</span>
+          <button className={s.voltar} onClick={() => setAberta(null)}>{t.todas}</button>
+          <span className={s.etq}>{t.modulo} {atual.mi} · {t.aula} {atual.ai + 1} · {atual.min} min</span>
           <h1>{atual.titulo}</h1>
         </div>
         <div className={s.leitor}>
           <Professor aFalar={aFalar} />
           <div className={s.leitorTxt}>
-            <span className={s.leitorEtq}>Aula em áudio · voz do professor</span>
-            <div className={s.linguas} role="group" aria-label="Língua do áudio">
-              {LINGUAS.map((l) => (
-                <button key={l.id} type="button" className={l.id === lingua ? s.linguaOn : s.lingua} aria-pressed={l.id === lingua} onClick={() => mudarLingua(l.id)}>{l.nome}</button>
-              ))}
-            </div>
+            <span className={s.leitorEtq}>{t.audio}</span>
+            {pilulas}
             <audio key={`${atual.id}-${lingua}`} src={`/api/cia/audio?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} controls preload="metadata"
               onPlay={() => setAFalar(true)} onPause={() => setAFalar(false)} onEnded={() => setAFalar(false)} />
           </div>
         </div>
         <article className={s.corpo} dangerouslySetInnerHTML={{ __html: atual.corpo }} />
         <div className={s.acoes}>
-          <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? "✓ Vista" : "Marcar como vista"}</button>
-          {prox && <button className={s.btn} onClick={() => { if (!vista) guarda([...vistas, atual.id]); abrir(prox.id); }}>Próxima: {prox.titulo} →</button>}
-          <a className={s.btnSec} href={kit}>Descarregar o kit</a>
+          <button className={vista ? s.btnSec : s.btn} onClick={() => guarda(vista ? vistas.filter((v) => v !== atual.id) : [...vistas, atual.id])}>{vista ? t.vista : t.marcar}</button>
+          {prox && <button className={s.btn} onClick={() => { if (!vista) guarda([...vistas, atual.id]); abrir(prox.id); }}>{t.proxima}: {prox.titulo} →</button>}
+          <a className={s.btnSec} href={kit}>{t.kit}</a>
         </div>
       </main>
     );
   }
 
   return (
-    <main className={s.pl}>
+    <main className={s.pl} lang={lingua === "en" ? "en" : lingua === "br" ? "pt-BR" : "pt-PT"}>
       <section className={s.hero}>
         <div className={s.heroTxt}>
           <span className={s.marca}>OBRASNET · ORIGINAL</span>
           <h1>Construtora com IA</h1>
-          <p>{nome ? `Olá ${nome}. ` : ""}{modulos.length} módulos · {lista.length} aulas · kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.</p>
+          <p>{nome ? `${t.ola} ${nome}. ` : ""}{modulos.length} {t.modulos} · {lista.length} {t.aulas} · {t.resumo}</p>
           <div className={s.barraProg}><i style={{ width: `${pct}%` }} /></div>
-          <small>{vistas.length} de {lista.length} aulas vistas</small>
+          <small>{feitas} {t.de} {lista.length} {t.vistas}</small>
           <div className={s.heroBtns}>
-            <button className={s.btnPlay} onClick={() => abrir(seguinte.id)}>▶ {vistas.length ? "Continuar" : "Começar"}</button>
-            <a className={s.btnSec} href={kit}>⬇ Kit de prompts</a>
-            {kitCompleto && <a className={s.btnSec} href={kitCompleto}>⬇ Kit do módulo 6</a>}
+            <button className={s.btnPlay} onClick={() => abrir(seguinte.id)}>▶ {feitas ? t.continuar : t.comecar}</button>
+            <a className={s.btnSec} href={kit}>{t.kitBtn}</a>
+            {kitCompleto && <a className={s.btnSec} href={kitCompleto}>{t.kit6}</a>}
           </div>
-          <span className={s.proxima}>A seguir: {seguinte.titulo}</span>
+          <span className={s.proxima}>{t.aSeguir}: {seguinte.titulo}</span>
+          <div className={s.heroLinguas}>{pilulas}</div>
         </div>
       </section>
       {modulos.map((m, mi) => (
         <section key={m.id} className={s.fila}>
-          <h2>Módulo {mi} · {m.titulo} {m.bloqueado && <span className={s.cadeado}>🔒 Versão Completo</span>} <small>{m.resumo}</small></h2>
+          <h2>{t.modulo} {mi} · {m.titulo} {m.bloqueado && <span className={s.cadeado}>{t.completo}</span>} <small>{m.resumo}</small></h2>
           <div className={s.trilho}>
             {m.aulas.map((a, ai) => {
               const v = vistas.includes(a.id);
@@ -118,14 +144,14 @@ export default function Plataforma({ modulos, kit, kitCompleto, nome, sid, lingu
                     <span className={s.play}>▶</span>
                   </span>
                   <span className={s.cardTit}>{a.titulo}</span>
-                  <span className={s.cardMin}>{a.min} min{v ? " · vista" : ""}</span>
+                  <span className={s.cardMin}>{a.min} min{v ? ` · ${t.jaVista}` : ""}</span>
                 </button>
               );
             })}
           </div>
         </section>
       ))}
-      <footer className={s.rod}>Dúvidas? <a href="mailto:orcamento@casaslsf.com">orcamento@casaslsf.com</a> · OBRASNET UNIP LDA</footer>
+      <footer className={s.rod}>{t.duvidas} <a href="mailto:orcamento@casaslsf.com">orcamento@casaslsf.com</a> · OBRASNET UNIP LDA</footer>
     </main>
   );
 }
