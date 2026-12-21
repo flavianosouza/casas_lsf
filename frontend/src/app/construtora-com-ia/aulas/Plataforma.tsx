@@ -18,6 +18,11 @@ export default function Plataforma({ modulos, kit, kitCompleto, nome, sid }: { m
       setUltima(localStorage.getItem("cia_ultima"));
     } catch {}
   }, []);
+  // A área de membros liga a uma aula concreta com #a=<id>.
+  useEffect(() => {
+    const h = window.location.hash.match(/^#a=([a-z0-9]+)$/);
+    if (h && lista.some((x) => x.id === h[1])) setAberta(h[1]);
+  }, [lista]);
   const guarda = (v: string[]) => { setVistas(v); try { localStorage.setItem("cia_vistas", JSON.stringify(v)); } catch {} };
   const abrir = (id: string) => { setAberta(id); setUltima(id); try { localStorage.setItem("cia_ultima", id); } catch {} window.scrollTo({ top: 0 }); };
   const atual = lista.find((x) => x.id === aberta);

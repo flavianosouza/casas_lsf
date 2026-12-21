@@ -1,0 +1,59 @@
+.pg { background: #07080a; color: #f4f5f7; min-height: 100vh; overflow-x: hidden; font-family: inherit; line-height: 1.45; }
+.pg a { color: #f07d17; }
+.marca { color: #f07d17; font-weight: 900; letter-spacing: .22em; font-size: .78rem; }
+
+.hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; padding: 7rem 4vw 3rem;
+  background: linear-gradient(90deg, #07080a 8%, rgba(7,8,10,.78) 46%, rgba(7,8,10,.15) 100%), linear-gradient(0deg, #07080a 2%, rgba(7,8,10,0) 42%), url(/construtora-com-ia/thumbs/hero.jpg) center 35% / cover no-repeat; }
+.heroTxt { max-width: 620px; display: flex; flex-direction: column; gap: .9rem; }
+.hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.7rem); font-weight: 900; line-height: 1.02; letter-spacing: -.02em; margin: 0; }
+.hero p { color: #d5d9df; font-size: 1.06rem; margin: 0; }
+.hero small { color: #c3c8d0; font-size: .82rem; }
+.prog { height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; max-width: 420px; }
+.prog i { display: block; height: 100%; background: #f07d17; }
+.btns { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .3rem; }
+.btnPlay, .btnSec { font: inherit; cursor: pointer; border: 0; border-radius: 10px; min-height: 52px; padding: 0 1.6rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; }
+.pg a.btnPlay, .btnPlay { background: #f07d17; color: #111; font-size: 1.06rem; }
+.pg a.btnSec, .btnSec { background: rgba(255,255,255,.14); color: #f4f5f7; }
+.btnPlay:hover { background: #ff9233; }
+.btnSec:hover { background: rgba(255,255,255,.22); }
+.btnPlay:disabled { opacity: .6; cursor: default; }
+
+.fila { padding: 1.4rem 0 .4rem 4vw; }
+.fila h2 { margin: 0 4vw .9rem 0; font-size: 1.3rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; }
+.fila h2 small { font-size: .88rem; font-weight: 400; color: #a3a9b3; }
+.trilho { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4vw 16px 0; scrollbar-width: thin; scrollbar-color: #2a2e36 transparent; }
+.pg a.card, .card { flex: 0 0 clamp(230px, 23vw, 310px); padding: 0; border: 0; background: none; color: #f4f5f7; font: inherit; text-align: left; text-decoration: none; cursor: pointer; display: flex; flex-direction: column; gap: 8px; transition: transform .18s ease; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); }
+.card:focus-visible, .btnPlay:focus-visible, .btnSec:focus-visible, .fechar:focus-visible { outline: 2px solid #f07d17; outline-offset: 3px; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #16181d center / cover no-repeat; }
+.veu { position: absolute; inset: 0; background: rgba(7,8,10,.5); display: flex; align-items: center; justify-content: center; }
+.cadeado { width: 58px; height: 58px; border-radius: 50%; background: rgba(7,8,10,.82); border: 1.5px solid rgba(255,255,255,.5); color: #f4f5f7; display: flex; align-items: center; justify-content: center; }
+.chip { position: absolute; right: 8px; top: 8px; padding: 4px 10px; border-radius: 6px; background: #f07d17; color: #111; font-weight: 700; font-size: .82rem; }
+.teu { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #1f9d55; color: #fff; font-weight: 700; font-size: .82rem; }
+.cardTit { font-weight: 600; }
+.cardMeta { font-size: .82rem; color: #a3a9b3; }
+
+.rod { padding: 2.2rem 4vw 2.8rem; color: #a3a9b3; font-size: .9rem; }
+
+.fundo { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.folha { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; border-radius: 16px; background: #14161b; border: 1px solid #2a2e36; margin-bottom: 4vh; }
+.folhaImg { position: relative; aspect-ratio: 16 / 8; background: #16181d center / cover no-repeat; }
+.fechar { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(7,8,10,.8); color: #f4f5f7; display: flex; align-items: center; justify-content: center; }
+.folhaTxt { padding: 4px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.estado { font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: #f07d17; }
+.folhaTxt h3 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.folhaTxt p { margin: 0 0 .4rem; color: #c3c8d0; }
+.nota { font-size: .82rem; color: #a3a9b3; text-align: center; }
+
+.entrar { max-width: 560px; margin: 0 auto; padding: 8.5rem 6vw 5rem; display: flex; flex-direction: column; gap: 1rem; }
+.entrar h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.08; margin: 0; }
+.entrar p { color: #d5d9df; margin: 0; }
+.entrar small { color: #a3a9b3; }
+.form { display: flex; flex-direction: column; gap: .6rem; margin-top: .4rem; }
+.form label { font-weight: 600; font-size: .9rem; }
+.form input { font: inherit; min-height: 52px; padding: 0 1rem; border-radius: 10px; border: 1px solid #3a3f48; background: #14161b; color: #f4f5f7; }
+.form input:focus-visible { outline: 2px solid #f07d17; outline-offset: 2px; }
+.pg p.aviso { color: #ffb37a; }
+.pg p.ok { color: #7ee2a8; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
