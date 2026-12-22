@@ -19,10 +19,9 @@ export async function POST(req: NextRequest) {
   ultimo.set(k, agora);
   after(async () => {
     try {
-      // O Stripe guarda o email como a pessoa o escreveu: tenta assim e em minúsculas.
-      for (const e of new Set([email, k])) {
-        if (!(await comprasDe(e)).length) continue;
-        const link = `https://casaslsf.com/api/membros/abrir?t=${encodeURIComponent(criarToken(e, 60))}`;
+      // comprasDe não olha a maiúsculas: o link leva o email em minúsculas.
+      if ((await comprasDe(k)).length) {
+        const link = `https://casaslsf.com/api/membros/abrir?t=${encodeURIComponent(criarToken(k, 60))}`;
         await new Resend(process.env.RESEND_API_KEY).emails.send({
           from: "OBRASNET · Casas LSF <leads@casaslsf.com>",
           to: [email],
@@ -34,7 +33,6 @@ export async function POST(req: NextRequest) {
 <p>Se não foste tu a pedir, ignora este email.</p>
 <p>OBRASNET · casaslsf.com</p>`,
         });
-        break;
       }
     } catch (e) {
       console.error("membros entrar", (e as Error).name);

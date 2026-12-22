@@ -54,23 +54,21 @@ export async function emailDaSessao(sid: string): Promise<string | null> {
   return s.payment_status === "paid" && emailValido(e) ? e : null;
 }
 
-export async function comprasDe(email: string): Promise<Compra[]> {
-  if (email === ADMIN) {
-    const t = process.env.CIA_ADMIN_TOKEN || "";
-    return t.length >= 24 ? [{ produto: "construtora-ia", plano: "completo", sid: t, nome: "Flaviano" }] : [];
-  }
-  if (!SK() || !emailValido(email)) return [];
+// Lê sessões concluídas do Stripe (até `paginas` x 100). Com `filtro`, o Stripe devolve só as desse email,
+// escrito exatamente assim; sem filtro devolve todas, e `aceita` escolhe as que interessam.
+async function sessoesPagas(filtro: string, paginas: number, aceita: (s: SessaoStripe) => boolean): Promise<Compra[]> {
   const compras: Compra[] = [];
   let depois = "";
-  for (let pagina = 0; pagina < 3; pagina++) {
-    const q = new URLSearchParams({ "customer_details[email]": email, status: "complete", limit: "100" });
+  for (let pagina = 0; pagina < paginas; pagina++) {
+    const q = new URLSearchParams({ status: "complete", limit: "100" });
+    if (filtro) q.set("customer_details[email]", filtro);
     if (depois) q.set("starting_after", depois);
     const r = await stripe(`checkout/sessions?${q.toString()}`);
     if (!r.ok) break;
     const j: { data?: SessaoStripe[]; has_more?: boolean } = await r.json();
     const lista = j.data || [];
     for (const s of lista) {
-      if (s.payment_status !== "paid") continue;
+      if (s.payment_status !== "paid" || !aceita(s)) continue;
       const m = s.metadata || {};
       const produto = m.produto || m.servico || "";
       if (!produto) continue;
@@ -87,4 +85,23 @@ export async function comprasDe(email: string): Promise<Compra[]> {
     depois = lista[lista.length - 1].id;
   }
   return compras;
+}
+
+// Compras de um email, sem olhar a maiúsculas. O Stripe guarda o email como a pessoa o escreveu e o filtro
+// dele é exato: primeiro tenta como veio e em minúsculas (rápido); se não achar nada, percorre as sessões
+// e compara em minúsculas (apanha quem comprou como "Joao@" e entra como "joao@", e o contrário).
+export async function comprasDe(email: string): Promise<Compra[]> {
+  if (email === ADMIN) {
+    const t = process.env.CIA_ADMIN_TOKEN || "";
+    return t.length >= 24 ? [{ produto: "construtora-ia", plano: "completo", sid: t, nome: "Flaviano" }] : [];
+  }
+  if (!SK() || !emailValido(email)) return [];
+  const min = email.toLowerCase();
+  const compras: Compra[] = [];
+  const vistos = new Set<string>();
+  for (const e of new Set([email, min])) {
+    for (const c of await sessoesPagas(e, 3, () => true)) if (!vistos.has(c.sid)) { vistos.add(c.sid); compras.push(c); }
+  }
+  if (compras.length) return compras;
+  return sessoesPagas("", 10, (s) => (s.customer_details?.email || "").toLowerCase() === min);
 }
