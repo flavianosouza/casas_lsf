@@ -13,19 +13,19 @@ const UI = {
     todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Língua", videoNota: "",
     vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Descarregar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
     resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
-    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
+    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?", membros: "Área de membros",
   },
   br: {
     todas: "← Todas as aulas", modulo: "Módulo", aula: "Aula", audio: "Aula em áudio · voz do professor", lingua: "Idioma", videoNota: "A voz está em português do Brasil. As legendas e as telas do vídeo estão em português de Portugal.",
     vista: "✓ Vista", marcar: "Marcar como vista", proxima: "Próxima", kit: "Baixar o kit", ola: "Olá", modulos: "módulos", aulas: "aulas",
     resumo: "kit com 12 prompts mestre. O sistema de uma construtora real, passo a passo.", de: "de", vistas: "aulas vistas",
-    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?",
+    continuar: "Continuar", comecar: "Começar", kitBtn: "⬇ Kit de prompts", kit6: "⬇ Kit do módulo 6", aSeguir: "A seguir", completo: "🔒 Versão Completo", jaVista: "vista", duvidas: "Dúvidas?", membros: "Área de membros",
   },
   en: {
     todas: "← All lessons", modulo: "Module", aula: "Lesson", audio: "Audio lesson · the teacher's voice", lingua: "Language", videoNota: "The voice is in English. The captions and screens in the video are in Portuguese.",
     vista: "✓ Watched", marcar: "Mark as watched", proxima: "Next", kit: "Download the kit", ola: "Hi", modulos: "modules", aulas: "lessons",
     resumo: "kit with 12 master prompts. The system of a real construction company, step by step.", de: "of", vistas: "lessons watched",
-    continuar: "Continue", comecar: "Start", kitBtn: "⬇ Prompt kit", kit6: "⬇ Module 6 kit", aSeguir: "Up next", completo: "🔒 Complete version", jaVista: "watched", duvidas: "Questions?",
+    continuar: "Continue", comecar: "Start", kitBtn: "⬇ Prompt kit", kit6: "⬇ Module 6 kit", membros: "Members area", aSeguir: "Up next", completo: "🔒 Complete version", jaVista: "watched", duvidas: "Questions?",
   },
 };
 
@@ -131,6 +131,7 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
           <div className={s.heroBtns}>
             <button className={s.btnPlay} onClick={() => abrir(seguinte.id)}>▶ {feitas ? t.continuar : t.comecar}</button>
             <a className={s.btnSec} href={`${kit}&l=${lingua}`}>{t.kitBtn}</a>
+            <a className={s.btnSec} href={`/api/membros/abrir?s=${encodeURIComponent(sid)}`}>{t.membros}</a>
             {kitCompleto && <a className={s.btnSec} href={kitCompleto}>{t.kit6}</a>}
           </div>
           <span className={s.proxima}>{t.aSeguir}: {seguinte.titulo}</span>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse, after } from "next/server";
+import { linkMembros } from "@/app/api/membros/link";
 import { createHmac, timingSafeEqual } from "crypto";
 import { Resend } from "resend";
 import { enviarCapi } from "@/lib/metaCapi";
@@ -55,13 +56,18 @@ function produto(s: Sessao): string {
 
 const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
 
-function email(titulo: string, texto: string, botao: string, link: string) {
+function email(titulo: string, texto: string, botao: string, link: string, extra = "") {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#333">
 <div style="background:#1B2A4A;color:#fff;padding:18px 22px;font-weight:bold;font-size:18px">OBRASNET · Casas LSF</div>
 <div style="padding:22px"><h2 style="color:#1B2A4A;margin-top:0">${esc(titulo)}</h2><p style="line-height:1.5">${texto}</p>
 <p style="margin:26px 0"><a href="${esc(link)}" style="background:#F5A623;color:#1B2A4A;font-weight:bold;padding:13px 22px;border-radius:6px;text-decoration:none">${esc(botao)}</a></p>
+${extra}
 <p style="font-size:13px;color:#777">Dúvidas? Responde a este email ou escreve-nos no WhatsApp: +351 930 423 456.</p></div></div>`;
 }
+
+// Linha sobre a área de membros nos emails de pagamento confirmado.
+const membros = (sid: string) =>
+  `<p style="line-height:1.5">Tudo o que compras fica guardado na tua área de membros: <a href="${esc(linkMembros(sid))}">abrir a área de membros</a>.</p>`;
 
 // A página de entrega marca o pagamento (metadata *_enviado = 1) quando já mandou o produto.
 async function jaEntregue(pi?: string | null): Promise<boolean> {
@@ -192,7 +198,7 @@ export async function POST(req: NextRequest) {
             to: para,
             replyTo: "orcamento@casaslsf.com",
             subject: "A tua compra — " + produto(s),
-            html: email("Obrigado pela tua compra", `O pagamento está confirmado. Se ainda não recebeste ${esc(produto(s))}, carrega no botão abaixo.`, "Aceder agora", link),
+            html: email("Obrigado pela tua compra", `O pagamento está confirmado. Se ainda não recebeste ${esc(produto(s))}, carrega no botão abaixo.`, "Aceder agora", link, membros(s.id)),
           }).catch((e) => console.error("stripe webhook completed", (e as Error).message));
         }
       }
@@ -208,7 +214,7 @@ export async function POST(req: NextRequest) {
           to: para,
           replyTo: "orcamento@casaslsf.com",
           subject: "Pagamento confirmado — " + produto(s),
-          html: email("Pagamento confirmado", `Recebemos o teu pagamento. Já podes aceder a ${esc(produto(s))} no link abaixo.`, "Aceder agora", link),
+          html: email("Pagamento confirmado", `Recebemos o teu pagamento. Já podes aceder a ${esc(produto(s))} no link abaixo.`, "Aceder agora", link, membros(s.id)),
         });
       }
       await enviarCapi({

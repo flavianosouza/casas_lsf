@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../../guia-casa-lsf/guia.module.css";
 import { sessaoPaga, pdfDoGuia, jaEnviado, marcarEnviado } from "@/app/api/lotes-palmela/sessao";
 import Pixel from "./Pixel";
@@ -20,6 +21,7 @@ async function enviar(email: string, nome: string, linkPdf: string, linkZip: str
 <p>Os documentos oficiais (o regulamento do PDM, Aviso n.º 19743/2026/2, as plantas de ordenamento em alta resolução, o ficheiro das zonas para o Google Earth e os 9 artigos marcados a amarelo) estão aqui: <a href="${linkZip}">descarregar o pacote (ZIP)</a>.</p>
 <p>Começa pelo mapa das zonas: encontra a mancha onde cai o terreno que estás a ver e lê o código impresso em cima dela. Depois vai ao capítulo dessa zona, confirma a área mínima e faz a conta da frente de rua. Antes de dares qualquer sinal, faz as perguntas por escrito e, se o terreno te interessar mesmo, usa o modelo do pedido de informação prévia.</p>
 <p>Se já tens terreno em Lisboa ou na Margem Sul e queres saber que casa lá cabe, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(linkPdf))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
     attachments: pdf ? [{ filename: "Guia_Lotes_Palmela_OBRASNET.pdf", content: pdf }] : undefined,
   });
@@ -62,6 +64,9 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
           <a className={s.btnGhost} href={linkZip}>Documentos oficiais e mapa (ZIP, 11 MB)</a>
         </div>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pelo mapa das zonas: encontra a mancha do teu terreno e lê o código impresso em cima dela.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );

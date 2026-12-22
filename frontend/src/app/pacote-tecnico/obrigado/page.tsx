@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../../guia-casa-lsf/guia.module.css";
 import { sessaoPaga, sessaoPendente, jaEnviado, marcarEnviado } from "@/app/api/pacote-tecnico/sessao";
 import type { Modelo } from "../modelos";
@@ -20,6 +21,7 @@ async function enviar(email: string, nome: string, m: Modelo, link: string) {
 <p>Dentro tens os desenhos em DWG e DXF editáveis (${m.desenhos}), os mesmos desenhos em PDF, o mapa de quantidades em Excel, o mapa de materiais, a memória descritiva e o caderno de encargos. Começa pela folha <b>00_APRESENTACAO</b>.</p>
 <p>Como usar: entrega os ficheiros ao teu arquiteto, que adapta a casa ao teu terreno e às regras da tua câmara e assina o projeto. Com o mapa de quantidades, pedes orçamentos a várias construtoras e comparas artigo a artigo.</p>
 <p>Se o teu terreno é na Grande Lisboa ou na Margem Sul e queres que seja a OBRASNET a orçamentar ou a construir, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(link))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
   });
   return !r.error;
@@ -70,6 +72,9 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
           <a className={s.btn} href={link}>Descarregar o pacote (ZIP, {modelo.tamanho})</a>
         </div>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pela folha 00_APRESENTACAO. Os desenhos em DWG estão na pasta 01; o mapa de quantidades em Excel, na pasta 04.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );

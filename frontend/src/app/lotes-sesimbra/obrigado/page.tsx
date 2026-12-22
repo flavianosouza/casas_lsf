@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../../guia-casa-lsf/guia.module.css";
 import { sessaoPaga, pdfDoGuia, jaEnviado, marcarEnviado } from "@/app/api/lotes-sesimbra/sessao";
 import Pixel from "./Pixel";
@@ -21,6 +22,7 @@ async function enviar(email: string, nome: string, linkPdf: string, linkZip: str
 <p>Começa pelo capítulo 5: o mapa da Ribeira do Marchante com o sol de cada lote. Antes de dares qualquer sinal, faz as 15 perguntas do capítulo 9, por escrito.</p>
 <p>Quando a câmara nos enviar a planta original com a numeração dos lotes, mandamos-te a versão atualizada para este email.</p>
 <p>Se já tens lote em Lisboa ou na Margem Sul e queres saber que casa lá cabe, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(linkPdf))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
     attachments: pdf ? [{ filename: "Guia_Lotes_Sesimbra_OBRASNET.pdf", content: pdf }] : undefined,
   });
@@ -63,6 +65,9 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
           <a className={s.btnGhost} href={linkZip}>Documentos oficiais e mapa (ZIP, 51 MB)</a>
         </div>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pelo capítulo 5: o mapa dos 473 lotes e o sol de cada um.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );

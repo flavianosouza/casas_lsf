@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../../guia-casa-lsf/guia.module.css";
 import { sessaoPaga, pdfDoGuia, jaEnviado, marcarEnviado } from "@/app/api/terrenos-augi-sintra/sessao";
 import Pixel from "./Pixel";
@@ -20,6 +21,7 @@ async function enviar(email: string, nome: string, linkPdf: string, linkZip: str
 <p>Os mapas em alta resolução, as tabelas dos lotes e dos 77 anúncios e os ficheiros para o Google Earth estão aqui: <a href="${linkZip}">descarregar o pacote (ZIP)</a>.</p>
 <p>Começa pelo capítulo 02: o mapa dos terrenos à venda dentro das AUGI. Se o terreno que estás a ver fica numa AUGI, lê o capítulo 03 antes de falares de preço. Antes de dares qualquer sinal, faz as 12 perguntas do capítulo 09, por escrito.</p>
 <p>Se já tens terreno em Lisboa ou na Margem Sul e queres saber que casa lá cabe, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(linkPdf))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
     attachments: pdf ? [{ filename: "Guia_Terrenos_AUGI_Sintra_OBRASNET.pdf", content: pdf }] : undefined,
   });
@@ -62,6 +64,9 @@ export default async function ObrigadoAugi({ searchParams }: { searchParams: Pro
           <a className={s.btnGhost} href={linkZip}>Mapas, tabelas e ficheiros (ZIP, 21 MB)</a>
         </div>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pelo capítulo 02: o mapa dos terrenos à venda dentro das AUGI.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );

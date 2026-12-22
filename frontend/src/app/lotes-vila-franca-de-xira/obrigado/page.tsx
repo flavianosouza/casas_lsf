@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../../guia-casa-lsf/guia.module.css";
 import { sessaoPaga, pdfDoGuia, jaEnviado, marcarEnviado } from "@/app/api/lotes-vila-franca-de-xira/sessao";
 import Pixel from "./Pixel";
@@ -20,6 +21,7 @@ async function enviar(email: string, nome: string, linkPdf: string, linkZip: str
 <p>Os documentos oficiais (o regulamento do PDM republicado, a Declaração n.º 106/2024/2, as plantas de ordenamento e das zonas inundáveis em alta resolução e os artigos marcados) estão aqui: <a href="${linkZip}">descarregar o pacote (ZIP)</a>.</p>
 <p>Começa pelo capítulo 04: o mapa das zonas do PDM. Encontra a cor do terreno que estás a ver e lê o capítulo dessa cor. Depois vê no capítulo 09 se o terreno está numa zona de cheia. Antes de dares qualquer sinal, faz as perguntas do capítulo 11, por escrito.</p>
 <p>Se já tens terreno em Lisboa ou na Margem Sul e queres saber que casa lá cabe, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(linkPdf))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
     attachments: pdf ? [{ filename: "Guia_Lotes_VFX_OBRASNET.pdf", content: pdf }] : undefined,
   });
@@ -62,6 +64,9 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
           <a className={s.btnGhost} href={linkZip}>Documentos oficiais e mapa (ZIP, 11 MB)</a>
         </div>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pelo capítulo 04: o mapa das zonas do PDM e a cor do teu terreno.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );

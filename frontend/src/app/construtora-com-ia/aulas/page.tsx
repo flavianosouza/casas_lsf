@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../cia.module.css";
 import type { Modulo } from "../_conteudo/aulas";
 import { modulosEm } from "../_conteudo/traducoes";
@@ -19,6 +20,7 @@ async function boasVindas(email: string, nome: string, link: string) {
 <p>Obrigado pela compra. Este é o teu link de acesso às aulas e ao kit de ferramentas. Guarda este email:</p>
 <p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#f07d17;color:#111;border-radius:10px;font-weight:700;text-decoration:none">Entrar nas aulas</a></p>
 <p>Começa pelo módulo 0 (10 minutos) e descarrega o kit logo no início: vais usá-lo em todas as aulas.</p>
+${paragrafoMembros(linkMembrosDe(link))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
   });
   return !r.error;

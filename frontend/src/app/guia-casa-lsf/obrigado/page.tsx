@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Resend } from "resend";
+import { linkMembros, linkMembrosDe, paragrafoMembros } from "@/app/api/membros/link";
 import s from "../guia.module.css";
 import { sessaoPaga, pdfDoGuia, jaEnviado, marcarEnviado } from "@/app/api/guia/sessao";
 
@@ -18,6 +19,7 @@ async function enviar(email: string, nome: string, link: string) {
 <p>Obrigado pela compra. O guia vai em anexo (PDF de 16 páginas). Também o podes descarregar aqui: <a href="${link}">descarregar o guia</a>.</p>
 <p>Começa pelo capítulo 4: lá explico como pedir às Finanças 17% do IVA da empreitada, se construíres a tua habitação própria e permanente.</p>
 <p>Se tiveres terreno em Lisboa ou na Margem Sul e quiseres falar connosco, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
+${paragrafoMembros(linkMembrosDe(link))}
 <p>Flaviano Souza<br>OBRASNET · casaslsf.com</p>`,
     attachments: pdf ? [{ filename: "Guia_Casa_LSF_OBRASNET.pdf", content: pdf }] : undefined,
   });
@@ -54,6 +56,9 @@ export default async function Obrigado({ searchParams }: { searchParams: Promise
         </p>
         <a className={s.btn} href={link}>Descarregar o guia (PDF)</a>
         <p className={s.nota} style={{ marginTop: "1.4rem" }}>Começa pelo capítulo 4: como pedir de volta 17% do IVA da empreitada.</p>
+        <p className={s.nota} style={{ marginTop: ".9rem" }}>
+          Fica tudo guardado na tua <a href={linkMembros(sid)} style={{ color: "#f07d17", fontWeight: 700 }}>área de membros</a>, com os outros guias e projetos da OBRASNET.
+        </p>
       </section>
     </main>
   );
