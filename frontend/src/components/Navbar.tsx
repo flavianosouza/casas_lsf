@@ -58,7 +58,11 @@ export default function Navbar() {
         </div>
 
         {/* CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-6">
+          {/* Entrada dos clientes: só em ecrãs largos, para não apertar o menu */}
+          <Link href="/membros" className={`hidden lg:inline text-sm font-medium transition-colors ${pathname === "/membros" ? "text-white" : "text-gray-400 hover:text-white"}`}>
+            Área de membros
+          </Link>
           <Link href="/simulador" className="btn-primary rounded-full px-8 py-3 text-sm tracking-tight">
             Simular Grátis
           </Link>
@@ -83,6 +87,9 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          <Link href="/membros" onClick={() => setOpen(false)} className={`block text-lg font-medium transition-colors ${pathname === "/membros" ? "text-blue-400" : "text-gray-300 hover:text-white"}`}>
+            Área de membros
+          </Link>
           <Link href="/simulador" onClick={() => setOpen(false)} className="btn-primary w-full text-center py-3 mt-4">
             Simular Grátis
           </Link>

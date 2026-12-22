@@ -149,6 +149,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} OBRASNET UNIP LDA. Todos os direitos reservados.
           </p>
           <div className="flex gap-6 text-xs text-gray-600">
+            <Link href="/membros" className="hover:text-gray-400 transition-colors">
+              Área de membros
+            </Link>
             <Link href="/privacidade" className="hover:text-gray-400 transition-colors">
               Política de Privacidade
             </Link>
