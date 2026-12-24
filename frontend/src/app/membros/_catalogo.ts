@@ -37,7 +37,7 @@ const pacote = (modelo: string, nome: string, img: string, tipo: string): Produt
 export const CATALOGO: Produto[] = [
   {
     id: "cia", fila: "cursos", produto: "construtora-ia", nome: "Construtora com IA", meta: "Curso · módulos 0 a 5 · 20 aulas",
-    img: "/construtora-com-ia/thumbs/m0.jpg", preco: "47 €", precoBr: "R$ 197", venda: "/construtora-com-ia#comprar",
+    img: "/construtora-com-ia/thumbs/hero.jpg", preco: "47 €", precoBr: "R$ 197", venda: "/construtora-com-ia#comprar",
     desc: "Conteúdo que vende, da planta à imagem, atendimento automático, orçamento e proposta, página de venda e anúncios. Com o kit de 12 prompts mestre.",
   },
   {

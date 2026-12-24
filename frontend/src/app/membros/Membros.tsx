@@ -93,7 +93,7 @@ export default function Membros({ nome, filas, itens, aulas, cursoHref, kitHref 
           <div className={s.trilho}>
             {proximas.map((a) => (
               <a key={a.id} className={s.card} href={`${cursoHref}#a=${a.id}`}>
-                <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/thumbs/${a.mod}.jpg)` }} />
+                <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/capas/pt/${a.id}.jpg)` }} />
                 <span className={s.cardTit}>{a.titulo}</span>
                 <span className={s.cardMeta}>{a.etq} · {a.min} min</span>
               </a>

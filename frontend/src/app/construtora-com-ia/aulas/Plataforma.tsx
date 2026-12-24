@@ -88,14 +88,14 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
     const vista = vistas.includes(atual.id);
     return (
       <main className={s.pl} lang={lingua === "en" ? "en" : lingua === "br" ? "pt-BR" : "pt-PT"}>
-        <div className={s.aulaTopo} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,8,10,.2),#07080a 92%),url(/construtora-com-ia/thumbs/${atual.mod.id}.jpg)` }}>
+        <div className={s.aulaTopo} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,8,10,.2),#07080a 92%),url(/construtora-com-ia/thumbs/${atual.mod.id === "m0" ? "hero" : atual.mod.id}.jpg)` }}>
           <button className={s.voltar} onClick={() => setAberta(null)}>{t.todas}</button>
           <span className={s.etq}>{t.modulo} {atual.mi} · {t.aula} {atual.ai + 1} · {atual.min} min</span>
           <h1>{atual.titulo}</h1>
         </div>
         {atual.video && (
           <div className={s.video}>
-            <video key={`${atual.id}-${lingua}`} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} poster={`/construtora-com-ia/thumbs/${atual.mod.id}.jpg`} controls playsInline preload="metadata" />
+            <video key={`${atual.id}-${lingua}`} src={`/api/cia/video?s=${encodeURIComponent(sid)}&a=${atual.id}&l=${lingua}`} poster={`/construtora-com-ia/capas/${lingua}/${atual.id}.jpg`} controls playsInline preload="metadata" />
             <div className={s.videoLinguas}><span className={s.leitorEtq}>{t.lingua}</span>{pilulas}</div>
             {t.videoNota && <p className={s.videoNota}>{t.videoNota}</p>}
           </div>
@@ -142,12 +142,11 @@ export default function Plataforma({ textos, kit, kitCompleto, nome, sid, lingua
         <section key={m.id} className={s.fila}>
           <h2>{t.modulo} {mi} · {m.titulo} {m.bloqueado && <span className={s.cadeado}>{t.completo}</span>} <small>{m.resumo}</small></h2>
           <div className={s.trilho}>
-            {m.aulas.map((a, ai) => {
+            {m.aulas.map((a) => {
               const v = vistas.includes(a.id);
               return (
                 <button key={a.id} className={s.card} onClick={() => (m.bloqueado ? (window.location.href = "mailto:orcamento@casaslsf.com?subject=Quero%20passar%20para%20a%20vers%C3%A3o%20Completo") : abrir(a.id))} style={m.bloqueado ? { opacity: .45 } : undefined}>
-                  <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/thumbs/${m.id}.jpg)`, backgroundPosition: `${20 + ai * 20}% 40%` }}>
-                    <b className={s.num}>{ai + 1}</b>
+                  <span className={s.thumb} style={{ backgroundImage: `url(/construtora-com-ia/capas/${lingua}/${a.id}.jpg)`, backgroundPosition: "center" }}>
                     {v && <i className={s.visto}>✓</i>}
                     <span className={s.play}>▶</span>
                   </span>
