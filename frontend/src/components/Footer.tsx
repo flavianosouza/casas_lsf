@@ -1,8 +1,26 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { ehPlataforma } from "@/lib/plataforma";
 
 export default function Footer() {
+  // Na plataforma de clientes: só uma linha, sem os menus do site.
+  if (ehPlataforma(usePathname())) {
+    return (
+      <footer className="border-t border-white/5" style={{ background: "#07080a" }}>
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+          <p>&copy; {new Date().getFullYear()} OBRASNET UNIP LDA.</p>
+          <div className="flex gap-6">
+            <Link href="/privacidade" className="hover:text-gray-400 transition-colors">Política de Privacidade</Link>
+            <Link href="/termos" className="hover:text-gray-400 transition-colors">Termos e Condições</Link>
+          </div>
+        </div>
+      </footer>
+    );
+  }
   return (
     <footer className="border-t border-white/5 bg-black/40">
       <div className="max-w-7xl mx-auto px-6 py-16">

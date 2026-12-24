@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ehPlataforma } from "@/lib/plataforma";
 
 // páginas onde o menu se esconde ao rolar para baixo e volta ao rolar para cima
 const ESCONDE_AO_ROLAR = ["/cabana-em-a", "/moradia-t4-em-u"];
@@ -34,6 +35,37 @@ export default function Navbar() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, [esconde]);
+
+  // Na plataforma de clientes: barra fina, só com o logótipo, a área de membros e a ajuda.
+  const plataforma = ehPlataforma(pathname);
+  if (plataforma) {
+    const naArea = pathname === "/membros";
+    // Quem chega às aulas pelo link do email ainda não tem a sessão da área de membros: entra com a compra.
+    const paraMembros = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      const sid = new URLSearchParams(window.location.search).get("s") || "";
+      if (!naArea && sid) {
+        e.preventDefault();
+        window.location.href = `/api/membros/abrir?s=${encodeURIComponent(sid)}`;
+      }
+    };
+    return (
+      <nav className="fixed top-0 left-0 right-0 z-50" style={{ background: "linear-gradient(180deg, rgba(7,8,10,.92) 0%, rgba(7,8,10,.55) 60%, rgba(7,8,10,0) 100%)" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex justify-between items-center">
+          <a href="/membros" onClick={paraMembros} className="hover:opacity-80 transition-opacity" aria-label="Área de membros OBRASNET">
+            <Image src="/images/logo-obrasnet.png" alt="OBRASNET" width={118} height={30} priority />
+          </a>
+          <div className="flex items-center gap-4 sm:gap-6 text-sm font-medium">
+            {naArea ? (
+              <Link href="/" className="text-gray-300 hover:text-white transition-colors">Voltar ao site</Link>
+            ) : (
+              <a href="/membros" onClick={paraMembros} className="text-gray-200 hover:text-white transition-colors">Área de membros</a>
+            )}
+            <a href="https://wa.me/351930423456" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">Ajuda</a>
+          </div>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 glass border-b border-white/5 backdrop-blur-xl transition-transform duration-300 ${escondido && !open ? "-translate-y-full" : ""}`}>

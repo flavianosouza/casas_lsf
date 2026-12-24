@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { X, Send, Loader2, CheckCircle } from "lucide-react";
 import { trackExitIntentShown, trackExitIntentConvert } from "@/lib/analytics";
+import { ehPlataforma } from "@/lib/plataforma";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 
@@ -13,6 +14,8 @@ export default function ExitIntentCapture() {
   const [form, setForm] = useState({ nome: "", telefone: "" });
 
   const handleMouseLeave = useCallback((e: MouseEvent) => {
+    // Nunca na plataforma de clientes: quem está nas aulas ou na área de membros já comprou.
+    if (ehPlataforma(window.location.pathname)) return;
     if (e.clientY <= 0 && !show) {
       // Check if already dismissed this session
       const dismissed = sessionStorage.getItem("exit_intent_dismissed");
