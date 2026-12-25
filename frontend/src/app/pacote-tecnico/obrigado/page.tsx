@@ -18,7 +18,7 @@ async function enviar(email: string, nome: string, m: Modelo, link: string) {
     subject: `O teu pacote técnico: ${m.nome} em DWG editável`,
     html: `<p>Olá${nome ? " " + nome.split(" ")[0] : ""}!</p>
 <p>Obrigado pela compra. O pacote técnico da ${m.nome} (${m.tipo}) está aqui: <a href="${link}">descarregar o pacote (ZIP, ${m.tamanho})</a>. O link funciona sempre que precisares.</p>
-<p>Dentro tens os desenhos em DWG e DXF editáveis (${m.desenhos}), os mesmos desenhos em PDF, o mapa de quantidades em Excel, o mapa de materiais, a memória descritiva e o caderno de encargos. Começa pela folha <b>00_APRESENTACAO</b>.</p>
+<p>Dentro tens os desenhos em DWG e DXF editáveis (${m.desenhos}), ${m.resumo || "os mesmos desenhos em PDF, o mapa de quantidades em Excel, o mapa de materiais, a memória descritiva e o caderno de encargos"}. Começa pela folha <b>00_APRESENTACAO</b>.</p>
 <p>Como usar: entrega os ficheiros ao teu arquiteto, que adapta a casa ao teu terreno e às regras da tua câmara e assina o projeto. Com o mapa de quantidades, pedes orçamentos a várias construtoras e comparas artigo a artigo.</p>
 <p>Se o teu terreno é na Grande Lisboa ou na Margem Sul e queres que seja a OBRASNET a orçamentar ou a construir, responde a este email ou escreve no WhatsApp +351 930 423 456.</p>
 ${paragrafoMembros(linkMembrosDe(link))}

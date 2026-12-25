@@ -16,6 +16,7 @@ export type Modelo = {
   desenhos: string;
   itens?: string[]; // conteúdo próprio do pacote (HTML simples); sem isto, a oferta usa a lista-padrão
   formatos?: string; // ex.: "DWG, DXF, PDF, XLSX e CSV"
+  resumo?: string; // o que vem além dos desenhos, numa frase (pagamento e email de entrega); sem isto, usa-se a lista-padrão
 };
 
 export const MODELOS: Record<string, Modelo> = {
@@ -36,6 +37,26 @@ export const MODELOS: Record<string, Modelo> = {
       "<b>Imagens 3D</b> da casa e da estrutura",
     ],
     formatos: "DWG, DXF, PDF, XLSX e CSV",
+  },
+  "casa-em-u": {
+    id: "casa-em-u",
+    codigo: "OBN-PT-CASAU-T3",
+    nome: "Casa em U",
+    tipo: "moradia T3 térrea com suíte, isolada, à volta de um pátio, lote de 18 × 25 m",
+    pagina: "/casa-em-u",
+    ficheiro: "OBN-PT-CASAU-T3_Pacote_Tecnico_v1.zip",
+    tamanho: "8 MB",
+    desenhos: "planta com cotas, implantação, cobertura, 4 alçados, 2 cortes e quadro de vãos",
+    itens: [
+      "<b>Desenhos em DWG e DXF</b>, por camadas: planta com cotas e mobiliário, implantação, cobertura, 4 alçados, 2 cortes e quadro de vãos",
+      "<b>Os mesmos desenhos em PDF</b>, folha a folha (A3) e num só ficheiro",
+      "<b>Mapa de quantidades em Excel</b>, com fórmulas: envias a várias construtoras, elas só preenchem os preços e comparas artigo a artigo",
+      "<b>Quadro de vãos em Excel</b>, para o caixilheiro, e <b>memória descritiva</b>",
+      "<b>Verificação da planta</b> pelo RGEU, compartimento a compartimento",
+      "<b>Imagens 3D</b> da casa e as duas plantas de estudo (Portugal e Brasil)",
+    ],
+    formatos: "DWG, DXF, PDF, XLSX e CSV",
+    resumo: "os mesmos desenhos em PDF, o mapa de quantidades e o quadro de vãos em Excel, a memória descritiva e a verificação da planta pelo RGEU",
   },
   "casa-em-c": {
     id: "casa-em-c",

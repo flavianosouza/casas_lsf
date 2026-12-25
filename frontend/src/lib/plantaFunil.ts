@@ -6,7 +6,7 @@ import { token } from "./mapaFunil";
 // Os 3 emails ficam agendados no Resend; se a pessoa comprar o pacote, o webhook do Stripe cancela-os.
 // Todos os textos e números vêm das páginas dos modelos e da oferta do pacote técnico.
 
-export type ModeloPlanta = "t3-em-l" | "t4-em-u" | "casa-serra" | "casa-do-arco" | "casa-em-c";
+export type ModeloPlanta = "t3-em-l" | "t4-em-u" | "casa-serra" | "casa-do-arco" | "casa-em-c" | "casa-em-u";
 
 type Dados = {
   nome: string; // "a casa em L"
@@ -114,6 +114,25 @@ export const PLANTAS: Record<ModeloPlanta, Dados> = {
     ],
     nota: "Os afastamentos e a área de implantação mudam de câmara para câmara.",
     amostras: [["/pacote-tecnico/casa-em-c-planta-piso-0.webp", "Planta do piso 0, com cotas (A01)"], ["/pacote-tecnico/casa-em-c-planta-piso-1.webp", "Planta do piso 1 e terraço (A02)"], ["/pacote-tecnico/casa-em-c-alcados.webp", "Alçados norte e sul (A05)"], ["/pacote-tecnico/casa-em-c-cortes.webp", "Cortes A-A e B-B (A07)"]],
+  },
+  "casa-em-u": {
+    nome: "a Casa em U térrea",
+    nomeCurto: "Casa em U térrea",
+    pacote: "casa-em-u",
+    pagina: "/casa-em-u",
+    ficheiro: "/casa-em-u/plantas-casa-em-u-obrasnet.pdf",
+    titulo: "As duas plantas da Casa em U, grátis no teu email",
+    texto: "Moradia T3 térrea com suíte, à volta de um pátio aberto a sul: 135 m² num só piso e 3 m livres de cada lado. Recebes a planta de Portugal (lote de 18 × 25 m) e a do Brasil (lote de 15 × 25 m), com as áreas de cada divisão.",
+    img: "/casa-em-u/planta.webp", w: 1200, h: 1517,
+    alt: "Planta da Casa em U térrea: ala da suíte, ala dos dois quartos e, ao centro, sala, jantar e cozinha à volta do pátio, com as áreas de cada divisão",
+    porque: [
+      ["O sol.", "O U abre a sul e o pátio tem luz o dia inteiro. O corredor fica do lado do poente e protege os quartos do calor da tarde."],
+      ["O vizinho.", "3 m de cada lado e nenhuma janela de quarto, sala ou cozinha virada ao vizinho. Nas fachadas laterais só há janelas de corredor, hall, lavandaria e casa de banho."],
+      ["O espaço.", "Com o meio vazio parece que se perde área, mas é ao contrário: cada divisão ganha uma frente para o exterior."],
+      ["O ar.", "A sala e a cozinha têm janelas frente a frente, para o pátio e para a rua: o ar atravessa a casa."],
+    ],
+    nota: "O ficheiro traz as duas plantas: a de Portugal e a do Brasil, virada, porque lá o sol do meio-dia está a norte. Os afastamentos e a área de implantação mudam de câmara para câmara.",
+    amostras: [["/pacote-tecnico/casa-em-u-planta.webp", "Planta com cotas (A01)"], ["/pacote-tecnico/casa-em-u-cobertura.webp", "Cobertura (A03)"], ["/pacote-tecnico/casa-em-u-alcados.webp", "Alçados norte e sul (A04)"], ["/pacote-tecnico/casa-em-u-cortes.webp", "Cortes A-A e B-B (A06)"]],
   },
 };
 

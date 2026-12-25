@@ -61,6 +61,7 @@ export const CATALOGO: Produto[] = [
     desc: "Os erros, as perguntas a fazer, o orçamento e as checklists para acompanhares a tua obra.",
   },
   pacote("casa-serra", "Casa Serra", "/casa-serra/frente-dia.webp", "Moradia T3 térrea em L, em banda, lote de 10 × 30 m"),
+  pacote("casa-em-u", "Casa em U", "/casa-em-u/og.jpg", "Moradia T3 térrea com suíte, isolada, à volta de um pátio, lote de 18 × 25 m"),
   pacote("casa-em-c", "Casa em C", "/casa-em-c/jardim.webp", "Moradia T4 isolada de 2 pisos, com pátio e terraço, lote de 15 × 25 m"),
   pacote("moradia-t3-em-l", "Moradia T3 em L", "/moradia-t3-em-l/vista-dia.webp", "Moradia T3 térrea em L com pátio, isolada, lote de 20 × 34 m"),
   pacote("moradia-t4-em-u", "Moradia T4 em U", "/moradia-t4-em-u/vista-dia.webp", "Moradia T4 + escritório térrea em U, isolada, lote de 26 × 40 m"),

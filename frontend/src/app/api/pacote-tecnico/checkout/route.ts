@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   f.set("line_items[0][price_data][currency]", moeda);
   f.set("line_items[0][price_data][unit_amount]", String(PRECO[moeda]));
   f.set("line_items[0][price_data][product_data][name]", `Pacote técnico de arquitetura: ${m.nome} (DWG editável)`);
-  f.set("line_items[0][price_data][product_data][description]", `${m.tipo}. Desenhos em DWG, DXF e PDF, mapa de quantidades em Excel, mapa de materiais, memória descritiva e caderno de encargos. Base para o teu arquiteto adaptar ao teu terreno; não inclui especialidades nem licenciamento.`);
+  f.set("line_items[0][price_data][product_data][description]", `${m.tipo}. ${m.resumo ? `Desenhos em DWG e DXF, ${m.resumo}` : "Desenhos em DWG, DXF e PDF, mapa de quantidades em Excel, mapa de materiais, memória descritiva e caderno de encargos"}. Base para o teu arquiteto adaptar ao teu terreno; não inclui especialidades nem licenciamento.`);
   f.set("metadata[produto]", PRODUTO);
   f.set("metadata[modelo]", m.id);
   if (pais) f.set("metadata[pais]", pais.slice(0, 2));
