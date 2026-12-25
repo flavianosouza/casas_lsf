@@ -7,15 +7,17 @@ import { PLANTAS, ehModeloPlanta } from "@/lib/plantaFunil";
 export default function Promessa(props: {
   kicker: string; titulo: string; texto: string; img: string; w: number; h: number; alt: string;
   ficheiro: string; nomeFicheiro: string; botao: string; nota?: string; largo?: boolean;
+  secundaria?: boolean; // quando não é o topo da página: título em h2 e imagem sem prioridade
   captura?: string; // página de captura (/planta/<modelo>): com isto, a planta pede-se por email, num popup aberto nesta página
 }) {
   const slug = props.captura ? props.captura.split("/").pop() || "" : "";
+  const Titulo = props.secundaria ? "h2" : "h1";
   const d = ehModeloPlanta(slug) ? PLANTAS[slug] : null;
   return (
     <section id="planta" className={`${p.promessa} ${props.largo ? p.promessaLarga : ""}`}>
       <div className={p.promessaTxt}>
         <span className={p.kicker}>{props.kicker}</span>
-        <h1>{props.titulo}</h1>
+        <Titulo>{props.titulo}</Titulo>
         <p>{props.texto}</p>
         <a className={p.btnBaixar} {...(props.captura ? { href: props.captura } : { href: props.ficheiro, download: props.nomeFicheiro })}>
           {props.captura
@@ -27,7 +29,7 @@ export default function Promessa(props: {
       </div>
       <figure className={p.promessaImg}>
         <a {...(props.captura ? { href: props.captura } : { href: props.ficheiro, download: props.nomeFicheiro })} aria-label={props.botao}>
-          <Image src={props.img} alt={props.alt} width={props.w} height={props.h} priority sizes={props.largo ? "(max-width: 1180px) 100vw, 1180px" : "(max-width: 900px) 100vw, 46vw"} />
+          <Image src={props.img} alt={props.alt} width={props.w} height={props.h} priority={!props.secundaria} sizes={props.largo ? "(max-width: 1180px) 100vw, 1180px" : "(max-width: 900px) 100vw, 46vw"} />
         </a>
       </figure>
       {d && <PopupPlanta modelo={slug} nome={d.nome} titulo={d.titulo} />}

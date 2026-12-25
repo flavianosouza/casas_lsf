@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import s from "../guia-casa-lsf/guia.module.css";
 import l from "./lotes.module.css";
 import Comprar from "./Comprar";
@@ -44,8 +45,8 @@ const RECEBES = [
 ];
 
 const FAQ = [
-  ["Como recebo?", "Logo a seguir ao pagamento abre-se a página para descarregares o guia e o pacote com os documentos. Enviamos também o guia para o teu email."],
-  ["Como posso pagar?", "Cartão ou MB WAY, num pagamento seguro da Stripe."],
+  ["Como recebo?", "Assim que o pagamento é confirmado, abre-se a página para descarregares o guia e o pacote com os documentos. Enviamos também o guia para o teu email."],
+  ["Como posso pagar?", "Cartão, MB WAY ou Multibanco, num pagamento seguro da Stripe. Por Multibanco, recebes o link por email assim que o pagamento for confirmado."],
   ["É só para Sintra?", "Sim. As regras mudam de concelho para concelho, por isso cada concelho tem o seu guia. Sintra é o segundo concelho da Grande Lisboa e da Margem Sul com mais terrenos pequenos à venda, logo a seguir a Sesimbra."],
   ["Isto substitui a câmara?", "Não. Explica-te as regras e os documentos públicos e diz-te o que perguntar. A informação que vincula a câmara sobre um terreno concreto é a que a câmara te dá por escrito, e o guia ensina-te a pedi-la."],
   ["Os documentos são oficiais?", "Sim: o regulamento do PDM e as leis vêm do Diário da República; a planta de ordenamento e a legenda vêm do Sistema Nacional de Informação Territorial (DGT). A junção das 9 folhas numa só imagem e as marcas a amarelo são trabalho da OBRASNET e estão identificadas como tal."],
@@ -56,28 +57,24 @@ const FAQ = [
 export default function LotesSintra() {
   return (
     <main className={s.page}>
-      {/* TOPO: primeiro o que o Reel prometeu (o mapa, gratis); o guia pago vem logo a seguir */}
-      <Promessa
-        kicker="Grátis · o mapa no teu email"
-        titulo="O mapa das zonas do PDM de Sintra, grátis"
-        texto="Todo o concelho numa só imagem, com a cor de cada terreno: às riscas é solo urbano, de cor lisa é solo rústico. Recebe-o no teu email e procura a tua zona."
-        img="/lotes-sintra/mapa.webp" w={2400} h={2120}
-        alt="Planta de ordenamento do PDM de Sintra com as zonas de todo o concelho"
-        ficheiro="/lotes-sintra/mapa-zonas-pdm-sintra-obrasnet.jpg" nomeFicheiro="mapa-zonas-pdm-sintra-obrasnet.jpg"
-        botao="Receber o mapa grátis"
-        captura="/mapa/sintra"
-        nota="Planta oficial do PDM (DGT/SNIT), com as 9 folhas juntas pela OBRASNET"
-      />
-      <section className={s.hero} style={{ paddingTop: "2rem" }}>
+      {/* TOPO: o guia, com o que traz e o preço. Só os botões com o preço abrem o pagamento. */}
+      <section className={s.hero}>
         <div className={s.heroTxt}>
-          <span className={s.pill}>Sintra · guia + mapa do PDM + documentos · 19,99 €</span>
-          <h2 className={l.h2Hero}>O preço do terreno não te diz <em>o que podes construir nele.</em></h2>
-          <p className={s.lead}>Em Sintra, quem decide é a cor do terreno no PDM: urbano às riscas, rústico liso, e regras diferentes em cada cor. Lemos tudo por ti e explicamos em português simples.</p>
+          <span className={s.pill}>Sintra · guia + mapa do PDM + documentos</span>
+          <h1>O preço do terreno não te diz <em>o que podes construir nele.</em></h1>
+          <p className={s.lead}>Em Sintra, quem decide é a cor do terreno no PDM. Lemos tudo por ti e explicamos em português simples.</p>
+          <ul className={l.resumo}>
+            <li>O que podes construir em cada cor do PDM</li>
+            <li>8 armadilhas que o anúncio não mostra</li>
+            <li>10 perguntas para fazeres antes do sinal</li>
+            <li>O mapa das zonas e os documentos oficiais</li>
+          </ul>
           <div className={s.ctas}>
-            <Comprar texto="Quero saber antes de comprar" />
-            <a href="#cores" className={s.btnGhost}>Ver as cores</a>
+            <Comprar texto="Quero o guia por 19,99 €" cls={`${s.btn} ${l.forte}`} />
+            <a href="#dentro" className={s.btnGhost}>Ver o que recebes</a>
           </div>
-          <p className={s.nota}>Descarregas no momento. Cartão ou MB WAY.</p>
+          <p className={s.nota}>Pagamento único. Cartão, MB WAY ou Multibanco.</p>
+          <p className={l.atalho}>Vieste pelo mapa grátis? <Link href="/mapa/sintra">Recebe-o aqui</Link></p>
         </div>
         <div className={s.capa}>
           <Image src="/lotes-sintra/p1.webp" alt="Capa do guia Lotes de Sintra" width={744} height={1053} priority sizes="(max-width: 900px) 70vw, 34vw" />
@@ -134,7 +131,7 @@ export default function LotesSintra() {
         </ol>
       </section>
 
-      <section id="dentro" className={s.bloco}>
+      <section id="dentro" className={`${s.bloco} ${l.ancora}`}>
         <span className={s.kicker}>O que recebes</span>
         <h2>Tudo o que precisas de saber sobre os terrenos de Sintra</h2>
         <ol className={s.caps}>
@@ -165,7 +162,7 @@ export default function LotesSintra() {
           </ul></div>
           <div className={s.nao}><h3>Não é para ti se…</h3><ul>
             <li>Já compraste e já tens projeto aprovado.</li>
-            <li>Procuras terreno noutro concelho (há guia de Sesimbra e os próximos vêm a caminho).</li>
+            <li>Procuras terreno noutro concelho (há guias de <a href="/lotes-cascais">Cascais</a>, <a href="/lotes-sesimbra">Sesimbra</a>, <a href="/lotes-vila-franca-de-xira">Vila Franca de Xira</a> e <a href="/lotes-palmela">Palmela</a>).</li>
           </ul></div>
         </div>
       </section>
@@ -192,7 +189,7 @@ export default function LotesSintra() {
             <li>Documentos oficiais e os artigos que contam marcados a amarelo</li>
           </ul>
           <Comprar texto="Quero o guia por 19,99 €" cls={s.btnGrande} />
-          <p className={s.nota}>Pagamento seguro pela Stripe: cartão ou MB WAY. Descarregas logo a seguir.</p>
+          <p className={s.nota}>Pagamento seguro pela Stripe: cartão, MB WAY ou Multibanco. Descarregas assim que o pagamento for confirmado.</p>
         </div>
       </section>
 
@@ -202,6 +199,20 @@ export default function LotesSintra() {
         <div className={s.faq}>{FAQ.map(([q, r]) => (<details key={q}><summary>{q}</summary><p>{r}</p></details>))}</div>
         <p className={s.fonte} style={{ marginTop: "1rem" }}>Guia informativo baseado em documentos públicos, lidos entre 7 e 11/12/2026. Não é aconselhamento jurídico.</p>
       </section>
+
+      {/* O mapa grátis fica no fim: a página é de venda. Quem vem do Reel tem o atalho no topo. */}
+      <Promessa
+        secundaria
+        kicker="Grátis · o mapa no teu email"
+        titulo="O mapa das zonas do PDM de Sintra, grátis"
+        texto="Todo o concelho numa só imagem, com a cor de cada terreno: às riscas é solo urbano, de cor lisa é solo rústico. Recebe-o no teu email e procura a tua zona."
+        img="/lotes-sintra/mapa.webp" w={2400} h={2120}
+        alt="Planta de ordenamento do PDM de Sintra com as zonas de todo o concelho"
+        ficheiro="/lotes-sintra/mapa-zonas-pdm-sintra-obrasnet.jpg" nomeFicheiro="mapa-zonas-pdm-sintra-obrasnet.jpg"
+        botao="Receber o mapa grátis"
+        captura="/mapa/sintra"
+        nota="Planta oficial do PDM (DGT/SNIT), com as 9 folhas juntas pela OBRASNET"
+      />
 
       <footer className={s.rodape}>OBRASNET UNIP LDA · construção em aço leve desde 2016 · <a href="mailto:orcamento@casaslsf.com">orcamento@casaslsf.com</a></footer>
       <div className={s.barra}><span>Lotes de Sintra · <b>19,99 €</b></span><Comprar texto="Comprar" cls={s.btnBarra} /></div>

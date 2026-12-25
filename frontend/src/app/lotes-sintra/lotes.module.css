@@ -47,3 +47,12 @@
 @media (max-width: 900px) { .cores { grid-template-columns: 1fr; } }
 
 @media (max-width: 800px) { .vslGrid { grid-template-columns: 1fr !important; } }
+
+/* Topo do guia: resumo do que traz e atalho para o mapa grátis */
+.resumo { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .5rem; color: #e9edf2; }
+.resumo li { position: relative; padding-left: 1.7rem; line-height: 1.4; }
+.resumo li::before { content: "✓"; position: absolute; left: 0; color: #ffb26b; font-weight: 900; }
+.atalho { margin: .5rem 0 0; color: #c9d1da; font-size: .95rem; }
+.atalho a { color: #8fd0ee; font-weight: 700; text-decoration: underline; }
+.forte.forte { font-weight: 800; }
+.ancora { scroll-margin-top: 60px; }
