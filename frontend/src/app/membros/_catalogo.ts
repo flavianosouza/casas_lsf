@@ -30,7 +30,7 @@ const guia = (concelho: string, rota: string, paginas: number, desc: string): Pr
 
 const pacote = (modelo: string, nome: string, img: string, tipo: string): Produto => ({
   id: `pacote-${modelo}`, fila: "plantas", produto: "pacote-tecnico", modelo, nome: `Pacote técnico · ${nome}`, meta: "DWG editável",
-  img, preco: "100 €", precoBr: "R$ 100", venda: `/${modelo}`,
+  img, preco: "19,99 €", precoBr: "R$ 100", venda: `/${modelo}`,
   desc: `${tipo}. Desenhos em DWG, DXF e PDF e mapa de quantidades em Excel, para levares ao teu arquiteto.`,
 });
 

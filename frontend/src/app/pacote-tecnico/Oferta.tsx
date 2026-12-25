@@ -4,7 +4,7 @@ import Image from "next/image";
 import p from "./pacote.module.css";
 import { MODELOS, precoTexto, type Moeda } from "./modelos";
 
-// Logo abaixo da promessa: o pacote técnico em DWG (100 € em Portugal, R$ 100 no Brasil).
+// Logo abaixo da promessa: o pacote técnico em DWG (19,99 € em Portugal, R$ 100 no Brasil; ver PRECO em modelos.ts).
 export default function Oferta({ modelo, amostras }: { modelo: string; amostras: [string, string][] }) {
   const m = MODELOS[modelo];
   const [moeda, setMoeda] = useState<Moeda>("eur");

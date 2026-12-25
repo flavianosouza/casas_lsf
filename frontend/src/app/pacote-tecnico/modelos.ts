@@ -1,8 +1,8 @@
 // Pacote técnico de arquitetura (DWG editável, mapa de quantidades, memória, caderno de encargos) dos modelos virais.
-// Preço decidido pelo Flaviano a 11/12/2026: 100 € em Portugal (IVA incluído) e R$ 100 no Brasil, para qualquer modelo.
+// Preço decidido pelo Flaviano a 25/12/2026: 19,99 € em Portugal (IVA incluído), para qualquer modelo (antes 100 €, de 11/12/2026). No Brasil mantém-se R$ 100: ele não falou do valor em reais.
 // A moeda decide-se no servidor pelo país do visitante (cabeçalho da Cloudflare), nunca pelo que a página envia.
 export const PRODUTO = "pacote-tecnico";
-export const PRECO = { eur: 10000, brl: 10000 } as const; // cêntimos
+export const PRECO = { eur: 1999, brl: 10000 } as const; // cêntimos
 export type Moeda = keyof typeof PRECO;
 
 export type Modelo = {
@@ -93,5 +93,5 @@ export function moedaDoPais(pais: string | null | undefined): Moeda {
 }
 
 export function precoTexto(m: Moeda) {
-  return m === "brl" ? "R$ 100" : "100 €";
+  return m === "brl" ? "R$ 100" : "19,99 €";
 }

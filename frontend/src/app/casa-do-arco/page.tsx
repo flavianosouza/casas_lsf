@@ -20,11 +20,11 @@ const MSG = "Olá! Vi a Casa do Arco (duas casas num lote, T2 + T3) e quero a pr
 export const metadata: Metadata = {
   title: "Casa do Arco: duas casas num lote (T2 + T3) em LSF, em Casal de Cambra — planta, estrutura e proposta",
   description:
-    "Moradia com 2 fogos num lote de 370 m²: T2 no rés-do-chão com jardim e T3 no 1.º andar com entrada própria, portal em arco e telhado de 4 águas. Planta grátis, projeto em DWG editável por 100 € e construção em aço leve pela OBRASNET.",
+    "Moradia com 2 fogos num lote de 370 m²: T2 no rés-do-chão com jardim e T3 no 1.º andar com entrada própria, portal em arco e telhado de 4 águas. Planta grátis, projeto em DWG editável por 19,99 € e construção em aço leve pela OBRASNET.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Casa do Arco: vives em baixo, recebes renda de cima",
-    description: "T2 com jardim + T3 com entrada própria, num só lote. Planta grátis, DWG por 100 € e proposta de construção em LSF.",
+    description: "T2 com jardim + T3 com entrada própria, num só lote. Planta grátis, DWG por 19,99 € e proposta de construção em LSF.",
     url: URL,
     images: ["/casa-do-arco/og.jpg"],
     type: "website",
@@ -153,7 +153,7 @@ export default function Page() {
               </ul>
               <div className={s.ctas}>
                 <a href="#orcamento" className={s.btnMain}>Ver o orçamento</a>
-                <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 100 €</a>
+                <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 19,99 €</a>
               </div>
             </div>
           </div>
@@ -395,7 +395,7 @@ export default function Page() {
             ["Esta casa serve em qualquer lote?", "Precisa de um lote onde o alvará ou o PDM deixe fazer dois pisos e dois fogos. Os afastamentos e a área que se pode ocupar mudam de câmara para câmara e de loteamento para loteamento."],
             ["O preço pode mudar?", "Este é um orçamento-modelo sobre a planta de estudo. O valor fecha-se na proposta para o teu lote e, quando pagas o sinal de 15%, fica travado."],
             ["A cozinha, os eletrodomésticos e os roupeiros estão incluídos?", "Não. Deixamos as duas cozinhas com as canalizações e os pontos elétricos prontos; os móveis, as bancadas, os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
-            ["O que é o projeto em DWG por 100 €?", "São os desenhos da casa e da estrutura em ficheiro editável, para o teu arquiteto adaptar ao teu terreno. Não é um projeto licenciado nem assinado. Se depois construíres connosco, o projeto completo e o licenciamento fazem parte da proposta."],
+            ["O que é o projeto em DWG por 19,99 €?", "São os desenhos da casa e da estrutura em ficheiro editável, para o teu arquiteto adaptar ao teu terreno. Não é um projeto licenciado nem assinado. Se depois construíres connosco, o projeto completo e o licenciamento fazem parte da proposta."],
             ["Posso usar crédito à habitação?", "Sim. Com o lote e o sinal de 15% fazemos o projeto e o licenciamento; com o projeto aprovado e o orçamento pedes o crédito ao banco. A aprovação é decisão do banco."],
             ["Uma casa em aço aguenta sismos?", "A estrutura é calculada pelo Eurocódigo 8, a norma europeia para sismos, e é muito mais leve do que uma casa de betão."],
           ].map(([q, a]) => (

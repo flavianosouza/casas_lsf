@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PRODUTO, PRECO, MODELOS, moedaDoPais } from "@/app/pacote-tecnico/modelos";
 
-// Sessão de pagamento do Stripe para o pacote técnico de um modelo (100 € ou R$ 100). Sem SDK; a chave fica só no servidor.
+// Sessão de pagamento do Stripe para o pacote técnico de um modelo (19,99 € ou R$ 100; ver PRECO). Sem SDK; a chave fica só no servidor.
 export async function POST(req: NextRequest) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return NextResponse.json({ error: "Pagamento indisponível" }, { status: 503 });

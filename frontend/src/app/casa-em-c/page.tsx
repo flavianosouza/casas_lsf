@@ -20,11 +20,11 @@ const MSG = "Olá! Vi a Casa em C (T4 isolada com pátio) e quero a proposta par
 export const metadata: Metadata = {
   title: "Casa em C: moradia T4 isolada com pátio, num lote de 15 × 25 m — planta grátis, DWG e proposta",
   description:
-    "Moradia T4 isolada de 2 pisos à volta de um pátio: sala a sul, 3,25 m livres de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. Planta grátis, projeto em DWG editável por 100 € e construção em aço leve pela OBRASNET.",
+    "Moradia T4 isolada de 2 pisos à volta de um pátio: sala a sul, 3,25 m livres de cada lado e nenhuma janela de quarto ou de sala virada ao vizinho. Planta grátis, projeto em DWG editável por 19,99 € e construção em aço leve pela OBRASNET.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Casa em C: a moradia isolada que resolve o sol, o vizinho e o espaço",
-    description: "T4 de 2 pisos com pátio e terraço, num lote de 15 × 25 m. Planta grátis, DWG por 100 € e proposta de construção.",
+    description: "T4 de 2 pisos com pátio e terraço, num lote de 15 × 25 m. Planta grátis, DWG por 19,99 € e proposta de construção.",
     url: URL,
     images: ["/casa-em-c/og.jpg"],
     type: "website",
@@ -154,7 +154,7 @@ export default function Page() {
               </ul>
               <div className={s.ctas}>
                 <a href="#orcamento" className={s.btnMain}>Ver o orçamento</a>
-                <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 100 €</a>
+                <a href="#pacote" className={s.btnGhost}>Projeto em DWG · 19,99 €</a>
               </div>
             </div>
           </div>
@@ -389,7 +389,7 @@ export default function Page() {
             ["O preço pode mudar?", "Este é um orçamento-modelo sobre a planta de estudo. O valor fecha-se na proposta para o teu lote e, quando pagas o sinal de 15%, fica travado."],
             ["O terraço está incluído?", "A laje do terraço e o deck estão no valor. A guarda em vidro, a impermeabilização do terraço, a claraboia e as palas são orçamentadas na tua proposta, conforme a solução que escolheres."],
             ["A cozinha, os eletrodomésticos e os roupeiros estão incluídos?", "Não. Deixamos a cozinha com as canalizações e os pontos elétricos prontos; os móveis, a bancada, os eletrodomésticos e os roupeiros podem ser acrescentados à proposta."],
-            ["O que é o projeto em DWG por 100 €?", "São os desenhos da casa em ficheiro editável, para o teu arquiteto adaptar ao teu terreno. Não é um projeto licenciado nem assinado. Se depois construíres connosco, o projeto completo e o licenciamento fazem parte da proposta."],
+            ["O que é o projeto em DWG por 19,99 €?", "São os desenhos da casa em ficheiro editável, para o teu arquiteto adaptar ao teu terreno. Não é um projeto licenciado nem assinado. Se depois construíres connosco, o projeto completo e o licenciamento fazem parte da proposta."],
             ["Posso usar crédito à habitação?", "Sim. Com o lote e o sinal de 15% fazemos o projeto e o licenciamento; com o projeto aprovado e o orçamento pedes o crédito ao banco. A aprovação é decisão do banco."],
           ].map(([q, a]) => (
             <details key={q} className={s.glass}>
