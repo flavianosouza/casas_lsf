@@ -2,16 +2,18 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import p from "./pacote.module.css";
-import { MODELOS, precoTexto, type Moeda } from "./modelos";
+import { LOTE_DIFERENTE, MODELOS, SEM_CAD, precoTexto, type Moeda } from "./modelos";
 
 // Logo abaixo da promessa: o pacote técnico em DWG (19,99 € em Portugal, R$ 100 no Brasil; ver PRECO em modelos.ts).
 export default function Oferta({ modelo, amostras }: { modelo: string; amostras: [string, string][] }) {
   const m = MODELOS[modelo];
   const [moeda, setMoeda] = useState<Moeda>("eur");
+  // A linha do lote guarda o lugar e só aparece quando se sabe que a visita não vem do Brasil: lá a medida pode ser outra.
+  const [lote, setLote] = useState<"espera" | "mostra" | "tira">("espera");
   const [a, setA] = useState(false);
   const [erro, setErro] = useState("");
   useEffect(() => {
-    fetch("/api/pacote-tecnico/pais").then((r) => r.json()).then((j) => { if (j?.moeda === "brl") setMoeda("brl"); }).catch(() => {});
+    fetch("/api/pacote-tecnico/pais").then((r) => r.json()).then((j) => { if (j?.moeda === "brl") setMoeda("brl"); setLote(j?.moeda === "eur" ? "mostra" : "tira"); }).catch(() => setLote("tira"));
   }, []);
   async function comprar() {
     setA(true); setErro("");
@@ -34,7 +36,7 @@ export default function Oferta({ modelo, amostras }: { modelo: string; amostras:
         <div className={p.ofertaTxt}>
           <span className={p.kickerAzul}>Para o teu arquiteto · apenas {precoTexto(moeda)}</span>
           <h2>Queres esta casa em formato profissional?</h2>
-          <p className={p.lead}>O pacote técnico da {m.nome}, com todos os desenhos em <b>DWG editável</b>: o teu arquiteto abre-os no AutoCAD, adapta a casa ao teu terreno e às regras da tua câmara, e submete o projeto. Poupas o desenho de raiz.</p>
+          <p className={p.lead}>O pacote técnico da {m.nome}, com todos os desenhos em <b>DWG editável</b>: o teu arquiteto abre-os no AutoCAD, adapta a casa ao teu terreno e às regras da tua câmara, e submete o projeto. A planta grátis é para veres a casa. O pacote é para o teu arquiteto trabalhar: traz os desenhos que ele altera.</p>
           <ul className={p.lista}>
             {m.itens ? m.itens.map((t) => <li key={t} dangerouslySetInnerHTML={{ __html: t }} />) : (<>
               <li><b>Desenhos em DWG e DXF</b>: {m.desenhos}</li>
@@ -49,8 +51,10 @@ export default function Oferta({ modelo, amostras }: { modelo: string; amostras:
           <small>Pacote técnico · {m.codigo}</small>
           <strong>{precoTexto(moeda)}</strong>
           <span>{moeda === "brl" ? "pagamento único, no cartão" : "IVA incluído · pagamento único"}</span>
+          {lote !== "tira" && <span style={lote === "espera" ? { visibility: "hidden" } : undefined}><b>{m.lote}</b> {m.loteNota || LOTE_DIFERENTE}</span>}
           <button type="button" className={p.btnComprar} onClick={comprar} disabled={a}>{a ? "A abrir o pagamento…" : "Comprar a planta em DWG"}</button>
           {erro && <em className={p.erro}>{erro}</em>}
+          <p className={p.garantias}>Não chega para a câmara: um técnico tem de adaptar, completar e assinar. {m.semCad || SEM_CAD}</p>
           <ul className={p.garantias}>
             <li>Descarregas logo a seguir ao pagamento e recebes o link por email</li>
             <li>Pagamento seguro pela Stripe</li>

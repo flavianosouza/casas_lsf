@@ -16,12 +16,21 @@ export type Modelo = {
   desenhos: string;
   itens?: string[]; // conteúdo próprio do pacote (HTML simples); sem isto, a oferta usa a lista-padrão
   formatos?: string; // ex.: "DWG, DXF, PDF, XLSX e CSV"
+  lote: string; // caixa de compra: o lote para que a casa foi desenhada (só fora do Brasil, onde a medida pode ser outra)
+  loteNota?: string; // o que vem a seguir; sem isto, usa-se LOTE_DIFERENTE
+  semCad?: string; // quem não tem AutoCAD; sem isto, usa-se SEM_CAD
   resumo?: string; // o que vem além dos desenhos, numa frase (pagamento e email de entrega); sem isto, usa-se a lista-padrão
 };
+
+export const LOTE_DIFERENTE = "O teu é diferente? Mostra primeiro a planta grátis ao teu arquiteto. A adaptação não está incluída.";
+export const SEM_CAD = "Sem AutoCAD, vês os desenhos em PDF.";
 
 export const MODELOS: Record<string, Modelo> = {
   "casa-do-arco": {
     id: "casa-do-arco",
+    lote: "Desenhada para um lote enviesado de 370 m², com cerca de 19,1 m de frente e 19,3 m de fundo.",
+    loteNota: `O lote tem de permitir dois pisos e duas casas. ${LOTE_DIFERENTE}`,
+    semCad: "Sem AutoCAD, vês os desenhos em PDF, mas as medidas interiores estão no DWG.",
     codigo: "OBN-PT-ARCO-T2T3",
     nome: "Casa do Arco",
     tipo: "moradia isolada com 2 fogos (T2 no rés-do-chão e T3 no 1.º andar), lote 15 da Rua de Olhão, Casal de Cambra",
@@ -40,6 +49,7 @@ export const MODELOS: Record<string, Modelo> = {
   },
   "casa-em-u": {
     id: "casa-em-u",
+    lote: "Desenhada para um lote de 18 × 25 m.",
     codigo: "OBN-PT-CASAU-T3",
     nome: "Casa em U",
     tipo: "moradia T3 térrea com suíte, isolada, à volta de um pátio, lote de 18 × 25 m",
@@ -60,6 +70,7 @@ export const MODELOS: Record<string, Modelo> = {
   },
   "casa-em-c": {
     id: "casa-em-c",
+    lote: "Desenhada para um lote de 15 × 25 m.",
     codigo: "OBN-PT-CASAC-T4",
     nome: "Casa em C",
     tipo: "moradia T4 isolada de 2 pisos, com pátio e terraço, lote de 15 × 25 m",
@@ -79,6 +90,8 @@ export const MODELOS: Record<string, Modelo> = {
   },
   "casa-serra": {
     id: "casa-serra",
+    lote: "Desenhada para um lote de 10 × 30 m, encostada às casas dos dois lados.",
+    loteNota: "A frente mínima é 10 m. Encostada só a um lado ou isolada, precisa de um lote mais largo e o teu arquiteto tem de rever os desenhos. Essa revisão não está incluída.",
     codigo: "OBN-PT-SERRA-T3",
     nome: "Casa Serra",
     tipo: "moradia T3 térrea em L, em banda, lote de 10 × 30 m",
@@ -89,6 +102,7 @@ export const MODELOS: Record<string, Modelo> = {
   },
   "moradia-t4-em-u": {
     id: "moradia-t4-em-u",
+    lote: "Desenhada para um lote de 26 × 40 m.",
     codigo: "OBN-PT-T4U",
     nome: "Moradia T4 em U",
     tipo: "moradia T4 + escritório térrea em U, isolada, lote de 26 × 40 m",
@@ -99,6 +113,7 @@ export const MODELOS: Record<string, Modelo> = {
   },
   "moradia-t3-em-l": {
     id: "moradia-t3-em-l",
+    lote: "Desenhada para um lote de 20 × 34 m.",
     codigo: "OBN-PT-T3L",
     nome: "Moradia T3 em L",
     tipo: "moradia T3 térrea em L com pátio, isolada, lote de 20 × 34 m",
