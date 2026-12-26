@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ehPlataforma } from "@/lib/plataforma";
+import { ehPaginaCurta } from "@/lib/paginaCurta";
 
 // páginas onde o menu se esconde ao rolar para baixo e volta ao rolar para cima
 const ESCONDE_AO_ROLAR = ["/cabana-em-a", "/moradia-t4-em-u"];
@@ -35,6 +36,9 @@ export default function Navbar() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, [esconde]);
+
+  // Páginas curtas de venda: sem menu, para haver uma só ação.
+  if (ehPaginaCurta(pathname)) return null;
 
   // Na plataforma de clientes: barra fina, só com o logótipo, a área de membros e a ajuda.
   const plataforma = ehPlataforma(pathname);

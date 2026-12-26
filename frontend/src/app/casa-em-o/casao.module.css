@@ -1,0 +1,206 @@
+/* Página da Casa em O, design novo: escuro da marca no topo, na volta e no fecho; papel no lote, na planta, nos contras e nas perguntas.
+   Laranja só no botão. Amarelo só na linha à volta do pátio. */
+.page {
+  --noite: #07090c;
+  --luz: #e9edf2;
+  --papel: #f3f2ec;
+  --laranja: #f07d17;
+  background: var(--noite);
+  color: var(--luz);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+.w { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+.page h1, .page h2 { margin: 0; font-weight: 800; letter-spacing: -0.028em; line-height: 1.08; text-wrap: balance; color: inherit; }
+.page h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); }
+.page p { margin: 0; text-wrap: pretty; }
+.page b { font-weight: 800; }
+.page figure { margin: 0; }
+.page a:focus-visible, .page button:focus-visible, .page summary:focus-visible, .page input:focus-visible, .ok:focus-visible { outline: 3px solid #8ec5ff; outline-offset: 3px; }
+.papel a:focus-visible, .papel summary:focus-visible { outline-color: #0b5cad; }
+.page figcaption { font-size: 0.75rem; line-height: 1.3; color: #a9b2be; text-align: center; }
+
+/* A casa em 3D: as imagens já vêm desfeitas no escuro a menos de 1,5 m das paredes. */
+.casa3d { position: relative; aspect-ratio: 679 / 770; margin: 0 auto; }
+.casa3d img { display: block; width: 100%; height: 100%; }
+.espelho { transform: scaleX(-1); }
+
+/* 1 · topo e pedido */
+.topo { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 0.75rem; padding-bottom: 2.5rem; }
+.linhaTopo { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; }
+.kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: -0.01em; color: #b9c2cd; }
+.page h1 { font-size: clamp(1.28rem, 6.1vw, 1.6rem); }
+.heroi { position: relative; margin-top: -0.35rem !important; }
+.heroi .casa3d { height: clamp(218px, calc(100svh - 391px), 420px); }
+.heroi figcaption { margin-top: -0.45rem; position: relative; }
+.pedir { scroll-margin-top: 1rem; }
+.page .linhaLote { margin-top: 0.55rem; font-size: 0.94rem; line-height: 1.3; }
+.page .oQueRecebes { margin: 0.1rem 0 0.4rem; font-size: 0.9rem; line-height: 1.35; color: #c9d1da; }
+.form { display: grid; }
+.campo { font-size: 0.88rem; font-weight: 700; line-height: 1.3; }
+.campo input { display: block; width: 100%; height: 46px; margin-top: 0.2rem; padding: 0 0.9rem; font: inherit; font-size: 1rem; font-weight: 400; color: #07090c; background: #fff; border: 0; border-radius: 6px; }
+.ck { display: flex; gap: 0.65rem; align-items: center; min-height: 44px; font-size: 0.9rem; line-height: 1.3; cursor: pointer; }
+.ck input { flex: none; width: 22px; height: 22px; accent-color: var(--luz); }
+.ck a, .fecho a:not(.btn), .ok a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0.5rem 1.3rem; border: 0; border-radius: 6px; font: inherit; font-size: 1.08rem; font-weight: 800; text-align: center; text-decoration: none; color: #07090c; background: var(--laranja); cursor: pointer; transition: background 0.2s, transform 0.12s; }
+.btn:hover { background: #ff9535; }
+.btn:active { transform: scale(0.985); }
+.btn:disabled { background: #c98a55; cursor: wait; }
+.page .erro { margin-top: 0.6rem; font-weight: 600; color: #ffb0a3; }
+.page .nota { margin-top: 0.7rem; font-size: 0.88rem; line-height: 1.4; color: #b9c2cd; }
+.page .recebe { margin-top: 1.1rem; font-size: 1rem; }
+.escondido { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ok { padding: 1.1rem 0; border-top: 1px solid #39424d; }
+.ok p + p { margin-top: 0.8rem; }
+.baixar { display: grid; gap: 0.6rem; }
+.ok .baixar a { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0.4rem 1rem; border-radius: 6px; font-weight: 700; text-align: center; text-decoration: none; color: #07090c; background: var(--luz); }
+
+/* 2 · a volta. Sem JavaScript ou em ecrãs muito baixos: a casa de dia e os quatro pontos em lista. */
+.volta { padding: 3rem 0; }
+.voltaGrade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.voltaGrade h2 span { display: inline-block; }
+.palco .casa3d { width: min(100%, 400px); }
+.palco .casa3d img { position: absolute; inset: 0; }
+.zonas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.zonas path { fill: rgba(7, 9, 12, 0.62); opacity: 0; transition: opacity 0.45s ease; }
+.zonas [data-linha] { fill: none; stroke: #ffe600; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.barras { display: none; }
+.pontos { list-style: none; text-wrap: pretty; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.pontos b { display: block; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+
+@media (scripting: enabled) and (min-height: 540px) {
+  .volta { height: 280vh; padding: 0; }
+  .preso { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  .voltaGrade { height: 100%; padding-top: 1.4rem; padding-bottom: 1.2rem; grid-template-rows: auto minmax(0, calc((100vw + 0.4rem) * 1.134 + 0.6rem)) auto; align-content: center; gap: 0; }
+  .palco { display: grid; min-height: 0; margin: -0.9rem 0 -0.2rem !important; }
+  .medida { container-type: size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .palco .casa3d { width: min(calc(100cqw + 2.4rem), calc(88.18cqh - 0.5rem)); justify-self: center; margin: 0; }
+  .palco figcaption { margin-top: -1.5rem; position: relative; }
+  .deDia { clip-path: circle(0% at 51.3% 53.2%); transition: clip-path 1.3s cubic-bezier(0.3, 0, 0.2, 1); }
+  .volta[data-dia] .deDia { clip-path: circle(85% at 51.3% 53.2%); }
+  .zonas { display: block; opacity: 0; transition: opacity 0.6s ease 1.4s; }
+  .volta[data-dia] .zonas { opacity: 1; }
+  .volta[data-zona="0"] .zonas path[data-z="0"], .volta[data-zona="1"] .zonas path[data-z="1"], .volta[data-zona="2"] .zonas path[data-z="2"], .volta[data-zona="3"] .zonas path[data-z="3"] { opacity: 1; }
+  .barras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 0.3rem 0 0.9rem; }
+  .barras span { height: 3px; background: #2b323b; overflow: hidden; }
+  .barras i { display: block; height: 100%; background: var(--luz); transform: scaleX(0); transform-origin: 0 50%; }
+  .pontos { gap: 0; }
+  .pontos li { grid-area: 1 / 1; opacity: 0; transition: opacity 0.3s ease; }
+  .volta:not([data-zona]) .pontos li:nth-child(1), .volta[data-zona="0"] .pontos li:nth-child(1), .volta[data-zona="1"] .pontos li:nth-child(2), .volta[data-zona="2"] .pontos li:nth-child(3), .volta[data-zona="3"] .pontos li:nth-child(4) { opacity: 1; transition-delay: 0.12s; }
+}
+
+/* 3 a 5 · papel */
+.papel { background: var(--papel); color: #14171b; color-scheme: light; }
+.faixa { padding: 3.2rem 0; }
+.junta { position: relative; margin-top: -1px; padding-top: 0.6rem; } /* -1px: sem risca escura entre dois papéis */
+.loteGrade { display: grid; gap: 2.8rem; }
+.lote { display: block; width: 100%; max-width: 430px; height: auto; margin: 0 auto; }
+.lote text { font-size: 0.86px; font-weight: 700; fill: #14171b; }
+.terreno { fill: none; stroke: #14171b; stroke-width: 0.09; }
+.casa { fill: #14171b; }
+.agua { fill: none; stroke: #14171b; stroke-width: 0.12; }
+.cota { fill: none; stroke: #6a6f76; stroke-width: 0.08; }
+.rua { stroke: #14171b; stroke-width: 0.09; stroke-dasharray: 1 0.6; }
+.page .oLote { margin: 1.1rem auto 0; max-width: 430px; font-size: 1.12rem; }
+.oLote b { display: block; font-size: 1.8rem; letter-spacing: -0.028em; line-height: 1.15; margin-bottom: 0.2rem; }
+.page .area { font-size: 1.12rem; line-height: 1.35; margin-bottom: 1.3rem; }
+.area b { display: block; font-size: clamp(4rem, 20vw, 6.6rem); letter-spacing: -0.055em; line-height: 1.12; margin-left: -0.04em; }
+.abrir { display: block; color: inherit; text-decoration: none; }
+.planta { position: relative; display: block; }
+.planta img { display: block; width: 100%; height: auto; }
+.etq { position: absolute; transform: translate(-50%, -50%); padding: 0.05rem 0.2rem; border-radius: 3px; font-size: 0.75rem; line-height: 1.2; text-align: center; color: #14171b; background: rgba(255, 255, 255, 0.92); }
+.etq b, .etq i { display: block; font-weight: 700; font-style: normal; white-space: pre; letter-spacing: -0.015em; }
+.etq i { font-weight: 500; }
+.etqV b, .etqV i { display: inline; }
+.etqV { writing-mode: vertical-rl; transform: translate(-50%, -50%) rotate(180deg); padding: 0.2rem 0.05rem; }
+.toca { display: block; padding: 0.8rem 0; font-size: 0.95rem; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.inteira { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; background: var(--papel); color: #14171b; overscroll-behavior: contain; }
+.fechar { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; color: #fff; background: #14171b; cursor: pointer; }
+.lupa { display: grid; place-items: center; align-content: center; gap: 0.6rem; width: 100%; min-height: 100%; padding: 0; border: 0; font: inherit; font-size: 0.95rem; font-weight: 700; color: inherit; background: none; cursor: zoom-in; }
+.lupa img { max-width: 100%; max-height: calc(100dvh - 3rem); width: auto; height: auto; }
+.lupa[data-grande] { display: block; width: max-content; cursor: zoom-out; }
+.lupa[data-grande] img { display: block; max-width: none; max-height: none; }
+
+.contras { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.7rem 3.5rem; }
+.contras li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+.contras b { display: block; font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 0.2rem; }
+.sinal { display: block; width: 100%; height: auto; margin-top: 0.3rem; overflow: visible; }
+.contorno { fill: none; stroke: #14171b; stroke-width: 0.42; }
+.cheio { fill: #14171b; }
+.talvez { fill: none; stroke: #14171b; stroke-width: 0.3; stroke-dasharray: 0.75 0.5; }
+.risca { fill: none; stroke: #14171b; stroke-width: 0.24; stroke-dasharray: 0.75 0.5; }
+.vista { stroke: #14171b; stroke-width: 0.28; }
+
+.faq h2 { margin-bottom: 1.4rem; }
+.faq details { border-top: 1px solid #b7b6ae; }
+.faq details:last-child { border-bottom: 1px solid #b7b6ae; }
+.faq summary { padding: 1.05rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.1rem; font-weight: 700; line-height: 1.35; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
+.faq details p { margin: 0 0 1.2rem; max-width: 66ch; }
+
+/* 6 · fecho */
+.fecho { display: grid; justify-items: center; padding-top: 3.2rem; padding-bottom: 3rem; text-align: center; }
+.fechoCasa { width: 100%; }
+.fechoCasa .casa3d { width: min(100%, 400px); }
+.fechoCasa figcaption { margin-top: -0.9rem; position: relative; }
+.fechoAcao { width: 100%; max-width: 400px; margin-top: 1.2rem; }
+.page .fechoAcao p { margin-top: 1rem; font-size: 1rem; }
+
+/* Ecrãs altos: folga à volta da caixa do consentimento. A casa do topo cede esses píxeis. */
+@media (min-height: 740px) {
+  .ck { margin: 7px 0; }
+  .heroi .casa3d { height: clamp(218px, calc(100svh - 405px), 420px); }
+}
+
+@media (min-width: 861px) {
+  .w { padding-left: 2rem; padding-right: 2rem; }
+  .topo { grid-template-columns: 440px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 3rem; min-height: min(100svh, 860px); padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .titulo { grid-area: 2 / 1; }
+  .pedir { grid-area: 3 / 1; margin-top: 1.1rem; }
+  .heroi { grid-area: 1 / 2 / -1 / 2; align-self: center; margin: 0 !important; }
+  .heroi .casa3d { height: min(calc(100svh - 4.5rem), 770px); max-width: 100%; }
+  .page h1 { font-size: 2.35rem; }
+  .linhaTopo { margin-bottom: 1.2rem; }
+  .kicker { font-size: 0.92rem; }
+  .page .linhaLote { margin-top: 0; font-size: 1.0625rem; }
+  .page .oQueRecebes { font-size: 1rem; margin-bottom: 0.9rem; }
+  .volta { padding: 5rem 0; }
+  .voltaGrade { grid-template-columns: 1fr 1.4fr; column-gap: 3rem; }
+  .voltaGrade h2 { grid-area: 1 / 1; align-self: end; font-size: 2.6rem; }
+  .heroi figcaption, .palco figcaption { margin-top: -1.7rem; }
+  .voltaTxt { grid-area: 2 / 1; }
+  .palco { grid-area: 1 / 2 / span 2 / 2; }
+  .palco .casa3d { width: min(100%, 600px); }
+  .pontos b { font-size: 1.7rem; }
+  .pontos li { font-size: 1.15rem; max-width: 30em; }
+  .faixa { padding: 6rem 0; }
+  .junta { padding-top: 0; }
+  .loteGrade { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: start; }
+  .lote { max-width: 470px; margin: 0; }
+  .page .oLote { margin-left: 0; }
+  .etq { font-size: 0.9rem; }
+  .contras { grid-template-columns: 1fr 1fr; gap: 3rem 4rem; margin-top: 3rem; }
+  .contras li { grid-template-columns: 112px minmax(0, 1fr); gap: 1.8rem; }
+  .contras b { font-size: 1.35rem; }
+  .faq { display: grid; grid-template-columns: 1fr 1.7fr; column-gap: 4rem; }
+  .faq h2 { grid-row: 1 / span 4; }
+  .fecho { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 4rem; justify-items: start; text-align: left; padding-top: 4rem; padding-bottom: 4rem; }
+  .fecho h2 { grid-area: 2 / 2; }
+  .fechoCasa { grid-area: 1 / 1 / -1 / 1; }
+  .fechoCasa .casa3d { width: min(100%, 560px); }
+  .fechoAcao { grid-area: 3 / 2; margin-top: 1.6rem; }
+}
+@media (scripting: enabled) and (min-height: 540px) and (min-width: 861px) {
+  .volta { padding: 0; }
+  .voltaGrade { grid-template-rows: 1fr 1fr; row-gap: 1.6rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .palco { max-height: 800px; align-self: center; height: 100%; margin: 0 !important; }
+  .palco figcaption { margin-top: -1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page .deDia, .page .zonas { transition: none !important; }
+  .deDia { clip-path: none !important; }
+  .page .zonas { opacity: 1; }
+}

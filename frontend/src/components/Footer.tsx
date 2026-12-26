@@ -5,10 +5,22 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { ehPlataforma } from "@/lib/plataforma";
+import { ehPaginaCurta } from "@/lib/paginaCurta";
 
 export default function Footer() {
+  const caminho = usePathname();
+  // Páginas curtas de venda: só quem vende e os links legais.
+  if (ehPaginaCurta(caminho)) {
+    return (
+      <footer className="border-t border-white/10 px-4 py-5 flex flex-wrap justify-center items-center gap-x-6 text-sm" style={{ background: "#07090c", color: "#aab5c1" }}>
+        <span>OBRASNET UNIP LDA</span>
+        <Link href="/privacidade" className="py-2 underline">Política de Privacidade</Link>
+        <Link href="/termos" className="py-2 underline">Termos e Condições</Link>
+      </footer>
+    );
+  }
   // Na plataforma de clientes: só uma linha, sem os menus do site.
-  if (ehPlataforma(usePathname())) {
+  if (ehPlataforma(caminho)) {
     return (
       <footer className="border-t border-white/5" style={{ background: "#07080a" }}>
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
